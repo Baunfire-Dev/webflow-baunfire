@@ -1,0 +1,5 @@
+/assets/js/bundles/*
+  Cache-Control: no-cache
+
+/assets/css/bundles/*
+  Cache-Control: no-cache

@@ -1,0 +1,110 @@
+# Baunfire — Webflow external build
+
+## Conventions
+
+These apply to everyone working in this repo, whether a developer or Claude.
+
+**Drop all comments.** No explanatory comments, no section banners, no JSDoc — in JS, CSS, or config. Write the code bare and explain reasoning in chat instead. Leave existing comments alone unless asked to touch them.
+
+**Build layout with template literals, not `createElement`.** Small functions that each return an HTML string, composed with `.map().join('')`, then one `insertAdjacentHTML`. Not append chains.
+
+```js
+const imageHTML = (image, hidden) => `
+    <div class="gsi-img-c"${hidden ? ' aria-hidden="true"' : ''}>
+        ${image.innerHTML}
+    </div>
+`;
+```
+
+**Keep per-block constants inside the `defineBlock` callback**, not at module scope. Only the import sits at module level.
+
+**CSS nests with `&-` suffixes.** One root block per file, children as `&-container` / `&-item` / `&-inner` under a shared prefix.
+
+**Answer plainly.** Short, direct, no padding.
+
+**Don't ask for permission on routine work.** Reading or writing Webflow, editing repo files, running builds, and similar non-destructive steps: just do them. Only ask first before something destructive (deleting elements, components, styles or files, unregistering components, publishing, pushing) or before changing how an existing feature behaves.
+
+## Docs
+
+`docs/` holds the rebuild context: plan, design tokens, old-site audit and decisions. Read `docs/README.md` first and keep the files current as steps finish.
+
+## What this repo is
+
+Webflow holds the markup. This repo holds the behavior and the CSS. Nothing here is a site — `index.html` is just a placeholder splash.
+
+The Webflow site currently loads the bundles from Cloudflare Pages (`https://webflow-baunfire.pages.dev`, `config.json` `templateURL`) via its freeform custom code: head has a preconnect + `styles.css`; footer has `core.min.js` then `custom.min.js`, both `defer`. Push to `main` → Cloudflare rebuilds → the live site picks up the new bundles (`_headers` sets `Cache-Control: no-cache` on the bundle folders). No tagging or Webflow edits needed per change. For production, switch both `_headers` entries to `Cache-Control: public, max-age=300, must-revalidate`.
+
+A jsDelivr setup (tagged URLs `cdn.jsdelivr.net/gh/Baunfire-Dev/webflow-baunfire@vX.Y.Z/...`) is kept commented out in the same head/footer code for a later production switch. If re-enabled: tag + push the tag before publishing; if published first, purge with `https://purge.jsdelivr.net/gh/Baunfire-Dev/webflow-baunfire@vX.Y.Z/assets/<path>`.
+
+### Webflow access
+
+The Webflow MCP can be used to inspect **and** build: create elements, components, props, styles and variables as needed without asking. Structural markup belongs in Webflow (not injected by JS); behavior and extra CSS ship from this repo. Ask first only before destructive changes (removing elements, styles or components) or publishing.
+
+- Site: Baunfire V2 — `6aea3daf73f5ac165fba3052`
+- Home page: `6aea3db173f5ac165fba3069`
+- Design Styles page: `6aea4635e9b489aff56f7a06`
+- Previous build (reference only): Baunfire — `69a5854a350b449976bf97ac`
+
+Useful calls: `data_element_tool` (`get_all_elements` with `scope_component_id` reads inside a component definition; page-level `query_elements` will **not** see elements nested in component instances), `data_style_tool` (`query_styles` with `include_properties` + `include_breakpoints`).
+
+Webflow breakpoint names map to: `main` ≥992px, `medium` ≤991px, `small` ≤767px, `tiny` ≤479px.
+
+## Build
+
+```
+npm run dev      # tailwind --watch + esbuild --watch + serve on :3000
+npm run build    # build:css && build:js
+```
+
+- **CSS** — `assets/css/theme/tailwind.css` is the entry. It imports the theme partials, then `@import-glob "../blocks/*.css"`. Output: `assets/css/bundles/styles.css`.
+- **JS** — `build/generate-manifest.js` scans `assets/js/blocks/*.js`, reads the selector out of each `defineBlock('<selector>', ...)` call, and writes `assets/js/blocks/index.js`. esbuild then bundles `app/index.js` → `custom.min.js` and `app/vendor.js` → `core.min.js` (IIFE, minified).
+
+`assets/js/blocks/index.js` is **generated and gitignored** — never hand-edit it. It regenerates on every build and on every file change in watch mode. Duplicate selectors or a missing `defineBlock` call throw at build time.
+
+### Committing
+
+`core.hooksPath` is `hooks/`, so `hooks/pre-push` runs on push. It fails the push if the build fails **or** if rebuilding changes anything under `assets/js/bundles` / `assets/css/bundles` — meaning the committed bundles must match the committed source. Always `npm run build` and commit the bundles alongside the source.
+
+## Architecture
+
+`baunfire` (`assets/js/app/baunfire.js`) is a tiny module registry on `window`. `app/index.js` registers `Global`, `Animation`, and every block, then calls `baunfire.ready()` on DOM ready.
+
+A block is one file in `assets/js/blocks/`:
+
+```js
+import { defineBlock } from '../app/baunfire.js';
+
+export default defineBlock('section.<name>', (els, baunfire) => {
+    const script = () => {
+        els.forEach(self => handleThing(self));
+    };
+
+    const handleThing = (self) => {};
+
+    script();
+});
+```
+
+`els` is the `querySelectorAll` result for the selector — the module is skipped entirely when nothing matches, so no guard is needed. The second arg is the `baunfire` object. `init` runs once.
+
+GSAP, ScrollTrigger, ScrollToPlugin and Lenis are loaded by `core.min.js` and put on `window`, so blocks use bare `gsap` / `ScrollTrigger` without importing. Lenis drives `ScrollTrigger.update` and `gsap.ticker`.
+
+Useful helpers on `baunfire.Global`: `screenSizeChange()` (refresh ScrollTrigger + Lenis after injecting DOM), `importSwiperScript`, `importVimeoScript`, `importHubspotScript`, `callAfterResize`, `fancyLog`.
+
+### Webflow section selectors
+
+Sections are a `Section` component whose root is `<section class="g-section">` with a `Class` prop bound to the `class` attribute. Setting that prop to `hero-home` renders `<section class="g-section hero-home">`, which is why blocks select `section.<block-name>`.
+
+## Tailwind — known gotcha
+
+`tailwind.config.js` has `content: { extract }` with **no `files`**, so Tailwind reports "No utility classes were detected" on every build and strips everything inside `@layer components`.
+
+- `@apply` works fine (it resolves from the theme, not from content scanning).
+- Fluid utilities (`~gap-[0.75rem]/[1.25rem]`) work in `@apply` and compile to `clamp()`.
+- **Do not wrap block CSS in `@layer components`** — it compiles to nothing. Write bare nested rules, same as the theme partials.
+
+Screens: `sm` 23.4375rem, `md` 48rem, `lg` 62rem, `xl` 75rem, `1xl` 81.25rem, `2xl` 90rem. `md`/`lg` line up with Webflow's `small`/`medium` boundaries.
+
+Shared keyframes live in `assets/css/theme/global.css` (`scrollUp`, `scrollDown`, `scrollLeft`, `scrollRight`).
+
+**Commits:** Developers commit and push themselves. Claude does not commit or push, and does not include git commit/push commands in replies unless asked.
