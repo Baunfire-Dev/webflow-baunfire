@@ -21,10 +21,10 @@ Figma section components live in the "Components" frames on the style guide page
 
 | # | Step | Status |
 |---|---|---|
-| 1 | Design tokens: map Figma onto the V2 toolkit variables, upload fonts | Proposal ready, waiting on decisions |
-| 2 | Base classes: g-h*, g-p-*, g-eyebrow, g-btn, g-container, g-section on new tokens | Not started |
-| 3 | Global shell: header, footer, gradients, page transition, cursor, smooth scroll | Not started |
-| 4 | Old-site code audit: catalogue every animation in its style.css / index.js | Blocked: slater.app unreachable |
+| 1 | Design tokens: map Figma onto the V2 toolkit variables, upload fonts | Done |
+| 2 | Base classes: g-h*, g-p-*, g-eyebrow, g-btn, g-container, g-section on new tokens | Done |
+| 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | 3c header built, waiting on review; next 3a |
+| 4 | Old-site code audit: catalogue every animation in its style.css / index.js | Unblocked: readable through Claude in Chrome; button hover done |
 | 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | Not started |
 | 6 | Inner pages and CMS templates | Not started |
 

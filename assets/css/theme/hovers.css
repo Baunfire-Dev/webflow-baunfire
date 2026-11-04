@@ -1,0 +1,40 @@
+.g-btn {
+	--g-btn-shift: 2.25rem;
+	--g-btn-ease: 0.7s var(--ease-signature);
+
+	@apply relative overflow-hidden;
+	transition: background-color 0.7s var(--ease-neutral), color 0.7s var(--ease-neutral);
+
+	&.w-variant-90e56e4c-2568-47b3-3a95-2572a1efbc4e {
+		--g-btn-shift: 1.75rem;
+	}
+
+	&-text,
+	&-icon {
+		transition: transform var(--g-btn-ease), opacity var(--g-btn-ease);
+		transform: translateX(0) rotate(0.001deg);
+	}
+
+	&-icon.is-lead {
+		@apply opacity-0;
+		transform: translateX(-3em) rotate(0.001deg);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		&:hover {
+			.g-btn-icon.is-lead {
+				@apply opacity-100;
+				transform: translateX(var(--g-btn-shift)) rotate(0.001deg);
+			}
+
+			.g-btn-text {
+				transform: translateX(var(--g-btn-shift)) rotate(0.001deg);
+			}
+
+			.g-btn-icon:not(.is-lead) {
+				@apply opacity-0;
+				transform: translateX(3em) rotate(0.001deg);
+			}
+		}
+	}
+}

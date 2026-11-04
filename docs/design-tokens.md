@@ -1,82 +1,115 @@
 # Design tokens
 
-Status: proposal, not applied to Webflow yet. See `decisions.md` for open questions.
+Applied to Baunfire V2 on 2026-11-04. Fluid values were written through the Baunfire Toolkit app and verified against the variables afterwards.
 
-## V2 Webflow variable collections (toolkit, dummy values)
+CSS names follow Webflow's pattern: collection `Palette`, variable `brand/lavender` becomes `--_palette---brand--lavender`.
 
-Fluid Sizing, Palette, Theme, Typography, Spacing, plus an empty Base collection. Fluid sizes are `clamp()` between `--_fluid-sizing---viewport--min` (30rem) and `--_fluid-sizing---viewport--max` (90rem).
+## Fluid Sizing
 
-## Colors (Figma)
-
-| Figma name | Value |
+| Variable | Value |
 |---|---|
-| Lavender | `#C8A3EF` |
-| Sky Blue | `#70D6FF` |
-| Lime Green | `#CDFF06` |
-| Sand | `#F7EFE9` |
-| Black | `#000000` |
-| Off-Black | `#1C180E` |
-| Dark Gray | `#3D3D3D` |
-| Functional / Dark Grey - Text | `#474545` |
-| Off Black - sub copy | `#4D4D4D` |
-| Off Black - Line art | `#CCCCCC` |
-| Keyline Silver | `#E6E5D9` |
-| Hairline color | `#E5E5E5` |
-| White | `#FFFFFF` |
+| viewport/min | 24.5625 (393px, Figma mobile frame) |
+| viewport/max | 90 (1440px, Figma desktop frame) |
 
-Gradients (Figma "Gradients" frame): white bg + purple, black bg + purple, white bg + sand. Desktop 1440x810, mobile 393x430.
+Fluid values interpolate between these two widths with `clamp()`.
 
-The toolkit's state colors (success, warning, error) have no Figma equivalent.
+## Palette
 
-## Fonts
-
-| Role | Family |
-|---|---|
-| Sans headings, display | Avantt (SemiBold 600, ExtraBold 800) |
-| Body, H4, quotes, links, eyebrow | Graphik (Regular 400, Medium 500) |
-| Serif headline | GT Super Text (Book Italic 350) |
-
-## Type scale (desktop / mobile, px)
-
-Letter spacing in Figma is read as percent (-4 = -0.04em).
-
-| Style | Font | Size | Line height | Tracking |
-|---|---|---|---|---|
-| Display 1 | Avantt ExtraBold | 80 / 36 | 1.0 | -4% |
-| H1 | Avantt SemiBold | 56 / 32 | 1.0 / 1.2 | -4% |
-| H2 | Avantt SemiBold | 40 / 28 | 1.2 | -4% |
-| H3 | Avantt SemiBold | 28 / 20 | 1.2 | -1% / -4% |
-| H4 | Graphik Medium | 16 / 16 | 1.3 | -3% |
-| Serif H1 | GT Super Text Book Italic | 56 / 32 | 1.2 | -4% / -3% |
-| Quote 1 | Graphik Regular | 28 / 20 | 1.6 | -2% |
-| Quote 2 | Graphik Regular | 20 / 20 | 1.5 / 1.6 | -1% / -2% |
-| Body 1 | Graphik Regular | 16 / 16 | 1.8 | -1% |
-| Body 2 | Graphik Regular | 14 / 14 | 1.8 / 1.6 | -1% |
-| Body 3 | Graphik Regular | 12 / 12 | 1.3 | 0 |
-| Link 1 | Graphik Regular | 16 / 16 | 1.6 | -1% |
-| Link 2 | Graphik Regular | 12 / 12 | 1.3 | 0 |
-| Eyebrow 1 | Graphik Regular | 12 / 12 | 1.5 | +1% |
-
-Proposed toolkit mapping: Display 1 new, H1-H4 to h1-h4, Serif H1 new, Quote 1/2 new, Body 1 to p-base, Body 2 to p-sm, Body 3 to p-xs, Eyebrow 1 to eyebrow. Toolkit h5, h6, p-lg have no Figma match.
-
-## Spacing (Figma "Spacing + Padding")
-
-| Figma | px | Toolkit variable |
+| Variable | Value | Figma name |
 |---|---|---|
-| XXXS | 4 | space/3xs |
-| XXS | 8 | space/2xs |
-| XS | 16 | space/xs |
-| S | 24 | space/sm |
-| BASE 1 | 32 | space/md |
-| BASE 2 | 48 | space/lg |
-| LG | 64 | space/xl |
-| XL | 96 | space/2xl |
-| XXL | 120 | space/3xl |
-| XXXL | 160 | space/4xl |
+| brand/lavender | `#C8A3EF` | Lavender |
+| brand/sky | `#70D6FF` | Sky Blue |
+| brand/lime | `#CDFF06` | Lime Green |
+| brand/sand | `#F7EFE9` | Sand |
+| neutral/black | `#000000` | Black |
+| neutral/off-black | `#1C180E` | Off-Black |
+| neutral/dark-gray | `#3D3D3D` | Dark Gray |
+| neutral/grey-text | `#474545` | Functional / Dark Grey - Text |
+| neutral/sub-copy | `#4D4D4D` | Off Black - sub copy |
+| neutral/line-art | `#CCCCCC` | Off Black - Line art |
+| neutral/keyline | `#E6E5D9` | Keyline Silver |
+| neutral/hairline | `#E5E5E5` | Hairline color |
+| neutral/white | `#FFFFFF` | White |
 
-Figma gives one set only (no mobile values).
+State colors removed.
 
-## Grid and container
+## Theme
+
+| Variable | Points to |
+|---|---|
+| text/primary | neutral/black |
+| text/secondary | neutral/sub-copy |
+| text/accent | brand/lavender |
+| surface/page | neutral/white |
+| surface/subtle | brand/sand |
+| border/default | neutral/hairline |
+| button/primary-bg | neutral/black |
+| button/primary-text | neutral/white |
+
+Gradients (Figma "Gradients" frame: white bg + purple, black bg + purple, white bg + sand) are not variables yet. They come with the global shell in step 3.
+
+## Typography
+
+Fonts uploaded to Webflow: Avantt 600/800, Graphik 400/500, GT Super Text 400 italic.
+
+| Variable | Value |
+|---|---|
+| font/heading | Avantt |
+| font/body | Graphik |
+| font/serif | GT Super Text |
+
+Verified against Figma's computed CSS (`get_design_context` on the Typography frame). Tracking is percent for every style except Eyebrow, which is a fixed 1px.
+
+| Style | size | line-height | tracking | weight | Figma desktop / mobile |
+|---|---|---|---|---|---|
+| display | fluid 36 → 80 | 100% | -0.04em | 800 | 80 / 36, uppercase |
+| h1 | fluid 32 → 56 | 100% | -0.04em | 600 | 56 / 32 |
+| serif-h1 | fluid 32 → 56 | 120% | -0.04em | 400 | 56 / 32 |
+| h2 | fluid 28 → 40 | 120% | -0.04em | 600 | 40 / 28 |
+| h3 | fluid 20 → 28 | 120% | -0.01em | 600 | 28 / 20 |
+| h4 | 1rem | 130% | -0.03em | 500 | 16 |
+| quote-1 | fluid 20 → 28 | 160% | -0.02em | 400 | 28 / 20 |
+| quote-2 | 1.25rem | 150% | -0.01em | 400 | 20 |
+| p-base (Body 1) | 1rem | 180% | -0.01em | 400 | 16 |
+| p-sm (Body 2) | 0.875rem | 180% | -0.01em | 400 | 14 |
+| p-xs (Body 3) | 0.75rem | 130% | 0 | 400 | 12 |
+| caption | 0.75rem | 130% | 0 | 400 | 12 |
+| eyebrow | 0.75rem | 150% | 0.0625rem (1px) | 400 | 12, uppercase |
+| button | 1rem | 180% | -0.01em | 400 | 16 (Body 1) |
+
+p-lg removed. h5 and h6 are required by the Baunfire Toolkit and stay (24 → 20 and 20 → 18, no Figma equivalent; unused).
+
+Figma mobile differences not covered by variables, set as `small` breakpoint overrides on the classes (a toolkit "Rewrite all styles" would undo these):
+
+- `.g-h1` line height 120% on mobile (100% on desktop).
+- `.g-p-sm` line height 160% on mobile (180% on desktop).
+- `.g-quote-2` line height 160% on mobile (150% on desktop).
+- Tracking desktop/mobile differences are handled by the toolkit (fluid tracking per style).
+
+## Spacing
+
+Fixed values on all screens.
+
+| Variable | Value | Figma |
+|---|---|---|
+| space/3xs | 0.25rem | XXXS 4 |
+| space/2xs | 0.5rem | XXS 8 |
+| space/xs | 1rem | XS 16 |
+| space/sm | 1.5rem | S 24 |
+| space/md | 2rem | BASE 1 32 |
+| space/lg | 3rem | BASE 2 48 |
+| space/xl | 4rem | LG 64 |
+| space/2xl | 6rem | XL 96 |
+| space/3xl | 7.5rem | XXL 120 |
+| space/4xl | 10rem | XXXL 160 |
+| container/max | 80rem | 1280 content width |
+| container/padding | fluid 20 → 80 | 80 desktop / 20 mobile |
+| button/padding-y | 1rem | XS 16 |
+| button/padding-x | 2rem | BASE 1 32 |
+| button/radius | 100rem | pill |
+| radius/base | 0.375rem | Radius/Mobile 6 |
+
+## Grid
 
 | | Desktop | Mobile |
 |---|---|---|
@@ -86,8 +119,66 @@ Figma gives one set only (no mobile values).
 | Gutter | 24 | 16 |
 | Content width | 1280 | 353 |
 
-Proposed: container/max 80rem (unchanged), container/padding 1.25rem to 5rem, fluid viewport min 24.5625rem (393px), max 90rem (1440px).
+## Buttons (Figma UI frame, verified)
 
-## Radius
+- Primary black: black bg, white Body 1 text, lime arrow, padding 16 / 32, gap 16, radius pill.
+- Primary white: white bg, black Body 1 text, lavender arrow, same sizing.
+- Nav CTA: lavender bg, black Body 2 (14px) text, black arrow, padding 8 / 24, gap 8, radius pill.
 
-Figma: Radius/Mobile 6px. No desktop radius token found yet.
+## Button component (V2)
+
+Webflow component `Button` (`2fe98012-67fe-ba40-250e-8030e300c402`), root `.g-btn` link with `[.g-btn-icon, .g-btn-text, .g-btn-icon]`. Both icons are `aria-hidden` spans holding the arrow SVG embed (stroke `currentColor`). The leading one has the combo class `is-lead` (opacity 0, `margin-left: -2.25rem`, Nav variant `-1.75rem`, `translateX(-3em)`) so it stays hidden in the Designer too.
+
+| Variant | Background | Text | Arrow | Padding | Gap |
+|---|---|---|---|---|---|
+| Black (base) | neutral/black | white | brand/lime | 16 / 32 | 16 |
+| White | neutral/white | black | brand/lavender | 16 / 32 | 16 |
+| Nav | brand/lavender | black, 14px | black | 8 / 24 | 8 |
+
+Hover animation lives in `assets/css/theme/hovers.css`, copied from the old site: leading arrow slides in, text shifts by `--g-btn-shift` (arrow width + gap: 2.25rem, Nav 1.75rem), trailing arrow slides out, 0.7s signature ease. The Nav override targets Webflow's variant class `.w-variant-90e56e4c-2568-47b3-3a95-2572a1efbc4e`; if that variant is ever recreated, update the class in `hovers.css`.
+
+## Heading component (V2)
+
+Variants: Base (H2 look), H1, H3, H4, H5, H6, Display, Serif H1. Each overrides `.g-heading` with the matching typography variables.
+
+## Tag styles
+
+Body and h1-h6 defaults come from the Toolkit block in the Global Styles component (second embed), so they show in the Designer too and update when values change in the Toolkit. `assets/css/theme/global.css` only adds what the Toolkit doesn't: `strong` at 500 and links underlined in lavender.
+
+## Root scaling
+
+Opnovix's formula, tuned to match the old Baunfire site on desktop. Below the Toolkit end line in that same Global Styles embed, `html` font-size is 16px up to a 1440px viewport, grows linearly to 21.33px at 1920px, then stays there (`--size-unit` 16 → `--size-unit-max` 21.3333 over `--size-container-min` 1440 → `--size-container-max` 1920). That equals the old site's `100vw / 90` from 1440 up, so large desktops look the same size as before. Mobile to desktop is handled by the Toolkit clamps (viewport min 393px → max 1440px), which are at their max by 1440, so above that everything scales together. Below 1440 we deliberately don't shrink like the old site did (it dropped body text to 11-14px on laptops).
+
+## Links
+
+- Link 1: Body 1 size, line height 160%, underline in lavender.
+- Link 2: 12px, line height 130%, underline.
+
+## Baunfire Toolkit app
+
+Token values are managed through the Baunfire Toolkit Webflow app (Apps panel, Project > Edit design values) (tabs: Range and fonts, Type, Colors, Buttons, Spacing). It reads the variables, takes desktop and mobile px, and writes the fluid `clamp()` values itself. Use it for any fluid value: the Webflow MCP fails on custom (`clamp`/`calc`) variable values.
+
+Type tab entries (tracking is px, desktop / mobile):
+
+| Style | Font | Desktop | Mobile | Line % | Tracking D | Tracking M | Weight |
+|---|---|---|---|---|---|---|---|
+| H1 | Heading | 56 | 32 | 100 | -2.24 | -1.28 | 600 |
+| H2 | Heading | 40 | 28 | 120 | -1.6 | -1.12 | 600 |
+| H3 | Heading | 28 | 20 | 120 | -0.28 | -0.8 | 600 |
+| H4 | Body (Graphik Medium) | 16 | 16 | 130 | -0.48 | -0.48 | 500 |
+| H5, H6 | off | | | | | | |
+| Paragraph LG | off | | | | | | |
+| Paragraph Base | Body | 16 | 16 | 180 | -0.16 | -0.16 | 400 |
+| Paragraph SM | Body | 14 | 14 | 180 | -0.14 | -0.14 | 400 |
+| Paragraph XS | Body | 12 | 12 | 130 | 0 | 0 | 400 |
+| Caption | Body | 12 | 12 | 130 | 0 | 0 | 400 |
+| Eyebrow | Body | 12 | 12 | 150 | 1 | 1 | 400 |
+| Button text | Body | 16 | 16 | 180 | -0.16 | -0.16 | 400 |
+| Display (add) | Heading | 80 | 36 | 100 | -3.2 | -1.44 | 800 (UPPER) |
+| Serif H1 (add) | Serif | 56 | 32 | 120 | -2.24 | -0.96 | 400 |
+| Quote 1 (add) | Body | 28 | 20 | 160 | -0.56 | -0.4 | 400 |
+| Quote 2 (add) | Body | 20 | 20 | 150 | -0.2 | -0.4 | 400 |
+
+Range: 393 to 1440. Container padding: 80 desktop, 20 mobile.
+
+The toolkit runs in a cross-origin iframe, so Claude can only drive it through Claude in Chrome (click and type, no scripting). The Webflow MCP cannot write custom `clamp()` values; use the toolkit for those.

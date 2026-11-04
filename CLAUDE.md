@@ -67,7 +67,7 @@ npm run build    # build:css && build:js
 
 ## Architecture
 
-`baunfire` (`assets/js/app/baunfire.js`) is a tiny module registry on `window`. `app/index.js` registers `Global`, `Animation`, and every block, then calls `baunfire.ready()` on DOM ready.
+`baunfire` (`assets/js/app/baunfire.js`) is a tiny module registry on `window`. `app/index.js` registers `Global`, `Header` (`site/header.js`), and every block, then calls `baunfire.ready()` on DOM ready.
 
 A block is one file in `assets/js/blocks/`:
 
