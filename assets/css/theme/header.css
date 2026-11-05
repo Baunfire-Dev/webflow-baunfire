@@ -30,10 +30,6 @@
 		background-color: rgba(234, 233, 232, 0.8);
 	}
 
-	&-logo svg {
-		@apply overflow-visible;
-	}
-
 	&-link {
 		transition: padding var(--g-header-ease);
 

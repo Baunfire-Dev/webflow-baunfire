@@ -105,6 +105,6 @@ To add a link, open the Footer component, duplicate a Footer Link and set its pr
 ### Motion
 
 - Links use the old site's "alt" underline (same rule as the header contact links): 25% line that wipes out right and back in from the left.
-- The logo uses the shared `[data-hover-logo]` hover (same as the header).
+- The logo uses the shared `[data-hover-logo]` hover (same as the header). `hovers.css` sets `overflow: visible` on `[data-hover-logo] svg` so the jumping paths aren't clipped; any new logo with `data-hover-logo` gets it automatically.
 - Reveal (`data-reveal-group` on the old site) and section theme come with steps 3h and 3b.
 

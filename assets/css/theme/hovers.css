@@ -74,3 +74,7 @@
 		transition-delay: 0.3s;
 	}
 }
+
+[data-hover-logo] svg {
+	@apply overflow-visible;
+}
