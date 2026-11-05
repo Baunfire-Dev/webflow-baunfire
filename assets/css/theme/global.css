@@ -90,3 +90,16 @@ a {
 		visibility: hidden;
 	}
 }
+
+html {
+	scrollbar-width: none;
+}
+
+body {
+	-ms-overflow-style: none;
+
+	&::-webkit-scrollbar,
+	& ::-webkit-scrollbar {
+		display: none;
+	}
+}

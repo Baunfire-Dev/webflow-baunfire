@@ -120,7 +120,7 @@ Global Styles (component)
 Header (component)             outside the container: stays on screen between pages
 main.g-main [data-barba="container"] [data-barba-namespace="<page>"]
   sections...
-  Footer (component)           inside the container, so it fades with the page like the old site
+Footer (component)             outside the container (and outside main): stays on screen between pages, does not fade
 ```
 
 Duplicate an existing page to get this structure. The body gets `data-barba="wrapper"` from JS.

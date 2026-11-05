@@ -43,7 +43,8 @@ Uploaded to Baunfire V2 (woff):
 - Scroll (3a): Lenis matches the old site (lerp 0.165, wheelMultiplier 1.25). With `prefers-reduced-motion: reduce`, wheel smoothing is off (native scroll) and updates live if the setting changes; `window.__reduceMotion` is the shared media query for later reveals. Lenis's own CSS is now in the bundle (it was missing): stops touch scroll under the open menu, keeps `[data-lenis-prevent]` areas contained.
 
 - Barba was moved ahead of 3b so every later block is built on the page lifecycle. Transitions copy the old site exactly; plumbing borrows Voya (Webflow re-init, nav state) and improves on both: per-page `gsap.context` + returned cleanups instead of killing every ScrollTrigger, header outside the container, first-load cover waits for fonts.
-- Footer sits inside the Barba container (like the old site) so it fades with the page.
+- Footer stays outside `main` and outside the Barba container (correct HTML). It does not fade with the page like the old site did; if that becomes a problem, wrap `main` + footer in a `div` container instead of moving the footer back in.
+- Scrollbars are hidden site-wide like the old site (`global.css`): page and inner scroll areas still scroll, only the bar is hidden.
 
 ## Open
 
