@@ -9,7 +9,19 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, CustomEase);
 
 Object.entries(motion.ease).forEach(([name, curve]) => CustomEase.create(name, curve.join(',')));
 
-const lenis = new Lenis({ anchors: true });
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const lenis = new Lenis({
+    anchors: true,
+    lerp: 0.165,
+    wheelMultiplier: 1.25,
+    smoothWheel: !reduceMotion.matches,
+});
+
+reduceMotion.addEventListener('change', (e) => {
+    lenis.options.smoothWheel = !e.matches;
+});
+
 new ResizeObserver(() => lenis.resize()).observe(document.body);
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add((time) => lenis.raf(time * 1000));
@@ -22,5 +34,6 @@ window.CustomEase = CustomEase;
 window.Lenis = Lenis;
 window.__lenis = lenis;
 window.__motion = motion;
+window.__reduceMotion = reduceMotion;
 
 export { gsap, ScrollTrigger, ScrollToPlugin, CustomEase, Lenis, motion };

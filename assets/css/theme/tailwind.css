@@ -2,6 +2,8 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
+@import "lenis/dist/lenis.css";
+
 @import "global";
 @import "header";
 @import "footer";

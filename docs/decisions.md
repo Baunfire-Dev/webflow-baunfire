@@ -40,7 +40,11 @@ Uploaded to Baunfire V2 (woff):
 
 - Trial: root font scales down below 393 to a 320 floor so fold cover screens (280-344) and small phones fit. Keeps the fluid clamps for 393-1440 and the existing scaling above 1440. Decide after testing on devices whether to keep it.
 
+- Scroll (3a): Lenis matches the old site (lerp 0.165, wheelMultiplier 1.25). With `prefers-reduced-motion: reduce`, wheel smoothing is off (native scroll) and updates live if the setting changes; `window.__reduceMotion` is the shared media query for later reveals. Lenis's own CSS is now in the bundle (it was missing): stops touch scroll under the open menu, keeps `[data-lenis-prevent]` areas contained.
+
 ## Open
+
+- Anchor links are handled twice: Lenis `anchors: true` and `Global.handleAnchorLinks()` (offset -100). Pick one when we build the first in-page anchor.
 
 - Header: verify on baunfirev2.webflow.io at 375, 991, 992 and 1440 once `header.css` / `styles.css` are pushed (compare with baunfire.webflow.io).
 - Nav button text is 14px (Figma Nav variant); the old site uses 16px. Ask the designer which to keep.
