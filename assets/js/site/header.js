@@ -11,7 +11,6 @@ export default defineBlock('header.g-header', (els, baunfire) => {
     const script = () => {
         handleMenu();
         handleScroll();
-        handleLogo();
     };
 
     const isOpen = () => header.dataset.navigationStatus === 'active';
@@ -48,19 +47,6 @@ export default defineBlock('header.g-header', (els, baunfire) => {
 
         window.addEventListener('scroll', update, { passive: true });
         update();
-    };
-
-    const handleLogo = () => {
-        header.querySelectorAll('[data-hover-logo]').forEach((logo) => {
-            const paths = logo.querySelectorAll('path');
-            if (!paths.length) return;
-
-            const tl = gsap.timeline({ paused: true })
-                .to(paths, { y: '-0.25em', duration: 0.4, ease: 'signature', stagger: -0.025 })
-                .to(paths, { y: '0em', duration: 2, ease: 'elastic.out(1, 0.5)', stagger: -0.025 }, '<0.3');
-
-            logo.addEventListener('mouseenter', () => tl.play(0));
-        });
     };
 
     script();

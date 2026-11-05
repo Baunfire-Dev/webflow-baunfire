@@ -1,0 +1,51 @@
+# Where things live
+
+Every value has one home. If you need to change something, this file tells you where to look. If you add something, put it where this file says, so the next person finds it in the same place.
+
+## The rule
+
+1. **If Webflow can express it, it goes in Webflow.** The Designer should show what the live site shows.
+2. **The repo only adds what Webflow can't do:** state, motion, and behavior.
+3. **Never set the same property in two places.** If the repo needs to change a Webflow value in a state (open, scrolled, hovered, dark), the resting value stays in Webflow and the repo only writes the state value.
+
+## Quick lookup
+
+| I want to change... | Look in |
+|---|---|
+| A color, type size, font, spacing or radius token | Baunfire Toolkit app (Apps panel > Project > Edit design values) |
+| Body or h1-h6 defaults | Baunfire Toolkit app (writes the Toolkit block in Global Styles, second embed) |
+| Root font scaling (16px to 1440, up to 21.33px at 1920) | Global Styles component, below the Toolkit end line |
+| How something looks only in the Designer (Edit mode outlines, labels) | Global Styles component, first embed, scoped to `.wf-design-mode` |
+| The size, spacing, color or layout of one element, including breakpoints | Webflow Style panel, on its class |
+| A fluid size that isn't a token | Webflow Style panel: type the `clamp()` into the field |
+| Text, links, images, which items exist | Component props, component instances or the CMS |
+| Markup and structure | Webflow components |
+| Hover, open/closed, scrolled, dark-nav and other state styles | Repo CSS: `assets/css/theme/*.css` or `assets/css/blocks/<block>.css` |
+| Transitions, keyframes, eases | Repo CSS (eases are `--ease-*` in `global.css`) |
+| Anything that runs on scroll, click or load | Repo JS: `assets/js/site/*.js` or `assets/js/blocks/<block>.js` |
+
+## Webflow
+
+- **Variables:** edited through the Baunfire Toolkit only, never by hand in the Variables panel. The Toolkit writes the fluid `clamp()` values.
+- **Classes:** resting styles for every element at every breakpoint. Fluid values that aren't tokens are typed straight into the Style panel (the Designer accepts `clamp()` and `calc()`). The Webflow MCP can't write these, so a developer types them.
+- **Global Styles component:** Toolkit output, root scaling and Designer-only CSS. Nothing else.
+- **Empty elements in the Designer:** Webflow adds `.wf-empty` (placeholder padding and min size) to elements with no children. Intentionally empty ones, like the burger bars, need a reset in the Designer-only CSS (`.wf-design-mode .g-header-burger-bar { padding: 0; min-width: 0; min-height: 0; }`).
+- **Components and props:** all markup. JS doesn't inject structure.
+
+## Repo
+
+- **CSS:** what a class can't hold: selectors on `data-*` states, `:has()`, `::before`/`::after`, transitions, transforms for motion, keyframes, and hover rules limited to `(hover: hover)`.
+- **JS:** behavior. It sets `data-*` attributes; the CSS reacts to them.
+- No static sizes, colors or spacing that the Style panel could hold.
+
+## Examples
+
+- Mobile menu contact titles, emails, address and phone: fluid `clamp()` on `.g-header-contact-title`, `.g-header-contact-link` and `.g-header-contact-address` in the Style panel at the medium breakpoint.
+- Mobile menu tile wipe and overlay fade: `header.css`, because they react to `data-navigation-status`.
+- Button hover arrows: `hovers.css`. Button colors and padding: Webflow (Button component variants).
+
+## Header mobile menu, moved to Webflow
+
+The mobile tile background layers (sand band, sand fade, lavender fade), the dot's size, position and hidden resting state (`opacity: 0`), the link's `position: relative` that anchors the dot, the burger bars' resting offsets (`transform` on `.g-header-burger-bar`, second bar via `nth-child(even)`), and the panel's black text are on the Webflow classes (`.g-header-tile`, `.g-header-dot`, `.g-header-link`, `.g-header-panel`, medium breakpoint where it applies). `header.css` keeps only their transitions, clip-path and transforms.
+
+The tile gradients use hex/rgba, not the sand variable: the Webflow MCP turns a gradient that contains `var()` into a single variable binding. If brand/sand changes, update the gradient colors on `.g-header-tile` too.

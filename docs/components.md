@@ -10,12 +10,17 @@ Webflow component `Header` (`dfaecc0c-c2fc-54f6-aa84-559567f9eeac`). Markup and 
 header.g-header [data-navigation-status] [data-theme-nav] [data-scrolling-started] [data-scrolling-direction]
   .g-container > .g-header-inner            grid 1fr auto 1fr on desktop so the pill is truly centred; flex at 991px and below
     a.g-header-logo [data-hover-logo]       logo SVG embed
-    .g-header-panel                         desktop: holds the pill. 991px and below: full-screen menu (fixed, sand, clip-path wipe)
-      .g-header-panel-inner [data-lenis-prevent]
-        ul.g-header-links                   desktop pill; mobile big link list
-          Header Link instances             one per nav item
-        .g-header-contact                   mobile menu only
-          .g-header-contact-col x2 (g-h4 title + a.g-header-contact-link)
+    .g-header-panel                         desktop: holds the pill. 991px and below: fixed full-screen layer
+      .g-header-overlay [data-navigation-control=toggle]   991px and below: black, fades to 70%
+      .g-header-tile                        991px and below: content-height menu (max 100svh), white with sand top band,
+                                            sand fade and lavender fade, clip-path wipe
+        .g-header-panel-inner [data-lenis-prevent]   scrolls when taller than the screen
+          ul.g-header-links                 desktop pill; mobile big link list
+            Header Link instances           one per nav item
+          .g-header-contact                 mobile menu only: Let's talk business / Say hello
+            .g-header-contact-col x2 (.g-header-contact-title + a.g-header-contact-link)
+          .g-header-contact                 mobile menu only: Our office
+            .g-header-contact-col (title + .g-header-contact-address + phone link)
     .g-header-actions
       .g-header-cta-desktop > Button (Nav variant)    hidden at 991px and below
       a.g-header-cta                                   "Contact" pill, shown at 991px and below
@@ -44,7 +49,7 @@ the CSS matches the variant class and both `data-wf--header--variant="edit"` and
 | Group | Props |
 |---|---|
 | Button | Button Text, Button Link, Mobile Button Text (default "Contact", uses Button Link) |
-| Mobile menu | Contact 1/2 Title, Email, Link |
+| Mobile menu | Contact 1/2 Title, Email, Link; Office Title, Office Address (multi-line), Office Phone, Office Phone Link |
 
 Nav links are Header Link instances, not Header props.
 
@@ -63,6 +68,43 @@ Nav links are Header Link instances, not Header props.
 - Pill: rgba(0,0,0,.08) with a 10px blur; frosted rgba(234,233,232,.8) once scrolling starts (dark: rgba(46,45,44,.8)). Links 14px, -2% tracking.
 - Desktop link hover and current page: dot slides in and the label shifts right 0.875rem.
 - Logo hover: paths jump up 0.25em with a stagger and settle with an elastic ease.
-- Mobile (991px and below): Contact pill (12px, 32px tall) and a 48x32 menu pill that turns lavender when open. The menu wipes down full screen
-  (clip-path, 1s), links at H2 size with 1.6 line height, indented 1.25rem for the current-page dot, contact block 3rem below. Lenis stops while open.
+- Mobile (991px and below): Contact pill (12px, 32px tall) and a 48x32 menu pill that turns lavender when open. The tile wipes down
+  (clip-path, 1s) over a 70% black overlay and is only as tall as its content. Links at H2 size with 1.6 line height, indented 1.25rem;
+  the current page gets an 0.55rem lavender dot. Contact rows 3rem below: titles in the heading font at 600, fluid 17px (393 and below) to 20px at 991; links, address and phone fluid 12px to 14px at 991 (old site reaches 20.2 / 14.3 there). Set as `clamp()` on the Webflow classes at the medium breakpoint, not in `header.css`. The office address is text/secondary (#4D4D4D) at 75% opacity, like the old site; titles, emails and phone stay black.
+  Contact links have the old site's "alt" underline: a 25% underline that wipes out to the right and back in from the left on hover.
+  Lenis stops while open.
 - All 0.7s on the signature ease unless noted.
+
+## Footer
+
+Webflow component `Footer` (`20254705-98ce-8072-7ebf-f4333056552f`). Layout and type live on the Webflow classes; the link hover is in `assets/css/theme/hovers.css`; logo hover and the current year are blocks (`hover-logo.js`, `current-year.js`). Spacing from Figma (desktop `778:1680`, mobile `792:19976`), behavior from the old site.
+
+### Structure
+
+```
+footer.g-footer
+  .g-container > .g-footer-inner          desktop: row, space-between, 64 top / 32 bottom. 991px and below: column-reverse, gap 64, 32 / 32
+    .g-footer-brand                       desktop: min-height 16rem, logo top, legal bottom. 991px and below: mark, then legal, gap 24
+      a.g-footer-logo [data-hover-logo]   full logo (same SVG as the header), 150px wide, hidden at 991px and below
+      .g-footer-mark [aria-hidden]        brand mark, 25px, shown at 991px and below only
+      .g-footer-legal                     gap 24 (16 at 991px and below)
+        .g-footer-legal-links             Footer Link instances, gap 16 (12 at 991px and below)
+        p.g-footer-copyright              12px, text/secondary; 50% opacity at 991px and below; year in span[data-current-year]
+    .g-footer-cols                        desktop: grid 191 / 191 / 191 / auto, gap 24, 736 wide, 8 top. 991px: 4 equal columns. 767px: 185 / 1fr, row gap 48
+      .g-footer-col                       title + list, gap 32 (20 at 991px and below)
+        .g-h4                             column title
+        .g-footer-list                    Footer Link instances, gap 16 (20 at 991px and below)
+        .g-footer-list.is-text            plain p.g-footer-text items (Locations), gap 8 at 991px and below
+```
+
+### Footer Link
+
+Component `Footer Link` (`72f31f01-33d3-1c0e-e230-f0320a42a191`), group 2 - Site Navigation. `a.g-footer-link > div`. Props: Text, Link.
+To add a link, open the Footer component, duplicate a Footer Link and set its props. Locations are plain text: duplicate a `g-footer-text` paragraph.
+
+### Motion
+
+- Links use the old site's "alt" underline (same rule as the header contact links): 25% line that wipes out right and back in from the left.
+- The logo uses the shared `[data-hover-logo]` hover (same as the header).
+- Reveal (`data-reveal-group` on the old site) and section theme come with steps 3h and 3b.
+

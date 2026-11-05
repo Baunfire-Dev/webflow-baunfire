@@ -14,6 +14,15 @@
 - Page transitions use Barba, like the old site (fade out 0.4s, fade in with reveals). Blocks must support cleanup between pages.
 - The old Shift+G design grid overlay is dropped.
 - Step 3 starts with the header, then scroll foundations, section themes, footer, gradients, cursor, page transitions, reveals.
+- Root font scaling follows Opnovix's formula, tuned to the old site above 1440 (see `design-tokens.md` > Root scaling). Below 1440 we keep Toolkit clamps and do not copy the old site's per-breakpoint scaling. Reasons and measurements: "Font scaling vs the old site" below.
+- The header has one nav list for desktop and mobile. Each item is a `Header Link` component instance inside the Header component; editors add or remove items there.
+- The Header has a Preview / Edit variant (Innocaption mechanic). Edit only changes the Designer, via `.wf-design-mode` CSS in the first Global Styles embed.
+- The mobile and tablet menu copies the old site: content-height tile over a 70% overlay, contact rows plus "Our office", old typography and underline hover.
+- Every value has one home, and anything Webflow can express lives in Webflow so the Designer matches the live site. The repo only adds state, motion and behavior. Rules in `where-things-live.md`.
+- Footer: spacing and type from Figma, behavior from the old site (alt underline links, logo hover, live year). Social links are the old site's real ones (Linkedin, Instagram, X) instead of Figma's placeholder Linkedin / Meta / Insta. The Figma mobile frame's "Contact" column with a phone number is not used; mobile shows the same four columns as desktop.
+- Footer 768-991: mobile stacking (mark + legal under the columns) with the four columns side by side; 767 and below switches to the 2 x 2 grid.
+- The logo hover is one shared block (`[data-hover-logo]`), used by the header and footer logos.
+- Nav link text stays as Figma/V2 ("Insights", not the old "Latest").
 
 ## Fonts
 
@@ -29,5 +38,34 @@ Uploaded to Baunfire V2 (woff):
 
 ## Open
 
-None right now.
+- Header: verify on baunfirev2.webflow.io at 375, 991, 992 and 1440 once `header.css` / `styles.css` are pushed (compare with baunfire.webflow.io).
+- Nav button text is 14px (Figma Nav variant); the old site uses 16px. Ask the designer which to keep.
+- Header variant prop is still named "Variant"; rename to "Mode" in the Designer if wanted (the API can't rename variant props; CSS already handles both names).
+- Tablet type size: if the client wants tablets to feel bigger, raise the tablet range in the Toolkit (e.g. body 17-18px around 768-991) rather than copying the old scaling. Decide once real sections exist.
+
+## Font scaling vs the old site
+
+The old site uses the Osmo scaling system: `body` font-size = viewport / (design width / 16), clamped per breakpoint band (desktop 992-1920 on a 1440 design, tablet 768-991 on 834, mobile landscape 480-767 on 393, mobile portrait 320-479 on 393). Everything is in em, so all type and spacing scale together inside each band and jump at every band edge.
+
+Measured on baunfire.webflow.io vs V2 tokens (px):
+
+| Width | Old body | V2 body | Old small text (p-xs) | V2 small text | Old hero H1 | V2 H1 |
+|---|---|---|---|---|---|---|
+| 375 (iPhone SE) | 15.3 | 16 | 11.5 | 12 | 34 | 32 |
+| 767 | 31.2 | 16 | 23.4 | 12 | 70 | 41 |
+| 768 | 14.7 | 16 | 11.1 | 12 | 71 | 41 |
+| 991 | 19.0 | 16 | 14.3 | 12 | 92 | 46 |
+| 992 | 11.0 | 16 | 8.3 | 12 | 55 | 46 |
+| 1280 | 14.2 | 16 | 10.7 | 12 | 71 | 52 |
+| 1440 | 16 | 16 | 12 | 12 | 80 | 56 |
+
+(The old hero H1 is its display style; V2 Display is 36 to 80, equal to the old at 1440.)
+
+Why the old site can look more readable at 991: its tablet band stretches an 834 design to the window, so at 991 everything is about 19% larger (at 767 body text is 31px). The cost: at 992 everything shrinks about 42% in one pixel and small text is under 12px on most laptops (8.3px at 992).
+
+Why V2 keeps its approach (for the client):
+1. Text never goes below its designed size; the old site drops small text to 8px on laptops.
+2. No jumps at breakpoints; sizes change smoothly from phone to desktop.
+3. Matches Figma exactly at 393 and 1440, and above 1440 grows like the old site.
+4. Editors set sizes in the Toolkit and see exactly that size, with no hidden scaling.
 

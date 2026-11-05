@@ -26,7 +26,7 @@ const imageHTML = (image, hidden) => `
 
 ## Docs
 
-`docs/` holds the rebuild context: plan, design tokens, old-site audit and decisions. Read `docs/README.md` first and keep the files current as steps finish.
+`docs/` holds the rebuild context: plan, design tokens, old-site audit and decisions. Read `docs/README.md` first and keep the files current as steps finish. `docs/where-things-live.md` decides whether a value goes in Webflow or the repo; follow it.
 
 ## What this repo is
 

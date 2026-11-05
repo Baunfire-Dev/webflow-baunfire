@@ -23,7 +23,7 @@ Figma section components live in the "Components" frames on the style guide page
 |---|---|---|
 | 1 | Design tokens: map Figma onto the V2 toolkit variables, upload fonts | Done |
 | 2 | Base classes: g-h*, g-p-*, g-eyebrow, g-btn, g-container, g-section on new tokens | Done |
-| 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | 3c header built, waiting on review; next 3a |
+| 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | 3c header rebuilt (verify after push). 3d footer built out of order on request (see `components.md` > Footer); verify after publish + push. Next: 3a |
 | 4 | Old-site code audit: catalogue every animation in its style.css / index.js | Unblocked: readable through Claude in Chrome; button hover done |
 | 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | Not started |
 | 6 | Inner pages and CMS templates | Not started |
@@ -42,3 +42,28 @@ Figma section components live in the "Components" frames on the style guide page
 10. Kind words from kind clients
 11. Large CTA
 12. Footer
+
+## Current state (handoff)
+
+Last updated after the header rebuild. Pick up here.
+
+Done since step 2:
+- Root font scaling in the Global Styles component (16px to 1440, linear to 21.33px at 1920). See `design-tokens.md` > Root scaling.
+- Tag styles now come from the Toolkit embed; `global.css` only keeps `strong` and the lavender link underline.
+- Header restructured (see `components.md` > Header): one shared nav list of `Header Link` instances, a panel that is the desktop pill and the mobile menu, mobile Contact pill, office block, Preview/Edit mode.
+- Old-site nav and font scaling measured (see `old-site-audit.md` > Measurements and `decisions.md` > Font scaling vs the old site).
+
+Waiting on the developer:
+- Commit and push `assets/css/theme/header.css`, `assets/css/bundles/styles.css` and `docs/` (check `git status` for anything else).
+- After the push and a publish, compare baunfirev2.webflow.io and baunfire.webflow.io at 375, 991, 992, 1440, menu open and closed.
+
+Next: 3a scroll foundations (Lenis lerp 0.165, wheelMultiplier 1.25, reduced motion), then 3b section themes.
+
+## Working notes for Claude
+
+- Repo on the developer's machine: `C:\Users\shini\Documents\Baunfire\webflow-baunfire` (Cowork mounts it at `$HOME/mnt/webflow-baunfire`). Edit there, don't stage files.
+- CSS build: `npx tailwindcss -i assets/css/theme/tailwind.css -o assets/css/bundles/styles.css --postcss --minify`.
+- JS build from the Linux VM needs the Linux esbuild binary (node_modules were installed on Windows): `ESBUILD_BINARY_PATH=$HOME/esb/node_modules/@esbuild/linux-x64/bin/esbuild node build/compile-scripts.js` (install `@esbuild/linux-x64` into `$HOME/esb` first if missing).
+- Webflow MCP limits found so far: custom `clamp()`/`calc()` variable values fail (use the Baunfire Toolkit app), but `clamp()` works as a style property value; a `background-image` gradient containing `var()` gets collapsed into one variable binding, so write gradient colors as hex/rgba; tag selectors are not reachable; variant props can't be renamed; `transform_element_to_component` only works on page-level elements (build on a page, transform, insert instances, delete the page copy); "id" is a reserved attribute name; text set at build time inside new link blocks often doesn't stick, bind it to a prop instead.
+- Measuring live sites: prefer scripts over screenshots. The Chrome window may refuse to resize; load the page in a same-origin iframe of the target width (`document.documentElement.innerHTML = '<iframe src="/" style="width:991px;height:1200px">'`) and read computed styles from `iframe.contentDocument`. The old site needs the password session first.
+- Other reference sites in the workspace: Opnovix `6ab413abaaaf04318cad7f8b` (root scaling source), Innocaption `6abc1b12e6c5aa93453fc1d3` (Header Mode variant source; its Edit CSS is in its Global Styles second embed).

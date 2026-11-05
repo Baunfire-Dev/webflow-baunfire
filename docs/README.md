@@ -4,6 +4,7 @@ Working context for the Baunfire V2 rebuild. Read these before touching Webflow 
 
 | File | What it holds |
 |---|---|
+| `where-things-live.md` | Where each kind of value goes (Toolkit, Global Styles, Style panel, repo) and where to look to change it |
 | `rebuild-plan.md` | Goal, sources, step order, current status |
 | `design-tokens.md` | Figma tokens and how they map to the V2 Webflow variables |
 | `components.md` | Structure, props, states and motion of the shared components (Header, ...) |

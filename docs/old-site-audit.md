@@ -85,3 +85,15 @@ Markup: `.btn > .btn__inner > [arrow, text, arrow]`, inner has `overflow: hidden
 - Themes via `data-theme`: neutral (dark bg, lime arrow), nav (smaller), copy, link.
 
 Rebuilt in V2 as `assets/css/theme/hovers.css` (see `design-tokens.md` > Buttons).
+
+## Measurements (live site, for matching)
+
+Nav, desktop (values at 1440 design size): bar about 92px tall; pill 40px tall, rgba(0,0,0,.08) with 10px blur, 16px side padding, links 14px Graphik, -2% tracking, 16px padding each side; "Let's talk" button lavender, 16px text, 40px tall, 24px side padding.
+
+Nav, 991px and below (design px):
+- Right side: "Contact" pill (rgba(0,0,0,.08), 12px text, 32px tall, 16px side padding) and a 48x32 menu pill whose lavender background fades in when open.
+- Menu: `.nav-mobile__tile` is only as tall as its content (max the screen) over `.nav-mobile__dark` (black, opacity .7). Tile top band 92px sand; below it white with a sand fade (256px, eased stops) at the top and a 50% lavender fade (256px) at the bottom. Clip-path wipe 1s open, 0.7s close, ease 0.55,0.05,0.05,1.
+- Content: padding 48 top, 60 bottom, 48 between blocks. Links 28px Graphik, line height 1.6, 6px apart, 20px side padding; current page dot 8.8px lavender at translateX(-1em).
+- Contact rows: padding 0 20 8, 40px column gap, equal columns. Titles `h-xxs` Avantt 17px / 600 / 1.3 with 10px top margin; emails 12px with `data-underline-link="alt"` (25% underline that wipes out right, back in from left after 0.3s). Second row "Our office": address 12px / 1.3 (padding 8 0 20) and phone link.
+
+Font scaling: Osmo system, see `decisions.md` > Font scaling vs the old site.
