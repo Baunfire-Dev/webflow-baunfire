@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { CustomEase } from 'gsap/CustomEase';
 import Lenis from 'lenis';
+import barba from '@barba/core';
 import motion from '../../../assets/json/motion.json';
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, CustomEase);
@@ -32,8 +33,9 @@ window.ScrollTrigger = ScrollTrigger;
 window.ScrollToPlugin = ScrollToPlugin;
 window.CustomEase = CustomEase;
 window.Lenis = Lenis;
+window.barba = barba;
 window.__lenis = lenis;
 window.__motion = motion;
 window.__reduceMotion = reduceMotion;
 
-export { gsap, ScrollTrigger, ScrollToPlugin, CustomEase, Lenis, motion };
+export { gsap, ScrollTrigger, ScrollToPlugin, CustomEase, Lenis, barba, motion };

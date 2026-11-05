@@ -5,11 +5,14 @@ const { templateURL } = config;
 
 export const Global = {
     init() {
-        this.handleAnchorLinks();
-        this.observeCollectionLists();
-        this.handleHubspotForms();
         this.observePageHeight();
+    },
+
+    mount(els, baunfire, container) {
         this.handleCurrentYear();
+        this.handleAnchorLinks(container);
+        this.handleHubspotForms(container);
+        return this.observeCollectionLists(container);
     },
 
     handleCurrentYear() {
@@ -135,8 +138,8 @@ export const Global = {
         document.body.appendChild(script);
     },
 
-    handleAnchorLinks() {
-        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    handleAnchorLinks(root = document) {
+        root.querySelectorAll('a[href^="#"]').forEach((anchor) => {
             anchor.addEventListener('click', (e) => {
                 const hash = anchor.getAttribute('href');
                 if (!hash || hash === '#' || hash === '#0') return;
@@ -190,8 +193,8 @@ export const Global = {
         gsap.to(proxy, props);
     },
 
-    observeCollectionLists() {
-        const wraps = document.querySelectorAll(".w-dyn-list");
+    observeCollectionLists(root = document) {
+        const wraps = root.querySelectorAll(".w-dyn-list");
         if (!wraps.length) return;
 
         let raf;
@@ -209,6 +212,12 @@ export const Global = {
             mo.observe(wrap, { childList: true });
             ro.observe(wrap);
         });
+
+        return () => {
+            cancelAnimationFrame(raf);
+            mo.disconnect();
+            ro.disconnect();
+        };
     },
 
     screenSizeChange() {
@@ -275,8 +284,8 @@ export const Global = {
         return decimals ? s[0] + "." + ((s[1] || "") + "00000000").substr(0, decimals) : s[0];
     },
 
-    handleHubspotForms() {
-        const forms = document.querySelectorAll(".g-hs-form");
+    handleHubspotForms(root = document) {
+        const forms = root.querySelectorAll(".g-hs-form");
         if (!forms.length) return;
 
         const stylizeBtn = (container) => {
@@ -335,6 +344,16 @@ export const Global = {
             return island?.closest('.g-hs-form') || null;
         };
 
+        const startForms = () => forms.forEach(form => {
+            form.classList.add('hs-form-frame');
+            form._hsTimeout = setTimeout(() => showError(form), 10000);
+            this.importHubspotScript(form.dataset.portalId).catch(() => showError(form));
+        });
+
+        if (this._hsListening) return startForms();
+
+        this._hsListening = true;
+
         window.addEventListener('hs-form-event:on-ready', (event) => {
             const container = resolveContainer(event);
             if (!container) return;
@@ -356,11 +375,7 @@ export const Global = {
             baunfire.Global.screenSizeChange();
         });
 
-        forms.forEach(form => {
-            form.classList.add('hs-form-frame');
-            form._hsTimeout = setTimeout(() => showError(form), 10000);
-            this.importHubspotScript(form.dataset.portalId).catch(() => showError(form));
-        });
+        startForms();
     },
 };
 

@@ -87,7 +87,9 @@ export default defineBlock('section.<name>', (els, baunfire) => {
 });
 ```
 
-`els` is the `querySelectorAll` result for the selector — the module is skipped entirely when nothing matches, so no guard is needed. The second arg is the `baunfire` object. `init` runs once.
+`els` is the `querySelectorAll` result for the selector inside the current page container — the block is skipped when nothing matches, so no guard is needed. Args: `(els, baunfire, container)`. Blocks run on every page (Barba): each one runs inside a `gsap.context`, so its tweens and ScrollTriggers are reverted automatically when the page leaves. If a block adds listeners or observers, return a cleanup function from the callback and it runs on leave.
+
+Site modules (`site/*.js`) can have `init(baunfire)` (once, on first load, for things outside the container such as the header) and `mount(els, baunfire, container)` (every page, same rules as blocks). `Transitions` (`site/transitions.js`) runs Barba with the old site's transitions and calls `baunfire.mount(container)` / `unmount()`; it must stay last in `registerModules`.
 
 GSAP, ScrollTrigger, ScrollToPlugin and Lenis are loaded by `core.min.js` and put on `window`, so blocks use bare `gsap` / `ScrollTrigger` without importing. Lenis drives `ScrollTrigger.update` and `gsap.ticker`.
 

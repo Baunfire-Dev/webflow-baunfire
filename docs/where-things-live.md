@@ -20,6 +20,7 @@ Every value has one home. If you need to change something, this file tells you w
 | A fluid size that isn't a token | Webflow Style panel: type the `clamp()` into the field |
 | Text, links, images, which items exist | Component props, component instances or the CMS |
 | Markup and structure | Webflow components |
+| Page skeleton (transition cover, header, Barba container, footer) | Duplicate an existing page; see `components.md` > Page transitions |
 | Hover, open/closed, scrolled, dark-nav and other state styles | Repo CSS: `assets/css/theme/*.css` or `assets/css/blocks/<block>.css` |
 | Transitions, keyframes, eases | Repo CSS (eases are `--ease-*` in `global.css`) |
 | Behavior of one section | Repo JS: `assets/js/blocks/<block>.js` (`defineBlock('section.<name>')`) |

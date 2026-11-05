@@ -108,3 +108,29 @@ To add a link, open the Footer component, duplicate a Footer Link and set its pr
 - The logo uses the shared `[data-hover-logo]` hover (same as the header). `hovers.css` sets `overflow: visible` on `[data-hover-logo] svg` so the jumping paths aren't clipped; any new logo with `data-hover-logo` gets it automatically.
 - Reveal (`data-reveal-group` on the old site) and section theme come with steps 3h and 3b.
 
+## Page transitions (Barba)
+
+Old site's transitions, rebuilt in `assets/js/site/transitions.js`; Barba (`@barba/core` 2.10.3) ships in `core.min.js`.
+
+Every page needs, in the body, in this order:
+
+```
+Page Transition (component)    div.g-transition [data-transition-panel], fixed full-screen page-colored cover, z 200, hidden in the Designer
+Global Styles (component)
+Header (component)             outside the container: stays on screen between pages
+main.g-main [data-barba="container"] [data-barba-namespace="<page>"]
+  sections...
+  Footer (component)           inside the container, so it fades with the page like the old site
+```
+
+Duplicate an existing page to get this structure. The body gets `data-barba="wrapper"` from JS.
+
+Motion (same as the old site):
+- First load: page scrolls to top, blocks mount, the cover hides once fonts are ready (max 1s; CSS releases it after 4s if JS fails).
+- Leave: current page fades out, 0.4s, neutral ease.
+- Enter: new page is fixed on top, fades in 0.5s starting at 0.5s; at 0.4s the scroll resets and Lenis restarts, then blocks mount.
+- Same-page links use the same fade ("self" transition). Reduced motion swaps instantly.
+- Between pages: blocks are unmounted (GSAP context reverted, cleanup functions run), Webflow page id and title sync, Webflow scripts re-init, `w--current` / `aria-current` update on links outside the container (header dot follows).
+
+Test page: `/transition-test` (duplicate of Home). Delete it when real inner pages exist.
+

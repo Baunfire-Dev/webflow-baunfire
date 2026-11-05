@@ -1,7 +1,4 @@
-import { defineBlock } from '../app/baunfire.js';
-
-export default defineBlock('header.g-header', (els, baunfire) => {
-    const header = els[0];
+const setupHeader = (header, baunfire) => {
     const burger = header.querySelector('.g-header-burger');
     const toggles = header.querySelectorAll('[data-navigation-control="toggle"]');
     const menuLinks = header.querySelectorAll('.g-header-panel a');
@@ -50,4 +47,13 @@ export default defineBlock('header.g-header', (els, baunfire) => {
     };
 
     script();
-});
+};
+
+export const Header = {
+    init(baunfire) {
+        const header = document.querySelector('header.g-header');
+        if (header) setupHeader(header, baunfire);
+    },
+};
+
+export default Header;

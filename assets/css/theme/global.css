@@ -79,3 +79,14 @@ a {
 	text-decoration-color: var(--_palette---brand--lavender);
 	text-decoration-thickness: from-font;
 }
+
+.g-transition {
+	animation: g-transition-release 0s linear 4s forwards;
+}
+
+@keyframes g-transition-release {
+	to {
+		opacity: 0;
+		visibility: hidden;
+	}
+}

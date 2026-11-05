@@ -2,11 +2,15 @@ import baunfire from '../app/baunfire.js';
 
 export const Animation = {
     init() {
-        this.handleLogo();
+        this.handleLogo(document, (logo) => !logo.closest('[data-barba="container"]'));
     },
 
-    handleLogo() {
-        document.querySelectorAll('[data-hover-logo]').forEach((logo) => {
+    mount(els, baunfire, container) {
+        this.handleLogo(container);
+    },
+
+    handleLogo(root, filter = () => true) {
+        [...root.querySelectorAll('[data-hover-logo]')].filter(filter).forEach((logo) => {
             const paths = logo.querySelectorAll('path');
             if (!paths.length) return;
 
