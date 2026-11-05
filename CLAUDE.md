@@ -67,7 +67,9 @@ npm run build    # build:css && build:js
 
 ## Architecture
 
-`baunfire` (`assets/js/app/baunfire.js`) is a tiny module registry on `window`. `app/index.js` registers `Global`, `Header` (`site/header.js`), and every block, then calls `baunfire.ready()` on DOM ready.
+`baunfire` (`assets/js/app/baunfire.js`) is a tiny module registry on `window`. `app/index.js` registers `Global`, `Animation` (`site/animation.js`), `Header` (`site/header.js`), and every block, then calls `baunfire.ready()` on DOM ready.
+
+Where JS goes (same as Opnovix): `blocks/` for one section each, `site/` for site-wide behavior (`animation.js` motion such as the logo hover and later reveals, `global.js` utilities such as the current year), `helpers/` for plain functions that blocks import (create the folder with its first helper).
 
 A block is one file in `assets/js/blocks/`:
 

@@ -21,7 +21,9 @@
 - Every value has one home, and anything Webflow can express lives in Webflow so the Designer matches the live site. The repo only adds state, motion and behavior. Rules in `where-things-live.md`.
 - Footer: spacing and type from Figma, behavior from the old site (alt underline links, logo hover, live year). Social links are the old site's real ones (Linkedin, Instagram, X) instead of Figma's placeholder Linkedin / Meta / Insta. The Figma mobile frame's "Contact" column with a phone number is not used; mobile shows the same four columns as desktop.
 - Footer 768-991: mobile stacking (mark + legal under the columns) with the four columns side by side; 767 and below switches to the 2 x 2 grid.
-- The logo hover is one shared block (`[data-hover-logo]`), used by the header and footer logos.
+- The logo hover is one shared behavior on `[data-hover-logo]` (`Animation.handleLogo()`), used by the header and footer logos.
+- JS layout follows Opnovix: `blocks/` for sections (`section.<name>`), `site/` for site-wide behavior (Global, Animation, Header), `helpers/` for plain functions that blocks import. `helpers/` is created with its first function.
+- `container/max` is 90rem (was 120rem): with root scaling it stops at 1920px above a 1920 viewport, like the old site's 90em container. V2 uses rem everywhere; the old site used em only because Osmo scaled `body` instead of `html`. If the Toolkit ever rewrites this variable, set it back to 90rem.
 - Nav link text stays as Figma/V2 ("Insights", not the old "Latest").
 
 ## Fonts
@@ -35,6 +37,8 @@ Uploaded to Baunfire V2 (woff):
 | Graphik | 400 | normal | Body, quotes, links, eyebrow |
 | Graphik | 500 | normal | H4 |
 | GT Super Text | 400 | italic | Serif H1 |
+
+- Trial: root font scales down below 393 to a 320 floor so fold cover screens (280-344) and small phones fit. Keeps the fluid clamps for 393-1440 and the existing scaling above 1440. Decide after testing on devices whether to keep it.
 
 ## Open
 

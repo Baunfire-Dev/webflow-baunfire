@@ -77,7 +77,7 @@ Nav links are Header Link instances, not Header props.
 
 ## Footer
 
-Webflow component `Footer` (`20254705-98ce-8072-7ebf-f4333056552f`). Layout and type live on the Webflow classes; the link hover is in `assets/css/theme/hovers.css`; logo hover and the current year are blocks (`hover-logo.js`, `current-year.js`). Spacing from Figma (desktop `778:1680`, mobile `792:19976`), behavior from the old site.
+Webflow component `Footer` (`20254705-98ce-8072-7ebf-f4333056552f`). Layout and type live on the Webflow classes; the link hover is in `assets/css/theme/hovers.css`; logo hover is `Animation.handleLogo()` (`assets/js/site/animation.js`) and the year is `Global.handleCurrentYear()` (`assets/js/site/global.js`). Spacing from Figma (desktop `778:1680`, mobile `792:19976`), behavior from the old site.
 
 ### Structure
 
@@ -86,7 +86,7 @@ footer.g-footer
   .g-container > .g-footer-inner          desktop: row, space-between, 64 top / 32 bottom. 991px and below: column-reverse, gap 64, 32 / 32
     .g-footer-brand                       desktop: min-height 16rem, logo top, legal bottom. 991px and below: mark, then legal, gap 24
       a.g-footer-logo [data-hover-logo]   full logo (same SVG as the header), 150px wide, hidden at 991px and below
-      .g-footer-mark [aria-hidden]        brand mark, 25px, shown at 991px and below only
+      .g-footer-mark [aria-hidden]        brand mark, 25px, shown at 991px and below only; line-height 0 so the embed's line box doesn't add height
       .g-footer-legal                     gap 24 (16 at 991px and below)
         .g-footer-legal-links             Footer Link instances, gap 16 (12 at 991px and below)
         p.g-footer-copyright              12px, text/secondary; 50% opacity at 991px and below; year in span[data-current-year]

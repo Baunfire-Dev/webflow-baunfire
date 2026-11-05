@@ -102,7 +102,7 @@ Fixed values on all screens.
 | space/2xl | 6rem | XL 96 |
 | space/3xl | 7.5rem | XXL 120 |
 | space/4xl | 10rem | XXXL 160 |
-| container/max | 80rem | 1280 content width |
+| container/max | 90rem | 1440 at 16px root, caps at 1920px when the root reaches 21.33px (matches the old site's 90em). Content is 1280 at 1440 after padding |
 | container/padding | fluid 20 → 80 | 80 desktop / 20 mobile |
 | button/padding-y | 1rem | XS 16 |
 | button/padding-x | 2rem | BASE 1 32 |
@@ -148,6 +148,8 @@ Body and h1-h6 defaults come from the Toolkit block in the Global Styles compone
 ## Root scaling
 
 Opnovix's formula, tuned to match the old Baunfire site on desktop. Below the Toolkit end line in that same Global Styles embed, `html` font-size is 16px up to a 1440px viewport, grows linearly to 21.33px at 1920px, then stays there (`--size-unit` 16 → `--size-unit-max` 21.3333 over `--size-container-min` 1440 → `--size-container-max` 1920). That equals the old site's `100vw / 90` from 1440 up, so large desktops look the same size as before. Mobile to desktop is handled by the Toolkit clamps (viewport min 393px → max 1440px), which are at their max by 1440, so above that everything scales together. Below 1440 we deliberately don't shrink like the old site did (it dropped body text to 11-14px on laptops).
+
+Small-screen band (trial, added for folding-phone cover screens): below 393px the root scales with the screen, 16px at 393 down to 13.03px at 320, then holds (`@media (max-width: 392px)` in the same embed, `--size-small-min` 320 / `--size-small-max` 393). Everything in rem scales with it, so 280-375 screens fit the 393 design instead of overflowing. At 320 and below: body 13px, 12px text 9.8px, H2-size menu links 22.8px, logo 103px (same as the old site there).
 
 ## Links
 

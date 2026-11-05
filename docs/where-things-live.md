@@ -22,7 +22,9 @@ Every value has one home. If you need to change something, this file tells you w
 | Markup and structure | Webflow components |
 | Hover, open/closed, scrolled, dark-nav and other state styles | Repo CSS: `assets/css/theme/*.css` or `assets/css/blocks/<block>.css` |
 | Transitions, keyframes, eases | Repo CSS (eases are `--ease-*` in `global.css`) |
-| Anything that runs on scroll, click or load | Repo JS: `assets/js/site/*.js` or `assets/js/blocks/<block>.js` |
+| Behavior of one section | Repo JS: `assets/js/blocks/<block>.js` (`defineBlock('section.<name>')`) |
+| Site-wide behavior on every page (logo hover, current year, reveals, parallax) | Repo JS: `assets/js/site/` (`animation.js` for motion, `global.js` for utilities and page-level setup) |
+| A function several blocks call (carousel setup, split text, scroll-to) | Repo JS: `assets/js/helpers/<name>.js`, imported by the blocks |
 
 ## Webflow
 

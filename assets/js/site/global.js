@@ -9,6 +9,14 @@ export const Global = {
         this.observeCollectionLists();
         this.handleHubspotForms();
         this.observePageHeight();
+        this.handleCurrentYear();
+    },
+
+    handleCurrentYear() {
+        const year = String(new Date().getFullYear());
+        document.querySelectorAll('[data-current-year]').forEach((el) => {
+            el.textContent = year;
+        });
     },
 
     observePageHeight() {
