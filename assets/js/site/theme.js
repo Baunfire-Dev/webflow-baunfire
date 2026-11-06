@@ -5,10 +5,18 @@ export const Theme = {
     bg: null,
 
     init() {
-        this.targets = [document.body, ...document.querySelectorAll('header.g-header')];
+        const header = document.querySelector('header.g-header');
+        this.targets = [document.body, ...(header ? [header] : [])];
+        this.apply({ dataset: { themeSection: header?.dataset.themeNav } });
     },
 
     mount() {
+        if (!('themeReady' in document.body.dataset)) {
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                document.body.dataset.themeReady = '';
+            }));
+        }
+
         const sections = [...document.querySelectorAll('[data-theme-section]')];
         if (!sections.length) return;
 

@@ -142,6 +142,7 @@ Same mechanic as the old site: sections are transparent; whichever section cross
 
 - `body[data-theme-nav="dark"]` remaps the Theme variables (Global Styles, second embed, below the Toolkit line): surface/page → black, text/primary → white, text/secondary → line-art, border/default → dark-gray. Body background and text fade over 0.7s (neutral ease, `global.css`).
 - The header's dark styles already key off `data-theme-nav` (`header.css`).
+- Starting theme per page: set the Header's **Theme** prop (group Config) to match the page's first section. It renders as `data-theme-nav` on the header, so the page paints in that theme before any JS (Global Styles embed 2 reads it with `:has()`), and `theme.js` copies it to `body` on load. The body color fade is off until after the first mount (`body[data-theme-ready]`), so a dark page never fades in from light.
 - In the Designer each section previews its own theme (same variables, scoped to `.wf-design-mode [data-theme-section]`).
 - Buttons don't switch automatically: use the White button variant on dark sections.
 - `data-bg-nav` drives the background gradients (below).
