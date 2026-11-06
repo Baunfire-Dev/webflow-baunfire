@@ -67,7 +67,7 @@ Nav links are Header Link instances, not Header props.
 - Scrolling down after 50px hides the bar: logo, pill and actions move up 3em and fade, staggered 0.0667s. Scrolling up brings them back.
 - Pill: rgba(0,0,0,.08) with a 10px blur; frosted rgba(234,233,232,.8) once scrolling starts (dark: rgba(46,45,44,.8)). Links 14px, -2% tracking.
 - Desktop link hover and current page: dot slides in and the label shifts right 0.875rem.
-- Logo hover: paths jump up 0.25em with a stagger and settle with an elastic ease.
+- Logo hover: paths jump up 0.25em with a stagger from left to right (mark first, like the old site) and settle with an elastic ease. The old SVG lists its paths right to left with a negative stagger; ours lists them left to right, so the stagger is positive. Keep paths in left-to-right order if the logo SVG is ever replaced.
 - Mobile (991px and below): Contact pill (12px, 32px tall) and a 48x32 menu pill that turns lavender when open. The tile wipes down
   (clip-path, 1s) over a 70% black overlay and is only as tall as its content. Links at H2 size with 1.6 line height, indented 1.25rem;
   the current page gets an 0.55rem lavender dot. Contact rows 3rem below: titles in the heading font at 600, fluid 17px (393 and below) to 20px at 991; links, address and phone fluid 12px to 14px at 991 (old site reaches 20.2 / 14.3 there). Set as `clamp()` on the Webflow classes at the medium breakpoint, not in `header.css`. The office address is text/secondary (#4D4D4D) at 75% opacity, like the old site; titles, emails and phone stay black.
