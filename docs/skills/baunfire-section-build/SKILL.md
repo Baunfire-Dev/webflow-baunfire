@@ -1,0 +1,70 @@
+---
+name: baunfire-section-build
+description: Build a Baunfire V2 Webflow section from Figma, using the old site as the motion reference. Plan first, then Webflow component, repo JS/CSS, build, verify, docs, release notes.
+---
+
+# Baunfire section build
+
+Use this when someone asks for a new section on the Baunfire V2 site, usually with a Figma link.
+
+Writing rules: short and plain, no em dashes, rem for every size, end every delivery with release notes.
+
+## Sources
+
+- New site (what we build): https://baunfirev2.webflow.io, Webflow site `6aea3daf73f5ac165fba3052`, Home page `6aea3db173f5ac165fba3069`.
+- Old site (motion and behavior reference): https://baunfire.webflow.io. Password protected; the developer types the password in the browser, Claude never does. Its code is in the repo at `docs/old-site/index.js` and `style.css`.
+- Figma (layout and spacing): file `NztXxlg0nfuJ3PM5Y8OE0F`, Home page `2928:83847`. Each section has a desktop and a mobile frame. Read the annotations beside frames; they override the old site.
+- Repo: `webflow-baunfire` (Baunfire-Dev on GitHub). Read `CLAUDE.md` and `docs/README.md` first, then `docs/rebuild-plan.md` > Current state. Everything else (IDs, tokens, components, decisions) is in `docs/`.
+
+## Principles
+
+- The old site is a reference, not a spec. Keep its motion (eases, durations, staggers) unless told otherwise, and improve the rest: performance, SEO, semantic HTML, accessibility.
+- Anything Webflow can express lives in Webflow, so the Designer matches the live site. The repo only adds state, motion and behavior (`docs/where-things-live.md`).
+- Ask before changing how an existing feature works.
+- Never commit, push or publish. The developer pushes, then publishes Webflow.
+
+## Known IDs (rediscover with get_all_components if one stops resolving, and update this file)
+
+- Section component `6ed91af1-f9bc-0ba5-01f1-0634aa207407`, slot "Slot" (`570c37e9-d9ec-d0a1-95d7-88b8ecc8f94c`). Props: Class `c4b650cc-d747-c401-114a-6cdaadccf1b1`, Theme `04feeb9e-60a6-5de7-5306-3d81ebc7bed0` (light / dark), Background `8b5a8cd6-4aa6-2aaa-f413-b2a2dc2f7225` (transparent, lavender, skyblue, limegreen, cream, cream-reversed), Top `f11441af-9b3d-f94e-6d8d-676e7d45b692`, Bottom `0a2ccda3-8c86-15ad-7e7f-85ea47145fcc`, ID, Visibility. Variant "No container" `e43daeb5-39bd-14d2-952b-a6e86ab55278`.
+- Spacer component `111cbf6b-f1be-d090-4287-41474db14690` (Top / Bottom values): Base (7.5rem), None `57a70da6-ca7f-5c1b-1946-f4d86b5e5b3c`, 3xs `d6cf3147-cafd-f61e-989a-6089123a8962`, 2xs `3913ef4c-a45b-4bca-7f8f-585f09e95d7f`, xs `8c10f6bc-f252-366d-30c4-53c5d186a14b`, sm `3442c93e-c13d-7ae5-aed9-4eb94d9dd566`, md `1f4786a9-1a4c-1ac9-b642-320ccc8df815`, lg `4cc40014-65e3-88e2-bfc7-395edb26f1c6`, xl `89105ae6-efe5-401d-2aef-8bd7f999accb`, 2xl `89a62310-90dc-7624-024a-d0c46aac1186`, 4xl `e171ea88-1e60-77e6-9cc3-28202c53e650`.
+- Heading `d5b18f68-3b85-6e68-8ae9-33c84fb3c5ac` (Variant, Text, Tag), Button `2fe98012-67fe-ba40-250e-8030e300c402` (Black, White, Nav), Eyebrow `1a11ec37-c844-7831-de53-a6f00816d2f8`, Reel `fd95435b-c6e0-8819-d2f3-9945b55b0041`.
+- Tokens and type sizes: `docs/design-tokens.md`. Global text classes `g-display`, `g-h1` to `g-h4`, `g-p-base`, `g-p-sm`, `g-p-xs`, `g-eyebrow` set font only. Pick by Figma size, not by tag (a 56px h2 gets `g-h1`).
+- Breakpoints: main 992+, medium 991 and below, small 767 and below, tiny 479 and below.
+
+## 1. Review and plan (always before building)
+
+1. Figma: load figma-design-to-code, then get_design_context on the desktop and mobile nodes. Note sizes in rem, annotations, and the section background.
+2. Old site: open the matching section in the browser (`docs/old-site-audit.md` > Home page map) and read its code in `docs/old-site/index.js`. Measure with scripts, not screenshots.
+3. Repo and Webflow: read the closest existing block (`assets/js/blocks/hero-homepage.js`) and component tree (get_all_elements with scope_component_id).
+4. Send a short plan: what the design is, Webflow structure and props, Section Theme / Background / spacing, repo files, motion, improvements over the old site, and decisions needed. Wait for the go.
+
+## 2. Webflow build
+
+- Component `<Name> Inner`, group `4 - Section Partials`, root class `<block-name>-inner`, children use a short prefix (`hh-` for hero homepage). Text gets the prefix class plus a `g-*` combo.
+- Semantic tags (`h2`, `ul`/`li`, `figure`, `button`), real `img` with alt text, `loading="lazy"` below the fold, fixed sizes so nothing shifts.
+- Sizes in rem; tokens via variable_as_value; breakpoint overrides with set_variant_styles or update_style. With a variable value use `grid-row-gap`, not `row-gap`. Gradients with `var()` collapse into one binding: write hex/rgba.
+- Props: text as textContent, media as image + altText, video as string (direct MP4). Group props. Bind with set_settings (`text`, `assetId`, `altText`, attribute `value_binding`).
+- Motion hooks are attributes in the markup: `data-reveal`, `data-reveal-group`, `data-parallax`, `data-cursor-text`. Hidden start states are set by JS, so the Designer shows the final state.
+- Place: Section instance into the page's `main.g-main` with the Inner in the slot, set Class = block name, Theme, Background, Top / Bottom, and a display name. Sections land at the end; ask the developer to drag them into place.
+- Save element IDs to a scratch file as you go (the MCP connection drops). Grouped variant props render as `data-wf--<component>--<group>-<prop>`.
+
+## 3. Repo
+
+- Reveals and parallax need no block JS (`docs/components.md` > Reveals, Parallax). Write a block only for section-specific behavior.
+- Block `assets/js/blocks/<block-name>.js`, Opnovix style: `defineBlock('section.<block-name>', (els, baunfire) => {...})`, constants at the top, `script()` loops `els.forEach(self => { handleX(self); })`, named handle functions, `script()` at the end, return a cleanup for listeners and observers. No comments.
+- Intro motion above the fold: listen for `baunfire:intro` and add tweens to `detail.tl` at offsets from `tl.labels.afterHeading`, with a fallback timer.
+- Reusable functions go in `assets/js/helpers/`; shared partial CSS in `assets/css/theme/` (imported in `tailwind.css`); `assets/css/blocks/<block-name>.css` only for one section. Bare nested CSS, no `@layer`, rem, hover rules inside `(hover: hover) and (pointer: fine)`.
+- Eases from motion.json (`signature`, `neutral`, `respond`, ...). Respect `window.__reduceMotion`.
+- Build in the device shell:
+  - CSS: `npx tailwindcss -i assets/css/theme/tailwind.css -o assets/css/bundles/styles.css --postcss --minify`
+  - JS (node_modules hold the Windows esbuild): `ESBUILD_BINARY_PATH=$HOME/esb/node_modules/@esbuild/linux-x64/bin/esbuild node build/compile-scripts.js` (install `@esbuild/linux-x64` into `$HOME/esb` first if missing).
+
+## 4. Verify
+
+- Before publish: a Playwright page in the cloud workspace with the built bundles and markup that mirrors Webflow, at 1440 and 375. Check console errors, start and end states, cleanup on page change, reduced motion. Chromium there needs webm test videos.
+- After the developer publishes: probe https://baunfirev2.webflow.io in the browser and compare timing with the old site.
+
+## 5. Deliver
+
+- Update `docs/components.md` (structure, props, motion), `docs/rebuild-plan.md` (step status and Current state), `docs/decisions.md` (anything decided), and this skill if an ID or step changed.
+- Short summary plus release notes: Webflow changes, repo files, what the developer must do (push, publish, drag the section, fill props).

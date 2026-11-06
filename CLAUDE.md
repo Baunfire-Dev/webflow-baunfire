@@ -1,5 +1,26 @@
 # Baunfire — Webflow external build
 
+## Start here
+
+| What | Where |
+|---|---|
+| New site (V2, what we build) | https://baunfirev2.webflow.io (Webflow site `6aea3daf73f5ac165fba3052`) |
+| Old site (reference for motion and behavior) | https://baunfire.webflow.io (password protected: Rich types the password in the browser pane, Claude never does) |
+| Figma (reference for layout and spacing) | file `NztXxlg0nfuJ3PM5Y8OE0F` (Baunfire - Development), Home page `2928:83847` |
+| Repo on Rich's machine | `C:\Users\shini\Documents\Baunfire\webflow-baunfire` (Cowork mounts it at `$HOME/mnt/webflow-baunfire`) |
+
+Then read `docs/README.md` and `docs/rebuild-plan.md` > Current state. Everything needed to pick the work back up is in `docs/`; don't ask Rich for links or context that is written there.
+
+### How Rich wants the work done
+
+- The old site is a reference, not a spec. Keep its motion (eases, durations) unless Rich says otherwise, but improve the approach: performance, SEO, semantic HTML, accessibility. This applies to everything.
+- Layout and spacing follow Figma. Figma annotations (notes beside a frame) override the old site.
+- Section build flow: read the Figma section and the old site section, send Rich a short plan, wait for his go, then build. Update `docs/` when the section is done.
+- Ask before changing how an existing feature works.
+- Units are rem. No em dashes in writing. Short answers. Every delivery ends with release notes.
+- Claude doesn't commit, push or publish. Rich pushes, then publishes Webflow; live checks happen after that.
+- Section builds follow the `baunfire-section-build` skill in `docs/skills/` (install steps in `docs/skills/README.md`).
+
 ## Conventions
 
 These apply to everyone working in this repo, whether a developer or Claude.
@@ -69,7 +90,7 @@ npm run build    # build:css && build:js
 
 `baunfire` (`assets/js/app/baunfire.js`) is a tiny module registry on `window`. `app/index.js` registers `Global`, `Animation` (`site/animation.js`), `Header` (`site/header.js`), and every block, then calls `baunfire.ready()` on DOM ready.
 
-Where JS goes (same as Opnovix): `blocks/` for one section each, `site/` for site-wide behavior (`animation.js` motion such as the logo hover and later reveals, `global.js` utilities such as the current year), `helpers/` for plain functions that blocks import (create the folder with its first helper).
+Where JS goes (same as Opnovix): `blocks/` for one section each (nothing reusable), `site/` for site-wide behavior (`animation.js` motion such as the logo hover, `global.js` utilities such as the current year, `reveal.js`, `parallax.js`, `cursor.js`, `theme.js`, `transitions.js`), `helpers/` for functions that blocks import (`helpers/reel.js`). Shared partial CSS goes in `assets/css/theme/` (`reel.css`), never `assets/css/blocks/`.
 
 A block is one file in `assets/js/blocks/`:
 
@@ -77,15 +98,24 @@ A block is one file in `assets/js/blocks/`:
 import { defineBlock } from '../app/baunfire.js';
 
 export default defineBlock('section.<name>', (els, baunfire) => {
+    const MOTION = { duration: 1.5, ease: 'expo.out' };
+    const cleanups = [];
+
     const script = () => {
-        els.forEach(self => handleThing(self));
+        els.forEach(self => {
+            handleThing(self);
+        });
     };
 
     const handleThing = (self) => {};
 
     script();
+
+    return () => cleanups.forEach(cleanup => cleanup());
 });
 ```
+
+Opnovix style: constants at the top, `script()` loops `els` and calls named `handleX(self)` functions, `script()` runs at the end, cleanups are returned. `assets/js/blocks/hero-homepage.js` is the reference block.
 
 `els` is the `querySelectorAll` result for the selector inside the current page container — the block is skipped when nothing matches, so no guard is needed. Args: `(els, baunfire, container)`. Blocks run on every page (Barba): each one runs inside a `gsap.context`, so its tweens and ScrollTriggers are reverted automatically when the page leaves. If a block adds listeners or observers, return a cleanup function from the callback and it runs on leave.
 

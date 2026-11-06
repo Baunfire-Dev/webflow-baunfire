@@ -225,7 +225,9 @@ Structure: `.hero-homepage-inner > .hh-ellipse (svg path.hh-ellipse-path), .hh-t
 
 Props: Line 1, Line 2, Line 3 Start, Line 3 End (the lavender dash sits between them), Text, Reel Poster, Reel Poster Alt, Reel Loop Video, Reel Video.
 
-Motion (`assets/js/blocks/hero-homepage.js`, old site values; `hh-` = hero home): heading and paragraph via Reveal; ellipse draws from a single point into the full loop (old site's `0% 0%` to `30% 130%`, DrawSVG, 1.75s signature) 1s before the heading ends. `ELLIPSE.start` in `hero-homepage.js` moves where the line starts, as a percent along the path: 0 = upper left near the nav (old site value), 25 = right top, 30 = right middle, 50 = bottom right, 80 = left beside the paragraph, 85 = left beside the headline; the reel fades up 4em (1.5s expo.out) at the old fade slot (0.4325s before the heading ends). Reduced motion: ellipse drawn, reel visible, nothing animates. Mobile: ellipse hidden (Figma), headline 2rem.
+Motion (`assets/js/blocks/hero-homepage.js`, old site values; `hh-` = hero home): heading and paragraph via Reveal; ellipse draws from a single point into the full loop (old site's `0% 0%` to `30% 130%`, DrawSVG, 1.75s signature) 1s before the heading ends. `ELLIPSE.start` in `hero-homepage.js` moves where the line starts, as a percent along the path (currently -6, set by Rich; negative values start a little before the old point): 0 = upper left near the nav (old site value), 25 = right top, 30 = right middle, 50 = bottom right, 80 = left beside the paragraph, 85 = left beside the headline; the reel fades up 4rem (1.5s expo.out) at the old fade slot (0.4325s before the heading ends). Reduced motion: ellipse drawn, reel visible, nothing animates. Mobile: ellipse hidden (Figma), headline 2rem.
+
+Background: the Figma hero fades from sand at the top to white to lavender at the bottom. Lavender is the Section Background; the sand is the `cream-reversed` background gradient, which shows at the top of light pages until the first 50px of scroll (see Background gradients).
 
 ## Reel
 

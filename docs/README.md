@@ -2,6 +2,8 @@
 
 Working context for the Baunfire V2 rebuild. Read these before touching Webflow or the repo.
 
+New site: https://baunfirev2.webflow.io. Old site (reference, password protected): https://baunfire.webflow.io. Figma: `NztXxlg0nfuJ3PM5Y8OE0F`.
+
 | File | What it holds |
 |---|---|
 | `where-things-live.md` | Where each kind of value goes (Toolkit, Global Styles, Style panel, repo) and where to look to change it |
@@ -10,5 +12,6 @@ Working context for the Baunfire V2 rebuild. Read these before touching Webflow 
 | `components.md` | Structure, props, states and motion of the shared components (Header, ...) |
 | `old-site-audit.md` | How the previous build is structured and what to keep; `old-site/` holds its index.js and style.css |
 | `decisions.md` | Decisions made and questions still open |
+| `skills/` | Claude skills for this project (`baunfire-section-build`) and how to install them |
 
 Update the relevant file whenever a step finishes or a decision is made.

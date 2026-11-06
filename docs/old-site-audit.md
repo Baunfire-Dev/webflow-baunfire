@@ -116,7 +116,7 @@ Every behavior in the old build, where it's used, and how we rebuild it. The old
 |---|---|---|---|
 | Media (`data-media-init`) | Video per card: modes autoplay / hover / click, touch fallback, IntersectionObserver play/pause (10% margin), pauses on tab hide, 200ms hover-out delay, placeholder fades out when playing. One observer per video, listeners never removed. | Everywhere (29 on Home, 73 on Blog) | Media component with Image, Video URL and Mode props. One shared observer for all videos, `preload="none"` until first play, cleanup on page change. Keep the modes and status attribute. |
 | Card hover (work and blog cards) | Media `clip-path: inset(0.375em round radius)` on hover (0.7s respond), alt underline on the title, cursor text "View case study" / "Read more". | Home, Work, Blog, case pages | CSS only in `hovers.css` plus `data-cursor-text` on the card. |
-| Logo wall cycle (`data-logo-wall-cycle-init`) | Shuffles logos into visible slots, swaps one every 1.5s (out up, in from below, 0.9s expo.inOut). ScrollTrigger pauses off-screen. Re-runs `getComputedStyle` on every item each swap to count visible slots. Logos invert on dark sections. | Home logo garden, Clients, FAQ image | Block with a fixed slot count per breakpoint read once (and on resize), IntersectionObserver pause, `visibilitychange` listener cleaned up (old one leaked per page). Invert on dark via section theme CSS. |
+| Logo wall cycle (`data-logo-wall-cycle-init`) | Shuffles logos into visible slots, swaps one every 1.5s (out up, in from below, 0.9s expo.inOut). ScrollTrigger pauses off-screen. Re-runs `getComputedStyle` on every item each swap to count visible slots. Logos invert on dark sections. | Home logo garden, Clients, FAQ image | Home logo garden is static in the new design (Figma note), so no cycle there. If Clients or FAQ still cycle: block with a fixed slot count per breakpoint read once (and on resize), IntersectionObserver pause, `visibilitychange` listener cleaned up (old one leaked per page). Invert on dark via section theme CSS. |
 | Accordion (`data-accordion-css-init`) | CSS grid-rows 0fr to 1fr (0.7s), content slides up 1.875em, hover border fill, plus/minus icon rotate. Optional close siblings. | FAQ on Home, Services, Clients, About | CSS state + tiny click handler; add `aria-expanded` / `aria-controls` (old had none). Keep `data-accordion-close-siblings`. |
 | Slider (`data-gsap-slider-init`) | Draggable + InertiaPlugin, snaps, dots, prev/next, slides-per-view from a CSS variable, turns itself off when everything fits, ARIA carousel roles. | Home clients slider and quotes, Clients, About | Same behavior, one module. Check whether a scroll-snap version is enough for the quotes first (no Draggable/Inertia download). |
 | Draggable marquee | Infinite loop, drag and wheel speed it up and flip direction. | Services, About | Port with the loop paused off-screen (old ran forever) and stopped for reduced motion. |
@@ -128,14 +128,14 @@ Every behavior in the old build, where it's used, and how we rebuild it. The old
 
 | Feature | Old build | Rebuild plan |
 |---|---|---|
-| Showreel player (`data-bunny-player-init`) | Bunny HLS (`.m3u8`) with custom controls (timeline, buffer, mute, fullscreen, time). Relies on hls.js, which the old site never loads: the reel only plays in Safari. | Load hls.js only when a player opens (dynamic import), or use Bunny's MP4 fallback. Fixes Chrome / Firefox. |
-| Mini showreel lightbox (`data-mini-showreel-open`) | GSAP Flip from the thumbnail to a fixed lightbox (1s signature ease), Esc to close. Adds document/window listeners on every page load and never removes them. | Same Flip motion with cleanup, focus trap and focus return on close. |
+| Showreel player (`data-bunny-player-init`) | Bunny HLS (`.m3u8`) with custom controls (timeline, buffer, mute, fullscreen, time). Relies on hls.js, which the old site never loads: the reel only plays in Safari. | Done: direct MP4 links with native controls (Reel component). |
+| Mini showreel lightbox (`data-mini-showreel-open`) | GSAP Flip from the thumbnail to a fixed lightbox (1s signature ease), Esc to close. Adds document/window listeners on every page load and never removes them. | Done: Reel component, native `dialog` (focus trap and return), same 1s grow motion without Flip, cleanup on page change. |
 
 ### Section-specific scroll scenes
 
 | Feature | Old build | Used on | Rebuild plan |
 |---|---|---|---|
-| Home header | `h-xl` lines rise in (0.8s, stagger 0.0675), deco circle path draws (DrawSVG 30% to 130%, 1.75s), three media fade from blur and fly in from scaled 0.5 (2s expo.out). | Home | Home header block on the page intro; DrawSVG equivalent via `stroke-dashoffset` so no extra plugin. |
+| Home header | `h-xl` lines rise in (0.8s, stagger 0.0675), deco circle path draws (DrawSVG 30% to 130%, 1.75s), three media fade from blur and fly in from scaled 0.5 (2s expo.out). | Home | Done: `hero-homepage` block with DrawSVGPlugin (now free and in `core.min.js`). The new design has the reel instead of three media. |
 | Prefooter / Large CTA | Same circle draw + three media fly-in when it reaches 66% of the screen. | Every page | Same block as the home header motion, triggered on scroll. |
 | Services scroll | Scroll-scrubbed: one item at a time (title words, paragraph lines), images in 3D drift, scale, rotate and blur per frame via `gsap.set` on every scroll update, SVG progress path. Mobile check done once at load. | Home | Rebuild as one scrubbed timeline per item (GSAP interpolates, no per-frame object building), drop the animated `blur()` filter (expensive repaint) or limit it to one image, `gsap.matchMedia` for mobile. |
 | Process scroll | Same pattern as services scroll with media swap per step. | Services | Same engine as services scroll. |
@@ -148,7 +148,7 @@ Every behavior in the old build, where it's used, and how we rebuild it. The old
 | Figma section | Old section | Features |
 |---|---|---|
 | 1 Home header | home-header | page intro, deco circle, media fly-in |
-| 2 Home logo garden | home-logowall | logo wall cycle |
+| 2 Home logo garden | home-logowall | logo wall cycle (dropped: static logos in the new design) |
 | 3 Recent work | work-grid (is--home) | media, card hover, cursor text |
 | 4 Reel lightbox | showreel | mini showreel + Bunny player |
 | 5 Partner your way | services-scroll (likely; confirm in Figma) | services scroll |

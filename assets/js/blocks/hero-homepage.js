@@ -2,7 +2,7 @@ import { defineBlock } from '../app/baunfire.js';
 import { setupReel } from '../helpers/reel.js';
 
 export default defineBlock('section.hero-homepage', (els, baunfire) => {
-    const ELLIPSE = { start: 0, duration: 1.75, ease: 'signature', offset: 1 };
+    const ELLIPSE = { start: -6, duration: 1.75, ease: 'signature', offset: 1 };
     const REEL = { distance: '4rem', duration: 1.5, ease: 'expo.out', offset: 0.4325 };
     const FALLBACK = 4000;
     const HIDDEN = 'opacity,visibility,transform';
