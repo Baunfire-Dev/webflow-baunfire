@@ -29,8 +29,8 @@ export const Transitions = {
             if (this.ready) baunfire.unmount();
         });
 
-        barba.hooks.enter(() => {
-            if (this.ready) this.updateNavState();
+        barba.hooks.before((data) => {
+            if (this.ready) this.updateNavState(data.next.url.href);
         });
 
         barba.hooks.afterEnter(async (data) => {
@@ -135,8 +135,8 @@ export const Transitions = {
         wf.require?.('ix2')?.init?.();
     },
 
-    updateNavState() {
-        const here = location.pathname.replace(/\/$/, '') || '/';
+    updateNavState(href = location.href) {
+        const here = new URL(href, location.href).pathname.replace(/\/$/, '') || '/';
         const container = document.querySelector('[data-barba="container"]');
 
         document.querySelectorAll('a[href]').forEach((a) => {

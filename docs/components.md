@@ -130,7 +130,7 @@ Motion (same as the old site):
 - Leave: current page fades out, 0.4s, neutral ease.
 - Enter: new page is fixed on top, fades in 0.5s starting at 0.5s; at 0.4s the scroll resets and Lenis restarts, then blocks mount.
 - Same-page links use the same fade ("self" transition). Reduced motion swaps instantly.
-- Between pages: blocks are unmounted (GSAP context reverted, cleanup functions run), Webflow page id and title sync, Webflow scripts re-init, `w--current` / `aria-current` update on links outside the container (header dot follows).
+- Between pages: blocks are unmounted (GSAP context reverted, cleanup functions run), Webflow page id and title sync, Webflow scripts re-init, `w--current` / `aria-current` update on links outside the container (header dot follows). The nav update runs the moment a link is clicked (Barba `before` hook), not after the next page loads, so the dot doesn't drop and come back.
 
 Test page: `/transition-test` (duplicate of Home). Delete it when real inner pages exist.
 
@@ -141,8 +141,8 @@ Section component props (group Theme): **Theme** (`light` / `dark`, default ligh
 Same mechanic as the old site: sections are transparent; whichever section crosses the middle of the screen sets `data-theme-nav` and `data-bg-nav` on `body` and `header.g-header` (`assets/js/site/theme.js`, one ScrollTrigger per section, `top center` to `bottom center`). Gaps keep the last theme. On a page change the next page's first section is applied as it fades in.
 
 - `body[data-theme-nav="dark"]` remaps the Theme variables (Global Styles, second embed, below the Toolkit line): surface/page → black, text/primary → white, text/secondary → line-art, border/default → dark-gray. Body background and text fade over 0.7s (neutral ease, `global.css`).
-- The header's dark styles already key off `data-theme-nav` (`header.css`).
-- Starting theme per page: set the Header's **Theme** prop (group Config) to match the page's first section. It renders as `data-theme-nav` on the header, so the page paints in that theme before any JS (Global Styles embed 2 reads it with `:has()`), and `theme.js` copies it to `body` on load. The body color fade is off until after the first mount (`body[data-theme-ready]`), so a dark page never fades in from light.
+- The header's dark resting look (white text, translucent pills, lime dot) lives in Global Styles embed 2 so the Designer shows it; the scrolled and menu-open dark states stay in `header.css`.
+- Starting theme per page: set the Header's **Theme** prop (group Config) to match the page's first section. It renders as `data-theme-nav` on the header, so the page paints in that theme before any JS and in the Designer (Global Styles embed 2 reads it with `:has()`; light sections reset to light values in the Designer), and `theme.js` copies it to `body` on load. The body color fade is off until after the first mount (`body[data-theme-ready]`), so a dark page never fades in from light.
 - In the Designer each section previews its own theme (same variables, scoped to `.wf-design-mode [data-theme-section]`).
 - Buttons don't switch automatically: use the White button variant on dark sections.
 - `data-bg-nav` drives the background gradients (below).

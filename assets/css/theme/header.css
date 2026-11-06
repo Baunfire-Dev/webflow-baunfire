@@ -62,18 +62,6 @@
 		}
 	}
 
-	&[data-theme-nav="dark"][data-navigation-status="not-active"] {
-		color: var(--_palette---neutral--white);
-
-		:is(.g-header-links, .g-header-burger, .g-header-cta) {
-			background-color: rgba(255, 255, 255, 0.1);
-		}
-
-		.g-header-dot {
-			background-color: var(--_palette---brand--lime);
-		}
-	}
-
 	&[data-theme-nav="dark"][data-navigation-status="not-active"][data-scrolling-started="true"] :is(.g-header-links, .g-header-burger, .g-header-cta) {
 		background-color: rgba(46, 45, 44, 0.8);
 	}
