@@ -33,17 +33,24 @@ const setupHeader = (header, baunfire) => {
     };
 
     const handleScroll = () => {
+        const setState = (direction, started) => {
+            [header, document.body].forEach((el) => {
+                el.dataset.scrollingDirection = direction;
+                el.dataset.scrollingStarted = started;
+            });
+        };
+
         const update = () => {
             const y = window.scrollY;
             if (Math.abs(y - scroll.last) < scroll.threshold) return;
 
-            header.dataset.scrollingDirection = y > scroll.last ? 'down' : 'up';
-            header.dataset.scrollingStarted = String(y > scroll.top);
+            setState(y > scroll.last ? 'down' : 'up', String(y > scroll.top));
             scroll.last = y;
         };
 
+        scroll.last = window.scrollY;
+        setState('up', String(scroll.last > scroll.top));
         window.addEventListener('scroll', update, { passive: true });
-        update();
     };
 
     script();

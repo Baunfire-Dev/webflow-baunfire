@@ -144,5 +144,19 @@ Same mechanic as the old site: sections are transparent; whichever section cross
 - The header's dark styles already key off `data-theme-nav` (`header.css`).
 - In the Designer each section previews its own theme (same variables, scoped to `.wf-design-mode [data-theme-section]`).
 - Buttons don't switch automatically: use the White button variant on dark sections.
-- `data-bg-nav` has no visual yet; the background gradients come with step 3e.
+- `data-bg-nav` drives the background gradients (below).
+
+## Background gradients
+
+Component **Background Gradients**, placed first in the body on every page (outside `main`, so it doesn't fade on page changes). Fixed, full screen, behind everything (z -1), no pointer events.
+
+Structure: `div.g-gradients > div.g-gradients-layers > div.g-gradient[data-gradient=...]` x5 (`lavender`, `skyblue`, `limegreen`, `cream`, `cream-reversed`). Colors, height (75%, bottom), mask fade and the flipped `cream-reversed` (top) are Webflow classes and combos.
+
+Behavior (`assets/css/theme/gradients.css`, matched to the old site), all 0.7s neutral fades:
+- The gradient matching `body[data-bg-nav]` fades to full; the rest stay at 0.
+- Layers sit at 0.7 opacity; 0.5 on limegreen, 1 on cream / cream-reversed, 0 on transparent.
+- Lavender on a dark section drops to 0.6.
+- Before the first scroll on a light page, `cream-reversed` shows at the top (`body[data-scrolling-started="false"]`).
+
+`header.js` now mirrors `data-scrolling-direction` / `data-scrolling-started` onto `body` for this.
 

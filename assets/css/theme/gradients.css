@@ -1,0 +1,31 @@
+.g-gradients-layers,
+.g-gradient {
+	transition: opacity 0.7s var(--ease-neutral);
+}
+
+body {
+	&[data-bg-nav="lavender"] [data-gradient="lavender"],
+	&[data-bg-nav="skyblue"] [data-gradient="skyblue"],
+	&[data-bg-nav="limegreen"] [data-gradient="limegreen"],
+	&[data-bg-nav="cream"] [data-gradient="cream"],
+	&[data-bg-nav="cream-reversed"] [data-gradient="cream-reversed"],
+	&[data-scrolling-started="false"][data-theme-nav="light"] [data-gradient="cream-reversed"] {
+		@apply opacity-100;
+	}
+
+	&[data-bg-nav="lavender"][data-theme-nav="dark"] [data-gradient="lavender"] {
+		opacity: 0.6;
+	}
+
+	&[data-bg-nav="limegreen"] .g-gradients-layers {
+		opacity: 0.5;
+	}
+
+	&:is([data-bg-nav="cream"], [data-bg-nav="cream-reversed"]) .g-gradients-layers {
+		@apply opacity-100;
+	}
+
+	&[data-bg-nav="transparent"] .g-gradients-layers {
+		@apply opacity-0;
+	}
+}

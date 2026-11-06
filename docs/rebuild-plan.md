@@ -23,7 +23,7 @@ Figma section components live in the "Components" frames on the style guide page
 |---|---|---|
 | 1 | Design tokens: map Figma onto the V2 toolkit variables, upload fonts | Done |
 | 2 | Base classes: g-h*, g-p-*, g-eyebrow, g-btn, g-container, g-section on new tokens | Done |
-| 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | 3c header and 3d footer done and verified live. 3a scroll foundations done and verified. 3g Barba moved up and done (old site's transitions, new page lifecycle); verified live (self transition). 3b section themes built (verify after push + publish). Next: 3e gradients |
+| 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | 3c header and 3d footer done and verified live. 3a scroll foundations done and verified. 3g Barba moved up and done (old site's transitions, new page lifecycle); verified live (self transition). 3b section themes and 3e gradients built (verify after push + publish). Next: 3f cursor |
 | 4 | Old-site code audit: catalogue every animation in its style.css / index.js | Unblocked: readable through Claude in Chrome; button hover done |
 | 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | Not started |
 | 6 | Inner pages and CMS templates | Not started |
@@ -54,10 +54,10 @@ Done since step 2:
 - Old-site nav and font scaling measured (see `old-site-audit.md` > Measurements and `decisions.md` > Font scaling vs the old site).
 
 Waiting on the developer:
-- Commit and push `assets/css/theme/header.css`, `assets/css/bundles/styles.css` and `docs/` (check `git status` for anything else).
-- After the push and a publish, compare baunfirev2.webflow.io and baunfire.webflow.io at 375, 991, 992, 1440, menu open and closed.
+- Commit and push the 3e files (`gradients.css`, `tailwind.css`, `header.js`, both bundles, `docs/`), then publish Webflow.
+- After publishing, check theme switching and gradients on Home and `/transition-test`, and navigating between them.
 
-Next: 3b section themes (Section component Theme / Background props, scroll logic setting `data-theme-nav`).
+Next: 3f cursor.
 
 ## Working notes for Claude
 

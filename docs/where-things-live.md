@@ -22,6 +22,7 @@ Every value has one home. If you need to change something, this file tells you w
 | Markup and structure | Webflow components |
 | Page skeleton (transition cover, header, Barba container, footer) | Duplicate an existing page; see `components.md` > Page transitions |
 | Dark theme colors (what the Theme variables become on dark sections) | Global Styles component, second embed, below the Toolkit end line |
+| Background gradient colors, size, mask | Webflow classes on the Background Gradients component; which one shows is repo CSS (`gradients.css`) |
 | Hover, open/closed, scrolled, dark-nav and other state styles | Repo CSS: `assets/css/theme/*.css` or `assets/css/blocks/<block>.css` |
 | Transitions, keyframes, eases | Repo CSS (eases are `--ease-*` in `global.css`) |
 | Behavior of one section | Repo JS: `assets/js/blocks/<block>.js` (`defineBlock('section.<name>')`) |
