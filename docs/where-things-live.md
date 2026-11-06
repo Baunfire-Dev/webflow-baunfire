@@ -28,6 +28,7 @@ Every value has one home. If you need to change something, this file tells you w
 | Behavior of one section | Repo JS: `assets/js/blocks/<block>.js` (`defineBlock('section.<name>')`) |
 | Site-wide behavior on every page (logo hover, current year, reveals, parallax) | Repo JS: `assets/js/site/` (`animation.js` for motion, `global.js` for utilities and page-level setup) |
 | A function several blocks call (carousel setup, split text, scroll-to) | Repo JS: `assets/js/helpers/<name>.js`, imported by the blocks |
+| Styles for a shared partial used by several sections (Reel) | Repo CSS: `assets/css/theme/<name>.css`, imported in `tailwind.css`. `assets/css/blocks/` is only for one section's block |
 
 ## Webflow
 

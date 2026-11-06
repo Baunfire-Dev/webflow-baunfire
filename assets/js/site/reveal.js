@@ -4,12 +4,13 @@ const EASE = 'expo.out';
 const HIDDEN = 'opacity,visibility,transform';
 
 const SPLIT = {
-    words: { type: 'words', mask: 'words', wordsClass: 'g-reveal-word', from: { yPercent: 100 }, duration: 0.8, stagger: 0.03375 },
-    display: { type: 'words', mask: 'words', wordsClass: 'g-reveal-word', from: { yPercent: 100 }, duration: 0.8, stagger: 0.0675, ease: 'signature' },
+    words: { type: 'words', mask: 'words', wordsClass: 'g-reveal-word', from: { yPercent: 100 }, duration: 0.8, stagger: 0.03375, keep: true },
+    display: { type: 'words', mask: 'words', wordsClass: 'g-reveal-word', from: { yPercent: 100 }, duration: 0.8, stagger: 0.0675, ease: 'signature', keep: true },
     lines: { type: 'lines', linesClass: 'g-reveal-line', from: { yPercent: 50, autoAlpha: 0 }, duration: 1.25, stagger: 0.0675 },
 };
 
 const FADE = { duration: 1.5, stagger: 0.125 };
+const LEAD = { first: 0.15, page: 0.5 };
 const GROUP = { duration: 1.5, distance: '4em', stagger: 0.1, start: 75 };
 
 const seconds = (value, fallback) => {
@@ -30,21 +31,21 @@ const text = (el) => {
     const config = SPLIT[el.dataset.reveal];
     if (!config) return fade(el);
 
-    const { from, duration, stagger, ease = EASE, ...options } = config;
+    const { from, duration, stagger, ease = EASE, keep, ...options } = config;
     gsap.set(el, { clearProps: HIDDEN });
     const split = SplitText.create(el, options);
 
     return gsap.from(split[options.type], {
-        ...from, duration, stagger, ease, onComplete: () => split.revert(),
+        ...from, duration, stagger, ease, clearProps: 'transform', onComplete: () => !keep && split.revert(),
     });
 };
 
-const intro = (els) => {
+const intro = (els, lead) => {
     const tl = gsap.timeline();
     const of = (kind) => els.filter((el) => el.dataset.reveal === kind);
 
-    [...of('display'), ...of('words')].forEach((el) => tl.add(text(el), 0.5));
-    const after = tl.duration() || 0.5;
+    [...of('display'), ...of('words')].forEach((el) => tl.add(text(el), lead));
+    const after = tl.duration() || lead;
     tl.addLabel('afterHeading', after);
 
     of('lines').forEach((el) => tl.add(text(el), Math.max(0, after - 0.625)));
@@ -127,7 +128,7 @@ export const Reveal = {
             if (!alive) return;
             if (now.length) {
                 ctx.add(() => {
-                    const tl = intro(now);
+                    const tl = intro(now, baunfire.Transitions?.ready ? LEAD.page : LEAD.first);
                     document.dispatchEvent(new CustomEvent('baunfire:intro', { detail: { tl, container } }));
                 });
             }

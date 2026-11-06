@@ -25,12 +25,12 @@ Figma section components live in the "Components" frames on the style guide page
 | 2 | Base classes: g-h*, g-p-*, g-eyebrow, g-btn, g-container, g-section on new tokens | Done |
 | 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | 3c header and 3d footer done and verified live. 3a scroll foundations done and verified. 3g Barba moved up and done (old site's transitions, new page lifecycle); verified live (self transition). 3b section themes and the per-page start theme verified live. 3e gradients, 3f cursor and 3h reveals + parallax built (verify after push + publish). Step 3 done after that. |
 | 4 | Old-site code audit: catalogue every animation in its style.css / index.js | Done: `old-site-audit.md` > Feature catalogue and Home page map |
-| 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | 1 Home header (+ Reel) built, verify after push + publish. Next: 2 Home logo garden |
+| 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | 1 Hero homepage (+ Reel) built, verify after push + publish. Next: 2 Home logo garden |
 | 6 | Inner pages and CMS templates | Not started |
 
 ## Home page section order (from Figma)
 
-1. Home header
+1. Home header (built as `hero-homepage`)
 2. Home logo garden
 3. Recent work (work listing)
 4. Reel lightbox
