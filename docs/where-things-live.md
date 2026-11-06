@@ -17,7 +17,7 @@ Every value has one home. If you need to change something, this file tells you w
 | Root font scaling (16px to 1440, up to 21.33px at 1920) | Global Styles component, below the Toolkit end line |
 | How something looks only in the Designer (Edit mode outlines, labels) | Global Styles component, first embed, scoped to `.wf-design-mode` |
 | The size, spacing, color or layout of one element, including breakpoints | Webflow Style panel, on its class |
-| A fluid size that isn't a token | Webflow Style panel: type the `clamp()` into the field |
+| A fluid size that isn't a token (anything that differs between Figma desktop and mobile) | Webflow Style panel: one `clamp()` from 393 to 1440 on the base class, no breakpoint override (formula in `CLAUDE.md` > How Rich wants the work done) |
 | Text, links, images, which items exist | Component props, component instances or the CMS |
 | Markup and structure | Webflow components |
 | Page skeleton (transition cover, header, Barba container, footer) | Duplicate an existing page; see `components.md` > Page transitions |

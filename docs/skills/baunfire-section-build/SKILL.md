@@ -25,9 +25,9 @@ Writing rules: short and plain, no em dashes, rem for every size, end every deli
 
 ## Known IDs (rediscover with get_all_components if one stops resolving, and update this file)
 
-- Section component `6ed91af1-f9bc-0ba5-01f1-0634aa207407`, slot "Slot" (`570c37e9-d9ec-d0a1-95d7-88b8ecc8f94c`). Props: Class `c4b650cc-d747-c401-114a-6cdaadccf1b1`, Theme `04feeb9e-60a6-5de7-5306-3d81ebc7bed0` (light / dark), Background `8b5a8cd6-4aa6-2aaa-f413-b2a2dc2f7225` (transparent, lavender, skyblue, limegreen, cream, cream-reversed), Top `f11441af-9b3d-f94e-6d8d-676e7d45b692`, Bottom `0a2ccda3-8c86-15ad-7e7f-85ea47145fcc`, ID, Visibility. Variant "No container" `e43daeb5-39bd-14d2-952b-a6e86ab55278`.
+- Section component `6ed91af1-f9bc-0ba5-01f1-0634aa207407`, slot "Inner" (`570c37e9-d9ec-d0a1-95d7-88b8ecc8f94c`). Props: Class `c4b650cc-d747-c401-114a-6cdaadccf1b1`, Theme `04feeb9e-60a6-5de7-5306-3d81ebc7bed0` (light / dark), Background `8b5a8cd6-4aa6-2aaa-f413-b2a2dc2f7225` (transparent, lavender, skyblue, limegreen, cream, cream-reversed), Top `f11441af-9b3d-f94e-6d8d-676e7d45b692`, Bottom `0a2ccda3-8c86-15ad-7e7f-85ea47145fcc`, ID, Visibility. Variant "No container" `e43daeb5-39bd-14d2-952b-a6e86ab55278`.
 - Spacer component `111cbf6b-f1be-d090-4287-41474db14690` (Top / Bottom values): Base (7.5rem), None `57a70da6-ca7f-5c1b-1946-f4d86b5e5b3c`, 3xs `d6cf3147-cafd-f61e-989a-6089123a8962`, 2xs `3913ef4c-a45b-4bca-7f8f-585f09e95d7f`, xs `8c10f6bc-f252-366d-30c4-53c5d186a14b`, sm `3442c93e-c13d-7ae5-aed9-4eb94d9dd566`, md `1f4786a9-1a4c-1ac9-b642-320ccc8df815`, lg `4cc40014-65e3-88e2-bfc7-395edb26f1c6`, xl `89105ae6-efe5-401d-2aef-8bd7f999accb`, 2xl `89a62310-90dc-7624-024a-d0c46aac1186`, 4xl `e171ea88-1e60-77e6-9cc3-28202c53e650`.
-- Heading `d5b18f68-3b85-6e68-8ae9-33c84fb3c5ac` (Variant, Text, Tag), Button `2fe98012-67fe-ba40-250e-8030e300c402` (Black, White, Nav), Eyebrow `1a11ec37-c844-7831-de53-a6f00816d2f8`, Reel `fd95435b-c6e0-8819-d2f3-9945b55b0041`.
+- Title `898bcbcb-c84c-8f6e-630e-1b200698b704` (the repeated section heading, one style: 56 to 28px sans, 56 to 32px serif italic, bold = lavender; editors must set the rich text block to Heading 2), Heading `d5b18f68-3b85-6e68-8ae9-33c84fb3c5ac` (single-style; Variant, Text, Tag), Button `2fe98012-67fe-ba40-250e-8030e300c402` (Black, White, Nav), Eyebrow `1a11ec37-c844-7831-de53-a6f00816d2f8`, Reel `fd95435b-c6e0-8819-d2f3-9945b55b0041`.
 - Tokens and type sizes: `docs/design-tokens.md`. Global text classes `g-display`, `g-h1` to `g-h4`, `g-p-base`, `g-p-sm`, `g-p-xs`, `g-eyebrow` set font only. Pick by Figma size, not by tag (a 56px h2 gets `g-h1`).
 - Breakpoints: main 992+, medium 991 and below, small 767 and below, tiny 479 and below.
 
@@ -42,10 +42,14 @@ Writing rules: short and plain, no em dashes, rem for every size, end every deli
 
 - Component `<Name> Inner`, group `4 - Section Partials`, root class `<block-name>-inner`, children use a short prefix (`hh-` for hero homepage). Text gets the prefix class plus a `g-*` combo.
 - Semantic tags (`h2`, `ul`/`li`, `figure`, `button`), real `img` with alt text, `loading="lazy"` below the fold, fixed sizes so nothing shifts.
+- Sizes that differ between Figma desktop (1440) and mobile (393) are one fluid `clamp()` across 393 to 1440, never breakpoint overrides. Breakpoints are only for layout changes (column count, stacking). Formula in rem: slope = (desktop - mobile) / 65.4375, intercept = mobile - slope * 24.5625, value `clamp(mobile, intercept + slope*100 vw, desktop)`. Write plain numbers: a `var()` inside the value gets collapsed into a single variable binding by the Webflow MCP.
 - Sizes in rem; tokens via variable_as_value; breakpoint overrides with set_variant_styles or update_style. With a variable value use `grid-row-gap`, not `row-gap`. Gradients with `var()` collapse into one binding: write hex/rgba.
 - Props: text as textContent, media as image + altText, video as string (direct MP4). Group props. Bind with set_settings (`text`, `assetId`, `altText`, attribute `value_binding`).
 - Motion hooks are attributes in the markup: `data-reveal`, `data-reveal-group`, `data-parallax`, `data-cursor-text`. Hidden start states are set by JS, so the Designer shows the final state.
 - Place: Section instance into the page's `main.g-main` with the Inner in the slot, set Class = block name, Theme, Background, Top / Bottom, and a display name. Sections land at the end; ask the developer to drag them into place.
+- CMS: the MCP can create collections and fields, and connect a collection list's source, but can't set sort / filters or bind CMS fields on a list inside a component definition ("not inside a CMS context"). Build the list, then list those steps for the developer to finish in the Designer.
+- File uploads: Webflow's upload host (S3) and CDN are blocked from both Claude's sandbox and the device shell. Ask the developer to drag files into the Assets panel, then use the asset IDs/URLs (list_assets) for CMS items and props.
+- Rich text prop content can't be formatted through the MCP (heading level, italic, bold): give the developer the exact formatting to apply.
 - Save element IDs to a scratch file as you go (the MCP connection drops). Grouped variant props render as `data-wf--<component>--<group>-<prop>`.
 
 ## 3. Repo

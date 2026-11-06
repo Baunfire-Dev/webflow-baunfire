@@ -1,5 +1,7 @@
 # Components (Baunfire V2)
 
+Sizes that differ between Figma desktop and mobile are fluid `clamp()` values from 393 to 1440 on the base class (see `CLAUDE.md`). Pixel pairs below like "40 / 8" or "16 to 19" describe the two ends of that clamp, not breakpoint values. Breakpoint overrides only switch layout or mode (desktop pill vs mobile menu, column counts, stacking).
+
 ## Header
 
 Webflow component `Header` (`dfaecc0c-c2fc-54f6-aa84-559567f9eeac`). Markup and layout classes live in Webflow; states and motion in `assets/css/theme/header.css`; behavior in `assets/js/site/header.js`.
@@ -69,7 +71,7 @@ Nav links are Header Link instances, not Header props.
 - Desktop link hover and current page: dot slides in and the label shifts right 0.875rem.
 - Logo hover: paths jump up 0.25em with a stagger from left to right (mark first, like the old site) and settle with an elastic ease. The old SVG lists its paths right to left with a negative stagger; ours lists them left to right, so the stagger is positive. Keep paths in left-to-right order if the logo SVG is ever replaced.
 - Mobile (991px and below), Figma "Mobile navigation" (`3101:113167`, Nov 2026 update, takes precedence over the old site):
-  bar 40px top / 8px bottom padding. "Let's talk" button (Button Nav variant at the medium breakpoint: 12px, 8/16 padding, 4px gap, 11px arrow)
+  bar padding fluid 24 to 40px top and 24 to 8px bottom. "Let's talk" button (Button Nav variant, fluid: text 14 to 12px, side padding 24 to 16px, gap 8 to 4px, arrow 20 to 11px, hover shift in `hovers.css` the same way)
   turns hairline gray when the menu is open; menu pill 45x33 at rgba(0,0,0,.1) turns lavender with an X. The tile wipes down (clip-path, 1s)
   and fills the screen: white, sand fading out from the bar to 300px, and lavender at 58% fading up 200px from the bottom (values sampled from the Figma render). Content 96px below the bar, 40px left, 72px bottom.
   Links Avantt 600 28px, 1.2 line height, -4% tracking, 52px apart; the current page gets an 0.55rem lavender dot.
@@ -225,7 +227,7 @@ Structure: `.hero-homepage-inner > .hh-ellipse (svg path.hh-ellipse-path), .hh-t
 
 Props: Line 1, Line 2, Line 3 Start, Line 3 End (the lavender dash sits between them), Text, Reel Poster, Reel Poster Alt, Reel Loop Video, Reel Video.
 
-Motion (`assets/js/blocks/hero-homepage.js`, old site values; `hh-` = hero home): heading and paragraph via Reveal; ellipse draws from a single point into the full loop (old site's `0% 0%` to `30% 130%`, DrawSVG, 1.75s signature) 1s before the heading ends. `ELLIPSE.start` in `hero-homepage.js` moves where the line starts, as a percent along the path (currently -6, set by Rich; negative values start a little before the old point): 0 = upper left near the nav (old site value), 25 = right top, 30 = right middle, 50 = bottom right, 80 = left beside the paragraph, 85 = left beside the headline; the reel fades up 4rem (1.5s expo.out) at the old fade slot (0.4325s before the heading ends). Reduced motion: ellipse drawn, reel visible, nothing animates. Mobile: ellipse hidden (Figma), headline 2rem.
+Motion (`assets/js/blocks/hero-homepage.js`, old site values; `hh-` = hero home): heading and paragraph via Reveal; ellipse draws from a single point into the full loop (old site's `0% 0%` to `30% 130%`, DrawSVG, 1.75s signature) 1s before the heading ends. `ELLIPSE.start` in `hero-homepage.js` moves where the line starts, as a percent along the path (currently -6, set by Rich; negative values start a little before the old point): 0 = upper left near the nav (old site value), 25 = right top, 30 = right middle, 50 = bottom right, 80 = left beside the paragraph, 85 = left beside the headline; the reel fades up 4rem (1.5s expo.out) at the old fade slot (0.4325s before the heading ends). Reduced motion: ellipse drawn, reel visible, nothing animates. Mobile: ellipse hidden (Figma). Fluid from 393 to 1440: headline 2 to 5rem (`.hh-title.g-display`), line 2 indent 2.125 to 6.875rem, text gap 2 to 3rem, top padding 3.5625 to 6.5625rem, gap to the reel 4 to 7.5rem; reel play button 6 to 7.6875rem; lightbox side padding 1.25 to 3rem.
 
 Background: the Figma hero fades from sand at the top to white to lavender at the bottom. Lavender is the Section Background; the sand is the `cream-reversed` background gradient, which shows at the top of light pages until the first 50px of scroll (see Background gradients).
 
@@ -244,4 +246,31 @@ Behavior (`assets/js/helpers/reel.js`, `assets/css/theme/reel.css`):
 - Hover (mouse only): thumbnail edges inset 0.375em (0.7s respond); close button turns 180 degrees.
 - Full reel downloads only when opened.
 - `global.css` has a generic `dialog` slide-up animation from the starter; the reel turns it off (`dialog.reel-dialog { animation: none }`) because it moved the whole lightbox 2.5rem during the open and made the reel jump. The lightbox fits the screen height (frame width capped by `100svh`), so opening it never scrolls the page.
+
+## Title
+
+Component **Title** (`898bcbcb-c84c-8f6e-630e-1b200698b704`, group 3 - Layout Partials). The site's repeated section heading: one rich text prop, so editors can put italic or lavender words anywhere. Use the plain **Heading** component for single-style headings.
+
+Structure: `div.g-title > div.w-richtext > h2`. The tag comes from the block type in the rich text toolbar: always set it to **Heading 2** (or 3). Webflow can't put rich text inside a heading tag, so the heading lives inside the wrappers; the divs don't matter for SEO, the `h2` does. In the Designer a Title block that isn't a heading gets a red dashed outline as a reminder (live site unaffected).
+
+- One style only (Rich, Nov 2026: the pattern repeats across the site). Figma: sans Avantt 600, 56px desktop to 28px mobile; serif italic 56px to 32px; tracking -4%. All fluid 393 to 1440:
+  - `.g-title` font-size `clamp(1.75rem, 1.0931rem + 2.6743vw, 3.5rem)`, line-height `clamp(2.1rem, 1.5745rem + 2.1395vw, 3.5rem)` (100% on desktop, 120% on mobile), letter-spacing -0.04em.
+  - `em` font-size `clamp(2rem, 1.437rem + 2.2923vw, 3.5rem)`, GT Super Text italic 400.
+  - `strong` turns lavender at the heading's own weight (used for the dash).
+- The rules for the tags inside (reset, `em`, `strong`, the Designer outline) live in Global Styles embed 2 so the Designer shows them; the API can't style tags inside rich text from the Style panel.
+- Reveal: put `data-reveal` or `data-reveal-group` on a wrapper around the Title.
+
+## Home logo garden
+
+Section (Class `home-logo-garden`, Theme light, Background cream, Top Base 7.5rem, Bottom 2xl 6rem) > component **Home Logo Garden Inner** (`45297cec-7350-b4c6-4d0c-beaa9d28957b`, group 4 - Section Partials). Figma `3582:75216` desktop, `3582:75496` mobile. Cream triggers the sand gradient (Figma note).
+
+Structure: `.home-logo-garden-inner[data-reveal-group] > .hlg-title > Title` + collection list `.hlg-logos > .hlg-list > .hlg-item > img.hlg-logo`.
+
+- Prop: Title (rich text, bound to the Title's Text).
+- Logos come from the **Client Logos** CMS collection (`6aee495ae946d13b1aa4e6ba`): Name (alt text) and Logo (SVG, black, 44px tall with the mark already balanced inside, so no size field). Which logos show, and their order, is picked on the component (collection list set to Select items), not with CMS fields.
+- Spacing: inner padding fluid 0 to 2.5rem top and 0 to 1.5rem bottom (with the spacers: 120 / 96 at 393, 160 / 120 at 1440 like Figma). Gap fluid 3rem to 4rem. Title max 48.1875rem, centered.
+- Grid: 6 columns of up to 9.1875rem square cells, spaced across 75rem max; at small 3 columns of 5rem, 4.5rem rows, 19.3125rem wide.
+- Logos: fluid height, 26px at 393 to 44px (the SVGs' height) at 1440: `clamp(1.625rem, 1.2027rem + 1.7192vw, 2.75rem)`. Width auto, max 100% of the cell, `object-fit: contain`. No repo CSS.
+- Static: no cycling (Figma note). No invert (no dark use in the design).
+- Motion: no block JS. Same as the old site: one reveal group on the inner, so the title and the logo wall fade up 4em as two blocks, 100ms apart. Logos don't animate on their own.
 

@@ -55,7 +55,6 @@ Uploaded to Baunfire V2 (woff):
 
 - Header: verify the Nov 2026 mobile menu on baunfirev2.webflow.io at 375 and 768 after push + publish.
 - Nav button text is 14px (Figma Nav variant); the old site uses 16px. Ask the designer which to keep.
-- Home logo garden: CMS collection "Client Logos" (reusable on Clients) or static slots; logo SVG source (Rich's files or a Figma export).
 - Tablet type size: if the client wants tablets to feel bigger, raise the tablet range in the Toolkit (e.g. body 17-18px around 768-991) rather than copying the old scaling. Decide once real sections exist.
 
 ## Font scaling vs the old site
@@ -86,6 +85,8 @@ Why V2 keeps its approach (for the client):
 - Old-site features are a reference, not a spec: keep the look and feel, but rebuild the approach when there's a faster or cleaner way (cursor is the first example). Rich, Nov 2026.
 - Hero homepage / Reel (Rich, Nov 2026): videos are direct MP4 links (loop + full reel), not Bunny HLS. Lightbox uses native video controls and a native `dialog`, solid black like Figma (not the old blur + 50% dark). Reel fades up after the text (old group reveal values). Mobile headline and hidden mobile ellipse follow Figma.
 - First-load intro lead is 0.15s instead of the old 0.5s (Rich, Nov 2026). Measured: V2 drops the loading cover right at first paint, so the old 0.5s showed the nav over an empty hero for about 0.66s. Page changes use 0.1s: measured, the old site's heading starts moving about 0.12s after the new page starts fading in; ours mounts 0.4s into the transition, so 0.5s made it start 0.52s after the fade-in (Rich noticed the delay going back to Home).
+- Headings with italic or lavender parts use the **Title** component: one rich text prop, italic = serif italic, bold = lavender (Rich, Nov 2026). One size only (sans 56 to 28px, serif 56 to 32px), the pattern used across the site; no size variants. The rich text block must be Heading 2. The plain Heading component stays for single-style headings.
+- Client logos live in the Client Logos CMS collection (reusable on Clients): Name and Logo only. No invert (the design never shows logos on dark), no size (the SVGs are exported at one height, already balanced), no order or show-on-home fields: each component picks its logos with Select items.
 - Home logo garden logos are static, no cycling (Figma annotation, Nov 2026). Its Section uses Background cream (the annotation says it triggers the sand gradient).
 - Mobile header follows the updated Figma mobile navigation (Rich, Nov 2026): one "Let's talk" button on all sizes (the separate mobile "Contact" pill and its Mobile Button Text prop are gone), full-screen menu, new type and spacing.
 

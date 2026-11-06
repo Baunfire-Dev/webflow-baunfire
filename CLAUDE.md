@@ -17,6 +17,7 @@ Then read `docs/README.md` and `docs/rebuild-plan.md` > Current state. Everythin
 - Layout and spacing follow Figma. Figma annotations (notes beside a frame) override the old site.
 - Section build flow: read the Figma section and the old site section, send Rich a short plan, wait for his go, then build. Update `docs/` when the section is done.
 - Ask before changing how an existing feature works.
+- Sizes that differ between Figma desktop (1440) and mobile (393) are one fluid `clamp()` across 393 to 1440, never breakpoint overrides. Breakpoints are only for layout changes (column count, stacking). Formula in rem: slope = (desktop - mobile) / 65.4375, intercept = mobile - slope * 24.5625, value `clamp(mobile, intercept + slope*100 vw, desktop)`. Write plain numbers: a `var()` inside the value gets collapsed into a single variable binding by the Webflow MCP.
 - Units are rem. No em dashes in writing. Short answers. Every delivery ends with release notes.
 - Claude doesn't commit, push or publish. Rich pushes, then publishes Webflow; live checks happen after that.
 - Section builds follow the `baunfire-section-build` skill in `docs/skills/` (install steps in `docs/skills/README.md`).

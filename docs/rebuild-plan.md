@@ -26,7 +26,7 @@ Figma section components live in the "Components" frames on the style guide page
 | 2 | Base classes: g-h*, g-p-*, g-eyebrow, g-btn, g-container, g-section on new tokens | Done |
 | 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | Done. 3a, 3b, 3c (desktop), 3d and 3g verified live. Still to check live after push + publish: 3e gradients, 3f cursor, 3h reveals + parallax, and the Nov 2026 mobile header (375 / 768). |
 | 4 | Old-site code audit: catalogue every animation in its style.css / index.js | Done: `old-site-audit.md` > Feature catalogue and Home page map |
-| 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | 1 Hero homepage (+ Reel) built, verify after push + publish. 2 Home logo garden: plan sent, waiting on Rich (see Current state) |
+| 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | 1 Hero homepage (+ Reel) and 2 Home logo garden built, verify after push + publish. Next: 3 Recent work |
 | 6 | Inner pages and CMS templates | Not started |
 
 ## Home page section order (from Figma)
@@ -56,17 +56,15 @@ Built (details in `components.md`):
 
 Uncommitted in the repo right now: `hero-homepage.js` (`ELLIPSE.start` -6) and `custom.min.js`.
 
-Waiting on Rich:
-- Push + publish, then live checks on baunfirev2.webflow.io: gradients (including the hero sand fade), cursor, mobile header at 375 and 768, hero intro and reel.
-- Reel: the MP4 links (loop + full reel) and the poster image.
-- Home logo garden, two answers: (1) logos from a new CMS collection "Client Logos" (Name, Logo, Scale, Show on home; reusable on Clients) or static slots in the component; (2) whether he has the logo SVGs, or Claude exports them from Figma.
+- Client Logos CMS has the 12 logos from Figma (Ambi Robotics, Camunda, Google, Human, Lumana, Matson, Netgear, Omron, Rent, SoundHound AI, SymphonyAI, Uber), set to publish with the site.
+- Home 2, logo garden: built (see `components.md` > Home logo garden), with the new **Title** component (rich text heading) and the **Client Logos** CMS collection.
 
-Next: Home 2, logo garden (Figma `3582:75216` desktop, `3582:75496` mobile). Plan sent to Rich:
-- Section Background `cream` (Figma note: this module triggers the sand gradient), Theme light.
-- Component Home Logo Garden Inner: `h2.g-h1` (Figma 56 / 32 = our H1 size; 120% line height on mobile is already on `g-h1`) with a lavender dash span and an `em` in GT Super Text italic 400 for "shaping what's next". Classes `hlg-title`, `hlg-dash`, `hlg-serif`, `hlg-logos`, `hlg-logo`.
-- Logos: static (Figma note: no looping, so the old logo wall cycle is not ported for Home). `ul`/`li` grid, 6 per row on desktop (cells 147px), 3 per row at small and below (cells 80px, rows about 72px). Real `img` with the brand name as alt, lazy, fixed size. Optional per-logo scale replaces the old `data-logo-size`.
-- Spacing: desktop 160 top, 120 bottom, 64 between heading and logos, logos inset 120 each side; mobile 120 top, 96 bottom, 48 gap, logos 309 wide.
-- Motion: no block JS. `data-reveal="words"` on the heading, `data-reveal-group` on the list (old site used one reveal group on the container).
+Waiting on Rich:
+- Logo garden, in the Designer (the MCP can't change a collection list inside a component definition): set the list in Home Logo Garden Inner to Select items and expose that as a component prop, then pick the 12 logos on Home in order; bind the image to Logo and its alt text to Name.
+- Logo garden Title on Home: set the block to Heading 2, bold the dash, italicize "shaping what's next".
+- Push + publish, then live checks on baunfirev2.webflow.io: gradients (including the hero sand fade), cursor, mobile header at 375 and 768, hero intro and reel, logo garden.
+
+Next: Home 3, Recent work.
 
 ## Working notes for Claude
 
