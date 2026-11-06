@@ -253,9 +253,9 @@ Component **Title** (`898bcbcb-c84c-8f6e-630e-1b200698b704`, group 3 - Layout Pa
 
 Structure: `div.g-title > div.w-richtext > h2`. The tag comes from the block type in the rich text toolbar: always set it to **Heading 2** (or 3). Webflow can't put rich text inside a heading tag, so the heading lives inside the wrappers; the divs don't matter for SEO, the `h2` does. In the Designer a Title block that isn't a heading gets a red dashed outline as a reminder (live site unaffected).
 
-- One style only (Rich, Nov 2026: the pattern repeats across the site). Figma: sans Avantt 600, 56px desktop to 28px mobile; serif italic 56px to 32px; tracking -4%. All fluid 393 to 1440:
-  - `.g-title` font-size `clamp(1.75rem, 1.0931rem + 2.6743vw, 3.5rem)`, line-height `clamp(2.1rem, 1.5745rem + 2.1395vw, 3.5rem)` (100% on desktop, 120% on mobile), letter-spacing -0.04em.
-  - `em` font-size `clamp(2rem, 1.437rem + 2.2923vw, 3.5rem)`, GT Super Text italic 400.
+- One style only (Rich, Nov 2026: the pattern repeats across the site). Sans Avantt 600 and serif italic both 56px desktop to 32px mobile; tracking -4%. Fluid 393 to 1440:
+  - `.g-title` font-size `clamp(2rem, 1.437rem + 2.2923vw, 3.5rem)`, line-height `clamp(2.4rem, 1.9871rem + 1.681vw, 3.5rem)` (100% on desktop, 120% on mobile), letter-spacing -0.04em.
+  - `em`: GT Super Text italic 400, same size.
   - `strong` turns lavender at the heading's own weight (used for the dash).
 - The rules for the tags inside (reset, `em`, `strong`, the Designer outline) live in Global Styles embed 2 so the Designer shows them; the API can't style tags inside rich text from the Style panel.
 - Reveal: put `data-reveal` or `data-reveal-group` on a wrapper around the Title.
@@ -273,4 +273,21 @@ Structure: `.home-logo-garden-inner[data-reveal-group] > .hlg-title > Title` + c
 - Logos: fluid height, 26px at 393 to 44px (the SVGs' height) at 1440: `clamp(1.625rem, 1.2027rem + 1.7192vw, 2.75rem)`. Width auto, max 100% of the cell, `object-fit: contain`. No repo CSS.
 - Static: no cycling (Figma note). No invert (no dark use in the design).
 - Motion: no block JS. Same as the old site: one reveal group on the inner, so the title and the logo wall fade up 4em as two blocks, 100ms apart. Logos don't animate on their own.
+
+## Work listing
+
+Section (Class `work-listing`, Theme dark, Background lavender for the purple/black gradient, Top and Bottom None) > component **Work Listing Inner** (`7a2ec6fe-4582-7573-6764-1af26e88f2b7`, group 4 - Section Partials). Figma `3582:74709` desktop, `3582:74809` mobile.
+
+Structure: `.work-listing-inner[data-reveal-group] > .wl-head > Title` + collection list `.wl-list[data-reveal-group-nested] > item > a.wl-card.g-card[data-cursor-text="View case study"] > (.wl-media.g-card-media > img.wl-image + video.wl-video[data-hover-video]) + .wl-text > (h3.wl-name.g-h2 + p.wl-desc.g-p-base) + .wl-link` + `.wl-cta > Button (White)`.
+
+- Props: Title (rich text), Button Text, Button Link (default /work).
+- **Work** CMS collection (`6aee6769fdb817d44cf6a784`, item pages at /work/slug): Name, Thumbnail (image + alt), Date Published (own date field, sets the order), Short Description, Hover Video (optional direct MP4 link). Home shows the 5 newest (Sort Date Published newest first, Limit 5). 5 placeholder items for now; the first has a test hover video.
+- Layout: 2 columns, 40px apart; one column at 767px and below. Card shapes by position, repeating every 5: 5:4, 16:9, 3:2 (full width), 16:9, 5:4 (`assets/css/blocks/work-listing.css`, Webflow classes can't target nth items). Default 16:9 on `.wl-media`.
+- Fluid 393 to 1440: top padding 64 to 160, title to cards 64 to 160, rows 96 to 120, image to text 24 to 32, name to description 16 to 24, cards to button 120 to 160, bottom padding 120 to 160. Name uses the H2 size (28 to 40), description body text in text/secondary, text max 32.4375rem.
+- Mouse: whole card is the link, cursor bubble "View case study", image edges inset 0.375em on hover (`.g-card-media` in `hovers.css`, shared with future cards), hover video plays. Touch: the underlined "View case study" line shows (hidden for mouse users), hover videos autoplay while on screen (old site behaviour), not with data saver.
+- Motion: one reveal group like the old site: title, then the cards one after another (nested stagger), then the button.
+
+## Hover video
+
+`site/media.js` (module `Media`) handles any `video[data-hover-video]` with a `data-src`. Mouse: plays muted while its link (or `[data-hover-video-trigger]`) is hovered, pauses and rewinds 200ms after leaving. Touch: plays while on screen. Never with reduced motion; pauses off screen and in hidden tabs; the video file loads on first play only. `data-playing` fades the video in over the image (0.4s, `hovers.css`). Empty `data-src` (no Hover Video set) is ignored.
 

@@ -75,6 +75,25 @@
 	}
 }
 
+[data-hover-video] {
+	transition: opacity 0.4s var(--ease-neutral);
+
+	&[data-playing] {
+		@apply opacity-100;
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.g-card-media {
+		transition: clip-path 0.7s var(--ease-respond);
+		clip-path: inset(0 round var(--_spacing---radius--base));
+	}
+
+	.g-card:hover .g-card-media {
+		clip-path: inset(0.375em round var(--_spacing---radius--base));
+	}
+}
+
 [data-hover-logo] svg {
 	@apply overflow-visible;
 }
