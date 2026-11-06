@@ -180,10 +180,11 @@ Improvements over the old build: the old site hit-tested (`elementFromPoint`) an
 Attributes only, no Webflow classes. Code: `assets/js/site/reveal.js`, `assets/css/theme/reveal.css`. Timings and eases match the old site (expo.out).
 
 Text, `data-reveal`:
+- `display`: big heading words rise from a mask, old site's `h-xl` timing (0.8s, signature ease, stagger 0.0675s). Used by the home header h1.
 - `words`: heading words slide up from a mask (0.8s, stagger 0.034s).
 - `lines`: lines fade up half a line (1.25s, stagger 0.068s).
 - `fade`: fades up 1em (1.5s, stagger 0.125s between fade elements).
-- Above the fold, they play together as the page intro once fonts are ready: words at 0.5s, lines and fades overlapping after them (old site's order). Below the fold, each plays on its own when it scrolls 25% into the screen.
+- Above the fold, they play together as the page intro once fonts are ready: display and words at 0.5s, lines and fades overlapping after them (old site's order). Below the fold, each plays on its own when it scrolls 25% into the screen.
 
 Groups, `data-reveal-group` on a wrapper: its direct children fade up 4em one after another (1.5s, 100ms apart) when the wrapper reaches 75% of the screen.
 - Options on the wrapper: `data-stagger` (ms), `data-distance` (e.g. `2em`), `data-start` (percent of the screen, e.g. `80%`; the old `top 80%` format also works).
@@ -209,4 +210,30 @@ Improvements over the old build:
 Improvement: turns off completely with reduced motion (the old site kept it), and switches on or off live if that setting or the screen size changes.
 
 Not ported yet (they belong to specific sections and come with them): case study hero parallax, prefooter reveal, home header media.
+- The page intro fires `baunfire:intro` on `document` with `{ tl, container }`; `tl.labels.afterHeading` is when the heading finishes. Blocks add their own intro motion to `tl` at offsets from that label (old site's `afterH1` pattern).
+
+## Home header
+
+Section (Class `home-header`, Theme light, Background lavender) > component **Home Header Inner** (group 4 - Section Partials). Figma `3582:74557` desktop, `3582:74621` mobile.
+
+Structure: `.home-header-inner > .hh-ellipse (svg path.hh-ellipse-path), .hh-text > h1.hh-title.g-display[data-reveal=display] (3 x span.hh-line, line 2 .is-indent, line 3 has span.hh-dash) + p.hh-para.g-p-base[data-reveal=lines], Reel`.
+
+Props: Line 1, Line 2, Line 3 Start, Line 3 End (the lavender dash sits between them), Text, Reel Poster, Reel Poster Alt, Reel Loop Video, Reel Video.
+
+Motion (`assets/js/blocks/home-header.js`, old site values): heading and paragraph via Reveal; ellipse draws `0% 0%` to `30% 130%` (DrawSVG, 1.75s signature) 1s before the heading ends; the reel fades up 4em (1.5s expo.out) at the old fade slot (0.4325s before the heading ends). Reduced motion: ellipse drawn, reel visible, nothing animates. Mobile: ellipse hidden (Figma), headline 2rem.
+
+## Reel
+
+Component **Reel** (group 4 - Section Partials), reusable (About will use it). Root `.reel[data-reel]`.
+
+- `button.reel-trigger` (aspect 16:9, mobile 353:282) holding the poster `img`, the ambient `video.is-loop` (muted, loop, `data-src` = Loop Video) and the playhead.
+- `dialog.reel-dialog` (native, black, Figma lightbox) > close button + `.reel-frame > video.reel-video` (native controls, `data-src` = Reel Video).
+- Props: Poster, Poster Alt, Loop Video, Reel Video (direct MP4 links), Label (button label and cursor text, default "Play reel").
+
+Behavior (`assets/js/blocks/reel.js`, `assets/css/blocks/reel.css`):
+- Loop loads only after the page has loaded, plays only while on screen and the tab is visible, and never with reduced motion or data saver. The poster shows until it plays.
+- Click opens the dialog and starts the reel with sound right away; the video grows from the thumbnail to the frame (1s signature, old mini showreel), background fades to black, close button scales in (0.7s). Close, Esc or a click on the black area reverses it. Scroll is locked while open.
+- Native `dialog`: focus moves to the close button, Tab stays inside, focus returns to the thumbnail on close.
+- Hover (mouse only): thumbnail edges inset 0.375em (0.7s respond); close button turns 180 degrees.
+- Full reel downloads only when opened.
 

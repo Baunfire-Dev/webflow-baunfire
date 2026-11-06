@@ -1,0 +1,38 @@
+.reel {
+	&-media.is-loop {
+		transition: opacity 0.4s var(--ease-neutral);
+	}
+
+	&[data-reel-status="playing"] .reel-media.is-loop {
+		@apply opacity-100;
+	}
+
+	&-dialog {
+		&[open] {
+			@apply flex;
+		}
+
+		&::backdrop {
+			background: transparent;
+		}
+	}
+
+	&-close {
+		transition: transform 0.7s var(--ease-signature);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.reel-trigger {
+		transition: clip-path 0.7s var(--ease-respond);
+		clip-path: inset(0 round var(--_spacing---radius--base));
+
+		&:hover {
+			clip-path: inset(0.375em round var(--_spacing---radius--base));
+		}
+	}
+
+	.reel-close:hover {
+		transform: rotate(180deg);
+	}
+}

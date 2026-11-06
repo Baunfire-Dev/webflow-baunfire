@@ -9,7 +9,7 @@ No site or page custom code. Two components on every page:
 - `global-before`: embed loading `lenis.css` and `https://slater.app/19266/56824.css` (style.css), plus gradient layers, navigation, custom cursor, page transition panel and an animated grid overlay.
 - `global-after`: embed loading GSAP 3.14.2 (ScrollTrigger, CustomEase, SplitText, DrawSVGPlugin, Flip, Draggable, InertiaPlugin, Observer), Lenis 1.3.17, Barba 2.10.3, then `https://slater.app/19266/56823.js` (index.js).
 
-Local copies: `docs/old-site/index.js` (downloaded 2026-11-05). `docs/old-site/style.css` still to be saved. The slater.app URLs are blocked for Claude's sandbox network but open in Chrome.
+Local copies: `docs/old-site/index.js` and `docs/old-site/style.css` (downloaded 2026-11-05). The slater.app URLs are blocked for Claude's sandbox network but open in Chrome.
 
 ## index.js map
 
@@ -97,3 +97,67 @@ Nav, 991px and below (design px):
 - Contact rows: padding 0 20 8, 40px column gap, equal columns. Titles `h-xxs` Avantt 17px / 600 / 1.3 with 10px top margin; emails 12px with `data-underline-link="alt"` (25% underline that wipes out right, back in from left after 0.3s). Second row "Our office": address 12px / 1.3 (padding 8 0 20) and phone link.
 
 Font scaling: Osmo system, see `decisions.md` > Font scaling vs the old site.
+
+## Feature catalogue (step 4)
+
+Every behavior in the old build, where it's used, and how we rebuild it. The old site is a reference, not a spec: same look and feel, better approach where there is one. "Done" means already rebuilt in V2.
+
+### Global (done in step 3)
+
+| Feature | V2 |
+|---|---|
+| Lenis, Barba transitions, nav, theme on scroll, scroll direction, logo hover, gradients, cursor (text), current year, page reveals (`data-reveal`, `data-reveal-group`), global parallax | Done. See `components.md`. Cursor image mode dropped (old site used it on the Services / Clients FAQ image hovers). |
+| Animated design grid overlay | Dropped. |
+| Gradient video (`.gradients video`) | Not on the live site any more. Dropped. |
+
+### Shared components
+
+| Feature | Old build | Used on | Rebuild plan |
+|---|---|---|---|
+| Media (`data-media-init`) | Video per card: modes autoplay / hover / click, touch fallback, IntersectionObserver play/pause (10% margin), pauses on tab hide, 200ms hover-out delay, placeholder fades out when playing. One observer per video, listeners never removed. | Everywhere (29 on Home, 73 on Blog) | Media component with Image, Video URL and Mode props. One shared observer for all videos, `preload="none"` until first play, cleanup on page change. Keep the modes and status attribute. |
+| Card hover (work and blog cards) | Media `clip-path: inset(0.375em round radius)` on hover (0.7s respond), alt underline on the title, cursor text "View case study" / "Read more". | Home, Work, Blog, case pages | CSS only in `hovers.css` plus `data-cursor-text` on the card. |
+| Logo wall cycle (`data-logo-wall-cycle-init`) | Shuffles logos into visible slots, swaps one every 1.5s (out up, in from below, 0.9s expo.inOut). ScrollTrigger pauses off-screen. Re-runs `getComputedStyle` on every item each swap to count visible slots. Logos invert on dark sections. | Home logo garden, Clients, FAQ image | Block with a fixed slot count per breakpoint read once (and on resize), IntersectionObserver pause, `visibilitychange` listener cleaned up (old one leaked per page). Invert on dark via section theme CSS. |
+| Accordion (`data-accordion-css-init`) | CSS grid-rows 0fr to 1fr (0.7s), content slides up 1.875em, hover border fill, plus/minus icon rotate. Optional close siblings. | FAQ on Home, Services, Clients, About | CSS state + tiny click handler; add `aria-expanded` / `aria-controls` (old had none). Keep `data-accordion-close-siblings`. |
+| Slider (`data-gsap-slider-init`) | Draggable + InertiaPlugin, snaps, dots, prev/next, slides-per-view from a CSS variable, turns itself off when everything fits, ARIA carousel roles. | Home clients slider and quotes, Clients, About | Same behavior, one module. Check whether a scroll-snap version is enough for the quotes first (no Draggable/Inertia download). |
+| Draggable marquee | Infinite loop, drag and wheel speed it up and flip direction. | Services, About | Port with the loop paused off-screen (old ran forever) and stopped for reduced motion. |
+| Filters (`data-filter-group`) | Multi-tag match, items fade/scale out (0.45s) then in, `aria-pressed` on buttons. | Work | Port as is; CSS states already clean. |
+| Copy email (`data-copy-text`) | Copies text, `data-copy-status` true for 2s. Function defined twice. | Every page (footer) | Small global handler, one delegated click listener. |
+| Form validation (`data-form-validate`) | Custom required/min/max/email checks, filled state, honeypot timing. | Let's talk | Revisit with the form build; prefer native validation + HubSpot if the form moves there. |
+
+### Video players
+
+| Feature | Old build | Rebuild plan |
+|---|---|---|
+| Showreel player (`data-bunny-player-init`) | Bunny HLS (`.m3u8`) with custom controls (timeline, buffer, mute, fullscreen, time). Relies on hls.js, which the old site never loads: the reel only plays in Safari. | Load hls.js only when a player opens (dynamic import), or use Bunny's MP4 fallback. Fixes Chrome / Firefox. |
+| Mini showreel lightbox (`data-mini-showreel-open`) | GSAP Flip from the thumbnail to a fixed lightbox (1s signature ease), Esc to close. Adds document/window listeners on every page load and never removes them. | Same Flip motion with cleanup, focus trap and focus return on close. |
+
+### Section-specific scroll scenes
+
+| Feature | Old build | Used on | Rebuild plan |
+|---|---|---|---|
+| Home header | `h-xl` lines rise in (0.8s, stagger 0.0675), deco circle path draws (DrawSVG 30% to 130%, 1.75s), three media fade from blur and fly in from scaled 0.5 (2s expo.out). | Home | Home header block on the page intro; DrawSVG equivalent via `stroke-dashoffset` so no extra plugin. |
+| Prefooter / Large CTA | Same circle draw + three media fly-in when it reaches 66% of the screen. | Every page | Same block as the home header motion, triggered on scroll. |
+| Services scroll | Scroll-scrubbed: one item at a time (title words, paragraph lines), images in 3D drift, scale, rotate and blur per frame via `gsap.set` on every scroll update, SVG progress path. Mobile check done once at load. | Home | Rebuild as one scrubbed timeline per item (GSAP interpolates, no per-frame object building), drop the animated `blur()` filter (expensive repaint) or limit it to one image, `gsap.matchMedia` for mobile. |
+| Process scroll | Same pattern as services scroll with media swap per step. | Services | Same engine as services scroll. |
+| Ethos scroll | Titles fade from 0.1 + blur in and out as they pass, SVG path draws with progress. | About | Opacity only (blur optional), path via `stroke-dashoffset`. |
+| Team photos | Swaps a random photo every 1.25s with a 0.6s fade, `setInterval` paused off-screen. | About | GSAP delayed call instead of setInterval, IntersectionObserver pause, stop for reduced motion. |
+| Case parallax | Case hero image moves 50% and darkens while scrolling out. | Case studies | Case header block. |
+
+### Home page map (Figma order to old section)
+
+| Figma section | Old section | Features |
+|---|---|---|
+| 1 Home header | home-header | page intro, deco circle, media fly-in |
+| 2 Home logo garden | home-logowall | logo wall cycle |
+| 3 Recent work | work-grid (is--home) | media, card hover, cursor text |
+| 4 Reel lightbox | showreel | mini showreel + Bunny player |
+| 5 Partner your way | services-scroll (likely; confirm in Figma) | services scroll |
+| 6 Success | services-scroll after sections (likely; confirm in Figma) | reveals |
+| 7 Partnering with forward thinking clients | clients-slider | slider |
+| 8 The horizon leans forward | blog-grid | media, card hover, cursor text |
+| 9 FAQs | faq-image | accordion, logo wall |
+| 10 Kind words from kind clients | quotes-slider | slider |
+| 11 Large CTA | prefooter | circle draw, media fly-in |
+
+Build order suggestion: shared pieces first as each section needs them (Media with section 1, card hover with section 3), so later sections only add their own block.
+

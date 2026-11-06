@@ -5,6 +5,7 @@ const HIDDEN = 'opacity,visibility,transform';
 
 const SPLIT = {
     words: { type: 'words', mask: 'words', wordsClass: 'g-reveal-word', from: { yPercent: 100 }, duration: 0.8, stagger: 0.03375 },
+    display: { type: 'words', mask: 'words', wordsClass: 'g-reveal-word', from: { yPercent: 100 }, duration: 0.8, stagger: 0.0675, ease: 'signature' },
     lines: { type: 'lines', linesClass: 'g-reveal-line', from: { yPercent: 50, autoAlpha: 0 }, duration: 1.25, stagger: 0.0675 },
 };
 
@@ -29,12 +30,12 @@ const text = (el) => {
     const config = SPLIT[el.dataset.reveal];
     if (!config) return fade(el);
 
-    const { from, duration, stagger, ...options } = config;
+    const { from, duration, stagger, ease = EASE, ...options } = config;
     gsap.set(el, { clearProps: HIDDEN });
     const split = SplitText.create(el, options);
 
     return gsap.from(split[options.type], {
-        ...from, duration, stagger, ease: EASE, onComplete: () => split.revert(),
+        ...from, duration, stagger, ease, onComplete: () => split.revert(),
     });
 };
 
@@ -42,8 +43,9 @@ const intro = (els) => {
     const tl = gsap.timeline();
     const of = (kind) => els.filter((el) => el.dataset.reveal === kind);
 
-    of('words').forEach((el) => tl.add(text(el), 0.5));
+    [...of('display'), ...of('words')].forEach((el) => tl.add(text(el), 0.5));
     const after = tl.duration() || 0.5;
+    tl.addLabel('afterHeading', after);
 
     of('lines').forEach((el) => tl.add(text(el), Math.max(0, after - 0.625)));
     if (of('fade').length) tl.add(fade(of('fade')), Math.max(0, after - 0.4325));
@@ -84,7 +86,7 @@ const group = (items) => {
 export const Reveal = {
     selector: '[data-reveal], [data-reveal-group]',
 
-    mount(els, baunfire) {
+    mount(els, baunfire, container) {
         if (window.__reduceMotion?.matches) return;
 
         const ctx = baunfire.ctx;
@@ -123,7 +125,12 @@ export const Reveal = {
 
         fontsReady().then(() => {
             if (!alive) return;
-            if (now.length) ctx.add(() => intro(now));
+            if (now.length) {
+                ctx.add(() => {
+                    const tl = intro(now);
+                    document.dispatchEvent(new CustomEvent('baunfire:intro', { detail: { tl, container } }));
+                });
+            }
             later.forEach(observe);
         });
 
