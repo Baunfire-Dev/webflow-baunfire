@@ -175,3 +175,38 @@ Behavior (`assets/js/site/cursor.js`, `assets/css/theme/cursor.css`):
 
 Improvements over the old build: the old site hit-tested (`elementFromPoint`) and measured the bubble on every mouse move. This version reacts to `pointerover`, measures the bubble only when its label changes, moves only while the bubble is visible, and hit-tests only while the page scrolls under a still mouse (once per frame, and only on pages that have cursor targets). It hides on link clicks and resets on every page change.
 
+## Reveals
+
+Attributes only, no Webflow classes. Code: `assets/js/site/reveal.js`, `assets/css/theme/reveal.css`. Timings and eases match the old site (expo.out).
+
+Text, `data-reveal`:
+- `words`: heading words slide up from a mask (0.8s, stagger 0.034s).
+- `lines`: lines fade up half a line (1.25s, stagger 0.068s).
+- `fade`: fades up 1em (1.5s, stagger 0.125s between fade elements).
+- Above the fold, they play together as the page intro once fonts are ready: words at 0.5s, lines and fades overlapping after them (old site's order). Below the fold, each plays on its own when it scrolls 25% into the screen.
+
+Groups, `data-reveal-group` on a wrapper: its direct children fade up 4em one after another (1.5s, 100ms apart) when the wrapper reaches 75% of the screen.
+- Options on the wrapper: `data-stagger` (ms), `data-distance` (e.g. `2em`), `data-start` (percent of the screen, e.g. `80%`; the old `top 80%` format also works).
+- `data-ignore="true"` on a child skips it. `data-reveal-group-nested` on a child (or inside it) staggers that element's children instead, with its own `data-stagger` / `data-distance`.
+- A `data-reveal` element inside a group is animated by the group, not on its own.
+
+Improvements over the old build:
+- Below-the-fold text reveals now work (the old site only revealed text in the page intro).
+- Text is split right before it animates and put back right after, so headings return to plain HTML (no leftover word/line wrappers, no re-splitting on resize, screen readers read normal text).
+- Scroll reveals use one IntersectionObserver instead of a ScrollTrigger per group, so nothing is recalculated while scrolling.
+- Nothing reveals under the loading panel: scroll reveals start once fonts are ready.
+- Reduced motion: nothing is hidden or animated.
+
+## Parallax
+
+`data-parallax="trigger"` on an element, optional `data-parallax="target"` inside it (moves instead of the trigger). Code: `assets/js/site/parallax.js`. Same options as the old site:
+- `data-parallax-start` / `data-parallax-end`: percent of its own size (default 20 to -20).
+- `data-parallax-direction="horizontal"` to move sideways.
+- `data-parallax-scroll-start` / `data-parallax-scroll-end`: ScrollTrigger positions (default `top bottom` to `bottom top`, clamped).
+- `data-parallax-scrub`: smoothing in seconds (default follows the scroll exactly).
+- `data-parallax-disable="mobile|mobileLandscape|tablet"`: off at that size and below.
+
+Improvement: turns off completely with reduced motion (the old site kept it), and switches on or off live if that setting or the screen size changes.
+
+Not ported yet (they belong to specific sections and come with them): case study hero parallax, prefooter reveal, home header media.
+

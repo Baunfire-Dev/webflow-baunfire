@@ -1,0 +1,139 @@
+import baunfire from '../app/baunfire.js';
+
+const EASE = 'expo.out';
+const HIDDEN = 'opacity,visibility,transform';
+
+const SPLIT = {
+    words: { type: 'words', mask: 'words', wordsClass: 'g-reveal-word', from: { yPercent: 100 }, duration: 0.8, stagger: 0.03375 },
+    lines: { type: 'lines', linesClass: 'g-reveal-line', from: { yPercent: 50, autoAlpha: 0 }, duration: 1.25, stagger: 0.0675 },
+};
+
+const FADE = { duration: 1.5, stagger: 0.125 };
+const GROUP = { duration: 1.5, distance: '4em', stagger: 0.1, start: 75 };
+
+const seconds = (value, fallback) => {
+    const ms = parseFloat(value);
+    return Number.isNaN(ms) ? fallback : ms / 1000;
+};
+
+const fontsReady = (max = 1000) => Promise.race([
+    document.fonts?.ready ?? Promise.resolve(),
+    new Promise((resolve) => setTimeout(resolve, max)),
+]);
+
+const fade = (els) => gsap.fromTo(els, { y: '1em', autoAlpha: 0 }, {
+    y: 0, autoAlpha: 1, duration: FADE.duration, stagger: FADE.stagger, ease: EASE, clearProps: HIDDEN,
+});
+
+const text = (el) => {
+    const config = SPLIT[el.dataset.reveal];
+    if (!config) return fade(el);
+
+    const { from, duration, stagger, ...options } = config;
+    gsap.set(el, { clearProps: HIDDEN });
+    const split = SplitText.create(el, options);
+
+    return gsap.from(split[options.type], {
+        ...from, duration, stagger, ease: EASE, onComplete: () => split.revert(),
+    });
+};
+
+const intro = (els) => {
+    const tl = gsap.timeline();
+    const of = (kind) => els.filter((el) => el.dataset.reveal === kind);
+
+    of('words').forEach((el) => tl.add(text(el), 0.5));
+    const after = tl.duration() || 0.5;
+
+    of('lines').forEach((el) => tl.add(text(el), Math.max(0, after - 0.625)));
+    if (of('fade').length) tl.add(fade(of('fade')), Math.max(0, after - 0.4325));
+
+    return tl;
+};
+
+const groupItems = (group) => {
+    const stagger = seconds(group.dataset.stagger, GROUP.stagger);
+    const distance = group.dataset.distance || GROUP.distance;
+    const children = [...group.children].filter((child) => child.dataset.ignore !== 'true');
+
+    if (!children.length) return [{ el: group, time: 0, distance }];
+
+    return children.flatMap((child, i) => {
+        const time = i * stagger;
+        const nested = child.matches('[data-reveal-group-nested]') ? child : child.querySelector('[data-reveal-group-nested]');
+
+        if (!nested) return [{ el: child, time, distance: child.dataset.distance || distance }];
+
+        const nestedStagger = seconds(nested.dataset.stagger, stagger);
+        const nestedDistance = nested.dataset.distance || distance;
+
+        return [...nested.children]
+            .filter((el) => el.dataset.ignore !== 'true')
+            .map((el, j) => ({ el, time: time + j * nestedStagger, distance: nestedDistance }));
+    });
+};
+
+const group = (items) => {
+    const tl = gsap.timeline();
+    items.forEach(({ el, time }) => {
+        tl.to(el, { y: 0, autoAlpha: 1, duration: GROUP.duration, ease: EASE, clearProps: HIDDEN }, time);
+    });
+    return tl;
+};
+
+export const Reveal = {
+    selector: '[data-reveal], [data-reveal-group]',
+
+    mount(els, baunfire) {
+        if (window.__reduceMotion?.matches) return;
+
+        const ctx = baunfire.ctx;
+        const all = [...els];
+        const groups = new Map(all.filter((el) => el.hasAttribute('data-reveal-group')).map((el) => [el, groupItems(el)]));
+        const texts = all.filter((el) => el.hasAttribute('data-reveal') && !el.closest('[data-reveal-group]'));
+
+        groups.forEach((items) => items.forEach(({ el, distance }) => gsap.set(el, { y: distance, autoAlpha: 0 })));
+        gsap.set(texts, { autoAlpha: 0 });
+
+        const fold = window.innerHeight;
+        const now = texts.filter((el) => el.getBoundingClientRect().top < fold);
+        const later = [...texts.filter((el) => !now.includes(el)), ...groups.keys()];
+
+        const observers = new Map();
+        let alive = true;
+
+        const play = (el) => ctx.add(() => (groups.has(el) ? group(groups.get(el)) : text(el)));
+
+        const observe = (el) => {
+            const start = parseFloat((el.dataset.start || '').split(' ').pop()) || GROUP.start;
+            const margin = `0px 0px -${100 - start}% 0px`;
+
+            if (!observers.has(margin)) {
+                observers.set(margin, new IntersectionObserver((entries, observer) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting || !alive) return;
+                        observer.unobserve(entry.target);
+                        play(entry.target);
+                    });
+                }, { rootMargin: margin }));
+            }
+
+            observers.get(margin).observe(el);
+        };
+
+        fontsReady().then(() => {
+            if (!alive) return;
+            if (now.length) ctx.add(() => intro(now));
+            later.forEach(observe);
+        });
+
+        return () => {
+            alive = false;
+            observers.forEach((observer) => observer.disconnect());
+        };
+    },
+};
+
+baunfire.Reveal = Reveal;
+
+export default Reveal;

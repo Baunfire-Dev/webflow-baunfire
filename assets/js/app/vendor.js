@@ -2,11 +2,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { CustomEase } from 'gsap/CustomEase';
+import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import barba from '@barba/core';
 import motion from '../../../assets/json/motion.json';
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, CustomEase);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, CustomEase, SplitText);
 
 Object.entries(motion.ease).forEach(([name, curve]) => CustomEase.create(name, curve.join(',')));
 
@@ -32,10 +33,11 @@ window.gsap = gsap;
 window.ScrollTrigger = ScrollTrigger;
 window.ScrollToPlugin = ScrollToPlugin;
 window.CustomEase = CustomEase;
+window.SplitText = SplitText;
 window.Lenis = Lenis;
 window.barba = barba;
 window.__lenis = lenis;
 window.__motion = motion;
 window.__reduceMotion = reduceMotion;
 
-export { gsap, ScrollTrigger, ScrollToPlugin, CustomEase, Lenis, barba, motion };
+export { gsap, ScrollTrigger, ScrollToPlugin, CustomEase, SplitText, Lenis, barba, motion };
