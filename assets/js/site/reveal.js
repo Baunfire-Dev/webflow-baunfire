@@ -10,7 +10,7 @@ const SPLIT = {
 };
 
 const FADE = { duration: 1.5, stagger: 0.125 };
-const LEAD = { first: 0.15, page: 0.5 };
+const LEAD = { first: 0.15, page: 0.1 };
 const GROUP = { duration: 1.5, distance: '4em', stagger: 0.1, start: 75 };
 
 const seconds = (value, fallback) => {

@@ -85,5 +85,5 @@ Why V2 keeps its approach (for the client):
 4. Editors set sizes in the Toolkit and see exactly that size, with no hidden scaling.
 - Old-site features are a reference, not a spec: keep the look and feel, but rebuild the approach when there's a faster or cleaner way (cursor is the first example). Rich, Nov 2026.
 - Hero homepage / Reel (Rich, Nov 2026): videos are direct MP4 links (loop + full reel), not Bunny HLS. Lightbox uses native video controls and a native `dialog`, solid black like Figma (not the old blur + 50% dark). Reel fades up after the text (old group reveal values). Mobile headline and hidden mobile ellipse follow Figma.
-- First-load intro lead is 0.15s instead of the old 0.5s (Rich, Nov 2026). Measured: V2 drops the loading cover right at first paint, so the old 0.5s showed the nav over an empty hero for about 0.66s. Page changes keep 0.5s, where it covers the fade-in.
+- First-load intro lead is 0.15s instead of the old 0.5s (Rich, Nov 2026). Measured: V2 drops the loading cover right at first paint, so the old 0.5s showed the nav over an empty hero for about 0.66s. Page changes use 0.1s: measured, the old site's heading starts moving about 0.12s after the new page starts fading in; ours mounts 0.4s into the transition, so 0.5s made it start 0.52s after the fade-in (Rich noticed the delay going back to Home).
 

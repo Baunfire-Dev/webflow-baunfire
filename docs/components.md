@@ -41,8 +41,9 @@ Header variant `Edit` (`610d063a-119b-e28a-1ef7-be34e2c5bafd`), base renamed `Pr
 CSS lives below the Toolkit end line in the first Global Styles embed and is scoped to `.wf-design-mode`, so it only changes the Designer:
 the header stops being fixed, the mobile menu content (contact block, mobile Contact pill, menu icon) is laid out under the bar, and each
 group gets a dashed outline with a label. The live site always renders like Preview, even if an instance is left on Edit.
-The variant prop is still called "Variant" (the API can't rename variant props). Renaming it to "Mode" in the Designer is safe:
-the CSS matches the variant class and both `data-wf--header--variant="edit"` and `data-wf--header--mode="edit"`.
+The variant prop is "Mode" in the "Config" group. Webflow builds the attribute from group and prop name, so it renders as
+`data-wf--header--config-mode="edit"`. The CSS matches that, the older `data-wf--header--mode` / `data-wf--header--variant` names and the
+variant class. If the prop is renamed or moved to another group again, add the new attribute name to that selector.
 
 ### Props
 
@@ -184,7 +185,7 @@ Text, `data-reveal`:
 - `words`: heading words slide up from a mask (0.8s, stagger 0.034s).
 - `lines`: lines fade up half a line (1.25s, stagger 0.068s).
 - `fade`: fades up 1em (1.5s, stagger 0.125s between fade elements).
-- Above the fold, they play together as the page intro once fonts are ready: display and words at 0.5s after a page change and 0.15s on first load (so the heading starts as the loading cover lifts), lines and fades overlapping after them (old site's order). Below the fold, each plays on its own when it scrolls 25% into the screen.
+- Above the fold, they play together as the page intro once fonts are ready: display and words at 0.15s on first load (as the loading cover lifts) and 0.1s after a page change (the page mounts 0.4s into the transition, so the heading starts as the new page fades in, same moment as the old site), lines and fades overlapping after them (old site's order). Below the fold, each plays on its own when it scrolls 25% into the screen.
 
 Groups, `data-reveal-group` on a wrapper: its direct children fade up 4em one after another (1.5s, 100ms apart) when the wrapper reaches 75% of the screen.
 - Options on the wrapper: `data-stagger` (ms), `data-distance` (e.g. `2em`), `data-start` (percent of the screen, e.g. `80%`; the old `top 80%` format also works).
@@ -236,4 +237,5 @@ Behavior (`assets/js/helpers/reel.js`, `assets/css/theme/reel.css`):
 - Native `dialog`: focus moves to the close button, Tab stays inside, focus returns to the thumbnail on close.
 - Hover (mouse only): thumbnail edges inset 0.375em (0.7s respond); close button turns 180 degrees.
 - Full reel downloads only when opened.
+- `global.css` has a generic `dialog` slide-up animation from the starter; the reel turns it off (`dialog.reel-dialog { animation: none }`) because it moved the whole lightbox 2.5rem during the open and made the reel jump. The lightbox fits the screen height (frame width capped by `100svh`), so opening it never scrolls the page.
 

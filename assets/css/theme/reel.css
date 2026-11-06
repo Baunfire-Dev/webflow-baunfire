@@ -22,6 +22,10 @@
 	}
 }
 
+dialog.reel-dialog {
+	animation: none;
+}
+
 @media (hover: hover) and (pointer: fine) {
 	.reel-trigger {
 		transition: clip-path 0.7s var(--ease-respond);

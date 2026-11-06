@@ -57,10 +57,13 @@ export const setupReel = (reel, baunfire) => {
         if (!video.getAttribute('src') && video.dataset.src) video.src = video.dataset.src;
         if (poster?.currentSrc) video.poster = poster.currentSrc;
 
-        const from = box(trigger);
+        const scrollY = window.scrollY;
         pauseLoop();
         lock(true);
         dialog.showModal();
+        if (window.scrollY !== scrollY) window.scrollTo(0, scrollY);
+
+        const from = box(trigger);
         setStatus('open');
         video.play().catch(() => {});
 
