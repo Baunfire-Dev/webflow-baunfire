@@ -130,7 +130,7 @@ Motion (same as the old site):
 - Leave: current page fades out, 0.4s, neutral ease.
 - Enter: new page is fixed on top, fades in 0.5s starting at 0.5s; at 0.4s the scroll resets and Lenis restarts, then blocks mount.
 - Same-page links use the same fade ("self" transition). Reduced motion swaps instantly.
-- Between pages: blocks are unmounted (GSAP context reverted, cleanup functions run), Webflow page id and title sync, Webflow scripts re-init, `w--current` / `aria-current` update on links outside the container (header dot follows). The nav update runs the moment a link is clicked (Barba `before` hook), not after the next page loads, so the dot doesn't drop and come back.
+- Between pages: blocks are unmounted (GSAP context reverted, cleanup functions run), Webflow page id and title sync, Webflow scripts re-init, `w--current` / `aria-current` update on links outside the container (header dot follows). The nav update runs on the click itself (and on back/forward), not in a Barba hook: Barba's hooks wait for the next page to download, which left the dot on the old item for a second or two.
 
 Test page: `/transition-test` (duplicate of Home). Delete it when real inner pages exist.
 

@@ -33,6 +33,19 @@ export const Transitions = {
             if (this.ready) this.updateNavState(data.next.url.href);
         });
 
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('a[href]');
+            if (!this.ready || !a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            if ((a.target && a.target !== '_self') || a.hasAttribute('download') || a.closest('[data-barba-prevent]')) return;
+
+            const url = new URL(a.href, location.href);
+            if (url.origin === location.origin) this.updateNavState(url.href);
+        });
+
+        window.addEventListener('popstate', () => {
+            if (this.ready) this.updateNavState();
+        });
+
         barba.hooks.afterEnter(async (data) => {
             if (!this.ready || baunfire.container === data.next.container) return;
             this.reinitWebflow();
