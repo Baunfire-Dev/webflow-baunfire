@@ -2,10 +2,15 @@ import { defineBlock } from '../app/baunfire.js';
 import { setupReel } from '../helpers/reel.js';
 
 export default defineBlock('section.hero-homepage', (els, baunfire) => {
-    const ELLIPSE = { from: '0% 0%', to: '30% 130%', duration: 1.75, ease: 'signature', offset: 1 };
+    const ELLIPSE = { start: 0, duration: 1.75, ease: 'signature', offset: 1 };
     const REEL = { distance: '4rem', duration: 1.5, ease: 'expo.out', offset: 0.4325 };
     const FALLBACK = 4000;
     const HIDDEN = 'opacity,visibility,transform';
+
+    const DRAW = {
+        from: `${ELLIPSE.start}% ${ELLIPSE.start}%`,
+        to: `${ELLIPSE.start + 30}% ${ELLIPSE.start + 130}%`
+    };
 
     const cleanups = [];
 
@@ -28,11 +33,11 @@ export default defineBlock('section.hero-homepage', (els, baunfire) => {
         const reel = self.querySelector('[data-reel]');
 
         if (window.__reduceMotion?.matches) {
-            if (path) gsap.set(path, { drawSVG: ELLIPSE.to });
+            if (path) gsap.set(path, { drawSVG: DRAW.to });
             return;
         }
 
-        if (path) gsap.set(path, { drawSVG: ELLIPSE.from });
+        if (path) gsap.set(path, { drawSVG: DRAW.from });
         if (reel) gsap.set(reel, { y: REEL.distance, autoAlpha: 0 });
 
         const timer = setTimeout(() => showAll(path, reel), FALLBACK);
@@ -57,7 +62,7 @@ export default defineBlock('section.hero-homepage', (els, baunfire) => {
 
         if (path) {
             tl.to(path, {
-                drawSVG: ELLIPSE.to,
+                drawSVG: DRAW.to,
                 duration: ELLIPSE.duration,
                 ease: ELLIPSE.ease
             }, at(ELLIPSE.offset));
@@ -75,7 +80,7 @@ export default defineBlock('section.hero-homepage', (els, baunfire) => {
     };
 
     const showAll = (path, reel) => {
-        if (path) gsap.set(path, { drawSVG: ELLIPSE.to });
+        if (path) gsap.set(path, { drawSVG: DRAW.to });
         if (reel) gsap.set(reel, { clearProps: HIDDEN });
     };
 

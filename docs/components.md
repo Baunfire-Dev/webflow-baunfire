@@ -71,9 +71,9 @@ Nav links are Header Link instances, not Header props.
 - Mobile (991px and below), Figma "Mobile navigation" (`3101:113167`, Nov 2026 update, takes precedence over the old site):
   bar 40px top / 8px bottom padding. "Let's talk" button (Button Nav variant at the medium breakpoint: 12px, 8/16 padding, 4px gap, 11px arrow)
   turns hairline gray when the menu is open; menu pill 45x33 at rgba(0,0,0,.1) turns lavender with an X. The tile wipes down (clip-path, 1s)
-  and fills the screen: white with a sand fade at the top and a lavender band at the bottom. Content 96px below the bar, 40px left, 72px bottom.
+  and fills the screen: white, sand fading out from the bar to 300px, and lavender at 58% fading up 200px from the bottom (values sampled from the Figma render). Content 96px below the bar, 40px left, 72px bottom.
   Links Avantt 600 28px, 1.2 line height, -4% tracking, 52px apart; the current page gets an 0.55rem lavender dot.
-  Contact 96px below the links: two columns 20px apart; titles Graphik 500 with -3% tracking, fluid 16px (393 and below) to 19px at 991;
+  Full screen on phones (767px and below) only; on tablet the tile is as tall as its content (max the screen) over the 70% black overlay, like before. Contact 96px below the links: two columns 20px apart; titles Graphik 500 with -3% tracking, fluid 16px (393 and below) to 19px at 991;
   emails, address and phone fluid 12px to 14px; 16px between title and text. "Our office" sits 56px under the first row.
   The address is text/secondary (#4D4D4D) at full opacity (Figma). Sizes are `clamp()` on the Webflow classes, not in `header.css`.
   Contact links have the old site's "alt" underline: a 25% underline that wipes out to the right and back in from the left on hover.
@@ -225,7 +225,7 @@ Structure: `.hero-homepage-inner > .hh-ellipse (svg path.hh-ellipse-path), .hh-t
 
 Props: Line 1, Line 2, Line 3 Start, Line 3 End (the lavender dash sits between them), Text, Reel Poster, Reel Poster Alt, Reel Loop Video, Reel Video.
 
-Motion (`assets/js/blocks/hero-homepage.js`, old site values; `hh-` = hero home): heading and paragraph via Reveal; ellipse draws `0% 0%` to `30% 130%` (DrawSVG, 1.75s signature) 1s before the heading ends; the reel fades up 4em (1.5s expo.out) at the old fade slot (0.4325s before the heading ends). Reduced motion: ellipse drawn, reel visible, nothing animates. Mobile: ellipse hidden (Figma), headline 2rem.
+Motion (`assets/js/blocks/hero-homepage.js`, old site values; `hh-` = hero home): heading and paragraph via Reveal; ellipse draws from a single point into the full loop (old site's `0% 0%` to `30% 130%`, DrawSVG, 1.75s signature) 1s before the heading ends. `ELLIPSE.start` in `hero-homepage.js` moves where the line starts, as a percent along the path: 0 = upper left near the nav (old site value), 25 = right top, 30 = right middle, 50 = bottom right, 80 = left beside the paragraph, 85 = left beside the headline; the reel fades up 4em (1.5s expo.out) at the old fade slot (0.4325s before the heading ends). Reduced motion: ellipse drawn, reel visible, nothing animates. Mobile: ellipse hidden (Figma), headline 2rem.
 
 ## Reel
 
