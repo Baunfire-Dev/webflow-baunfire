@@ -7,6 +7,10 @@
 
 	&.w-variant-90e56e4c-2568-47b3-3a95-2572a1efbc4e {
 		--g-btn-shift: 1.75rem;
+
+		@media (max-width: 991px) {
+			--g-btn-shift: 0.9375rem;
+		}
 	}
 
 	&-text,

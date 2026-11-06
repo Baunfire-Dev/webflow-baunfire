@@ -22,8 +22,7 @@ header.g-header [data-navigation-status] [data-theme-nav] [data-scrolling-starte
           .g-header-contact                 mobile menu only: Our office
             .g-header-contact-col (title + .g-header-contact-address + phone link)
     .g-header-actions
-      .g-header-cta-desktop > Button (Nav variant)    hidden at 991px and below
-      a.g-header-cta                                   "Contact" pill, shown at 991px and below
+      .g-header-button > Button (Nav variant)    "Let's talk" on desktop and mobile (smaller at 991px and below)
       button.g-header-burger [data-navigation-control=toggle] > span.g-header-burger-bar x2
 ```
 
@@ -39,7 +38,7 @@ To add a nav item, open the Header component, duplicate a Header Link and set it
 
 Header variant `Edit` (`610d063a-119b-e28a-1ef7-be34e2c5bafd`), base renamed `Preview`. Same mechanic as Innocaption.
 CSS lives below the Toolkit end line in the first Global Styles embed and is scoped to `.wf-design-mode`, so it only changes the Designer:
-the header stops being fixed, the mobile menu content (contact block, mobile Contact pill, menu icon) is laid out under the bar, and each
+the header stops being fixed, the mobile menu content (contact block, menu icon) is laid out under the bar, and each
 group gets a dashed outline with a label. The live site always renders like Preview, even if an instance is left on Edit.
 The variant prop is "Mode" in the "Config" group. Webflow builds the attribute from group and prop name, so it renders as
 `data-wf--header--config-mode="edit"`. The CSS matches that, the older `data-wf--header--mode` / `data-wf--header--variant` names and the
@@ -49,7 +48,7 @@ variant class. If the prop is renamed or moved to another group again, add the n
 
 | Group | Props |
 |---|---|
-| Button | Button Text, Button Link, Mobile Button Text (default "Contact", uses Button Link) |
+| Button | Button Text, Button Link (desktop and mobile) |
 | Mobile menu | Contact 1/2 Title, Email, Link; Office Title, Office Address (multi-line), Office Phone, Office Phone Link |
 
 Nav links are Header Link instances, not Header props.
@@ -69,9 +68,14 @@ Nav links are Header Link instances, not Header props.
 - Pill: rgba(0,0,0,.08) with a 10px blur; frosted rgba(234,233,232,.8) once scrolling starts (dark: rgba(46,45,44,.8)). Links 14px, -2% tracking.
 - Desktop link hover and current page: dot slides in and the label shifts right 0.875rem.
 - Logo hover: paths jump up 0.25em with a stagger from left to right (mark first, like the old site) and settle with an elastic ease. The old SVG lists its paths right to left with a negative stagger; ours lists them left to right, so the stagger is positive. Keep paths in left-to-right order if the logo SVG is ever replaced.
-- Mobile (991px and below): Contact pill (12px, 32px tall) and a 48x32 menu pill that turns lavender when open. The tile wipes down
-  (clip-path, 1s) over a 70% black overlay and is only as tall as its content. Links at H2 size with 1.6 line height, indented 1.25rem;
-  the current page gets an 0.55rem lavender dot. Contact rows 3rem below: titles in the heading font at 600, fluid 17px (393 and below) to 20px at 991; links, address and phone fluid 12px to 14px at 991 (old site reaches 20.2 / 14.3 there). Set as `clamp()` on the Webflow classes at the medium breakpoint, not in `header.css`. The office address is text/secondary (#4D4D4D) at 75% opacity, like the old site; titles, emails and phone stay black.
+- Mobile (991px and below), Figma "Mobile navigation" (`3101:113167`, Nov 2026 update, takes precedence over the old site):
+  bar 40px top / 8px bottom padding. "Let's talk" button (Button Nav variant at the medium breakpoint: 12px, 8/16 padding, 4px gap, 11px arrow)
+  turns hairline gray when the menu is open; menu pill 45x33 at rgba(0,0,0,.1) turns lavender with an X. The tile wipes down (clip-path, 1s)
+  and fills the screen: white with a sand fade at the top and a lavender band at the bottom. Content 96px below the bar, 40px left, 72px bottom.
+  Links Avantt 600 28px, 1.2 line height, -4% tracking, 52px apart; the current page gets an 0.55rem lavender dot.
+  Contact 96px below the links: two columns 20px apart; titles Graphik 500 with -3% tracking, fluid 16px (393 and below) to 19px at 991;
+  emails, address and phone fluid 12px to 14px; 16px between title and text. "Our office" sits 56px under the first row.
+  The address is text/secondary (#4D4D4D) at full opacity (Figma). Sizes are `clamp()` on the Webflow classes, not in `header.css`.
   Contact links have the old site's "alt" underline: a 25% underline that wipes out to the right and back in from the left on hover.
   Lenis stops while open.
 - All 0.7s on the signature ease unless noted.
