@@ -161,3 +161,17 @@ Behavior (`assets/css/theme/gradients.css`, matched to the old site), all 0.7s n
 
 `header.js` now mirrors `data-scrolling-direction` / `data-scrolling-started` onto `body` for this.
 
+## Cursor
+
+Component **Cursor** (group 1 - Page Setup), in every page's body outside `main`, so it survives page changes. Structure: `div.g-cursor[data-cursor] > div.g-cursor-bubble > div.g-cursor-text[data-cursor-text-target]`. Sizes, colors and the hidden resting state (opacity 0) are Webflow classes, matched to the old site.
+
+Usage: add `data-cursor-text="View case study"` (any label) to an element; the bubble shows that label while the mouse is over it. Text bubble only; the old site's image mode was dropped (no use case).
+
+Behavior (`assets/js/site/cursor.js`, `assets/css/theme/cursor.css`):
+- Follows the mouse with the old site's lag (0.6s, power3.out); snaps instantly with reduced motion.
+- Flips to the left of the pointer near the right edge.
+- Fades and scales in/out with the old site's timing (0.7s respond ease, 0.4s fade).
+- Mouse only: hidden on touch screens, ignores touch and pen input.
+
+Improvements over the old build: the old site hit-tested (`elementFromPoint`) and measured the bubble on every mouse move. This version reacts to `pointerover`, measures the bubble only when its label changes, moves only while the bubble is visible, and hit-tests only while the page scrolls under a still mouse (once per frame, and only on pages that have cursor targets). It hides on link clicks and resets on every page change.
+

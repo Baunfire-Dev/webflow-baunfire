@@ -1,0 +1,24 @@
+.g-cursor {
+	will-change: transform;
+
+	&-bubble {
+		transform: scale(0.9) rotate(0.001deg);
+		transition: transform 0.7s var(--ease-respond), opacity 0.4s var(--ease-neutral);
+	}
+
+	&[data-cursor="active"] .g-cursor-bubble {
+		@apply opacity-100;
+		transform: scale(1) rotate(0.001deg);
+	}
+
+	&[data-cursor="active-edge"] .g-cursor-bubble {
+		@apply opacity-100;
+		transform: translateX(-100%) scale(1) rotate(0.001deg);
+	}
+}
+
+@media (hover: none), (pointer: coarse) {
+	.g-cursor {
+		@apply hidden;
+	}
+}

@@ -83,4 +83,4 @@ Why V2 keeps its approach (for the client):
 2. No jumps at breakpoints; sizes change smoothly from phone to desktop.
 3. Matches Figma exactly at 393 and 1440, and above 1440 grows like the old site.
 4. Editors set sizes in the Toolkit and see exactly that size, with no hidden scaling.
-
+- Old-site features are a reference, not a spec: keep the look and feel, but rebuild the approach when there's a faster or cleaner way (cursor is the first example). Rich, Nov 2026.
