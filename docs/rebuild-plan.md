@@ -23,7 +23,7 @@ Figma section components live in the "Components" frames on the style guide page
 |---|---|---|
 | 1 | Design tokens: map Figma onto the V2 toolkit variables, upload fonts | Done |
 | 2 | Base classes: g-h*, g-p-*, g-eyebrow, g-btn, g-container, g-section on new tokens | Done |
-| 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | 3c header and 3d footer done and verified live. 3a scroll foundations done and verified. 3g Barba moved up and done (old site's transitions, new page lifecycle); verify after push + publish. Next: 3b section themes |
+| 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | 3c header and 3d footer done and verified live. 3a scroll foundations done and verified. 3g Barba moved up and done (old site's transitions, new page lifecycle); verified live (self transition). 3b section themes built (verify after push + publish). Next: 3e gradients |
 | 4 | Old-site code audit: catalogue every animation in its style.css / index.js | Unblocked: readable through Claude in Chrome; button hover done |
 | 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | Not started |
 | 6 | Inner pages and CMS templates | Not started |

@@ -46,6 +46,9 @@ Uploaded to Baunfire V2 (woff):
 - Footer stays outside `main` and outside the Barba container (correct HTML). It does not fade with the page like the old site did; if that becomes a problem, wrap `main` + footer in a `div` container instead of moving the footer back in.
 - Scrollbars are hidden site-wide like the old site (`global.css`): page and inner scroll areas still scroll, only the bar is hidden.
 
+- Footer background removed (it was surface/subtle, i.e. sand). Figma's footer is white and the old one was transparent over the page color; it now shows the body color, which is white because the footer is a light section.
+- Dark theme values live as a variable remap in Global Styles (one place, used live and in the Designer); the fade lives in `global.css`.
+
 ## Open
 
 - Anchor links are handled twice: Lenis `anchors: true` and `Global.handleAnchorLinks()` (offset -100). Pick one when we build the first in-page anchor.

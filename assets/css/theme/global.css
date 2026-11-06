@@ -103,3 +103,7 @@ body {
 		display: none;
 	}
 }
+
+body {
+	transition: background-color 0.7s var(--ease-neutral), color 0.7s var(--ease-neutral);
+}

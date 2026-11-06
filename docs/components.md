@@ -134,3 +134,15 @@ Motion (same as the old site):
 
 Test page: `/transition-test` (duplicate of Home). Delete it when real inner pages exist.
 
+## Section themes
+
+Section component props (group Theme): **Theme** (`light` / `dark`, default light) and **Background** (`transparent`, `lavender`, `skyblue`, `limegreen`, `cream`, `cream-reversed`; default transparent). They render as `data-theme-section` and `data-bg-section` on the section. The footer is fixed to `light` / `transparent`.
+
+Same mechanic as the old site: sections are transparent; whichever section crosses the middle of the screen sets `data-theme-nav` and `data-bg-nav` on `body` and `header.g-header` (`assets/js/site/theme.js`, one ScrollTrigger per section, `top center` to `bottom center`). Gaps keep the last theme. On a page change the next page's first section is applied as it fades in.
+
+- `body[data-theme-nav="dark"]` remaps the Theme variables (Global Styles, second embed, below the Toolkit line): surface/page → black, text/primary → white, text/secondary → line-art, border/default → dark-gray. Body background and text fade over 0.7s (neutral ease, `global.css`).
+- The header's dark styles already key off `data-theme-nav` (`header.css`).
+- In the Designer each section previews its own theme (same variables, scoped to `.wf-design-mode [data-theme-section]`).
+- Buttons don't switch automatically: use the White button variant on dark sections.
+- `data-bg-nav` has no visual yet; the background gradients come with step 3e.
+

@@ -21,6 +21,7 @@ export const Transitions = {
             if (!this.ready) return;
             gsap.set(data.next.container, { position: 'fixed', top: 0, left: 0, right: 0 });
             baunfire.lenis?.stop();
+            baunfire.Theme?.preview(data.next.container);
             this.syncWebflowState(data.next);
         });
 
