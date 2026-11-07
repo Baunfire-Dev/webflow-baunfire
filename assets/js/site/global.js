@@ -23,7 +23,15 @@ export const Global = {
 
     observePageHeight() {
         let height = document.body.offsetHeight;
-        const refresh = gsap.delayedCall(0.25, () => this.screenSizeChange()).pause();
+        let refreshed = height;
+
+        const refresh = gsap.delayedCall(0.25, () => {
+            if (Math.abs(document.body.offsetHeight - refreshed) >= 1) this.screenSizeChange();
+        }).pause();
+
+        ScrollTrigger.addEventListener('refresh', () => {
+            refreshed = document.body.offsetHeight;
+        });
 
         new ResizeObserver(() => {
             const next = document.body.offsetHeight;

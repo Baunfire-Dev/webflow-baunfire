@@ -51,7 +51,6 @@ export const Transitions = {
                 await baunfire.mount(data.next.container);
                 baunfire.lenis?.resize();
                 baunfire.lenis?.start();
-                ScrollTrigger.refresh();
             }
 
             this.unlock();
