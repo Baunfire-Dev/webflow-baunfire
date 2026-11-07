@@ -1,7 +1,8 @@
 import { defineBlock } from '../app/baunfire.js';
 
 const QUERY = '(min-width: 768px)';
-const DURATION = 0.4;
+const DURATION = 1.5;
+const EASE = 'expo.out';
 const KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
 
 let uid = 0;
@@ -68,7 +69,7 @@ export default defineBlock('section.carousel-cards', (els) => {
         let index = 0;
 
         const measure = () => {
-            minX = Math.min(0, viewport.clientWidth - track.offsetWidth);
+            minX = Math.min(0, viewport.parentElement.clientWidth - track.offsetWidth);
             snaps = cards.map(card => Math.max(minX, -card.offsetLeft));
         };
 
@@ -102,7 +103,7 @@ export default defineBlock('section.carousel-cards', (els) => {
             gsap.to(track, {
                 x: snaps[i],
                 duration: window.__reduceMotion?.matches ? 0 : DURATION,
-                ease: 'power1.out',
+                ease: EASE,
                 overwrite: true,
                 onUpdate: () => draggable.update(),
             });

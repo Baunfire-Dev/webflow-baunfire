@@ -1,13 +1,17 @@
 .carousel-cards {
 	overflow-x: clip;
+
+	.cc-card:nth-child(3n + 2) .cc-media {
+		aspect-ratio: 411 / 503;
+	}
+
+	.cc-card:nth-child(3n) .cc-media {
+		aspect-ratio: 512 / 410;
+	}
 }
 
 @media (min-width: 768px) {
 	.carousel-cards {
-		[data-carousel-viewport] {
-			overflow-x: clip;
-		}
-
 		[data-carousel-track] {
 			display: flex;
 			align-items: flex-start;
@@ -19,24 +23,12 @@
 		.cc-card {
 			width: 32.4375rem;
 
-			.cc-media {
-				aspect-ratio: 519 / 346;
-			}
-
 			&:nth-child(3n + 2) {
 				width: 25.6875rem;
-
-				.cc-media {
-					aspect-ratio: 411 / 503;
-				}
 			}
 
 			&:nth-child(3n) {
 				width: 32rem;
-
-				.cc-media {
-					aspect-ratio: 512 / 410;
-				}
 			}
 		}
 
