@@ -159,7 +159,7 @@ Same mechanic as the old site: sections are transparent; whichever section cross
 
 Component **Background Gradients**, placed first in the body on every page (outside `main`, so it doesn't fade on page changes). Fixed, full screen, behind everything (z -1), no pointer events.
 
-Structure: `div.g-gradients > div.g-gradients-layers > div.g-gradient[data-gradient=...]` x5 (`lavender`, `skyblue`, `limegreen`, `cream`, `cream-reversed`), plus `div.g-gradient.is-top[data-gradient=top]` directly in `.g-gradients`. Colors, height (75%, bottom), mask fade and the flipped `cream-reversed` (top) are Webflow classes and combos.
+Structure: `div.g-gradients > div.g-gradients-layers > div.g-gradient[data-gradient=...]` x5 (`lavender`, `skyblue`, `limegreen`, `cream`, `cream-reversed`), plus `div.g-gradient.is-top[data-gradient=top]` directly in `.g-gradients`. Colors, height (bottom; `clamp(25rem, 15.6173rem + 38.2044vw, 75%)`: 400px at 393 like the Figma mobile frames, growing with width, capped at 75% of the screen, so desktop is unchanged), mask fade and the flipped `cream-reversed` (top) are Webflow classes and combos.
 
 Behavior (`assets/css/theme/gradients.css`, matched to the old site), all 0.7s neutral fades:
 - The gradient matching `body[data-bg-nav]` fades to full; the rest stay at 0.
