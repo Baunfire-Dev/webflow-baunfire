@@ -5,7 +5,6 @@
 @import "lenis/dist/lenis.css";
 
 @import "global";
-@import "theme-fade";
 @import "header";
 @import "footer";
 @import "gradients";
