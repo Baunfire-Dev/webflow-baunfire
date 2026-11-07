@@ -1,7 +1,13 @@
 import baunfire from '../app/baunfire.js';
 
+const LOCK_TIMEOUT = 10000;
+
 export const Transitions = {
     ready: false,
+    busy: false,
+    stale: false,
+    lockTimer: null,
+    shown: '',
 
     init() {
         this.panel = document.querySelector('[data-transition-panel]');
@@ -33,26 +39,21 @@ export const Transitions = {
             if (this.ready) this.updateNavState(data.next.url.href);
         });
 
-        document.addEventListener('click', (e) => {
-            const a = e.target.closest('a[href]');
-            if (!this.ready || !a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-            if ((a.target && a.target !== '_self') || a.hasAttribute('download') || a.closest('[data-barba-prevent]')) return;
-
-            const url = new URL(a.href, location.href);
-            if (url.origin === location.origin) this.updateNavState(url.href);
-        });
-
-        window.addEventListener('popstate', () => {
-            if (this.ready) this.updateNavState();
-        });
+        document.addEventListener('click', (e) => this.handleClick(e), true);
+        window.addEventListener('popstate', (e) => this.handlePopState(e));
 
         barba.hooks.afterEnter(async (data) => {
-            if (!this.ready || baunfire.container === data.next.container) return;
-            this.reinitWebflow();
-            await baunfire.mount(data.next.container);
-            baunfire.lenis?.resize();
-            baunfire.lenis?.start();
-            ScrollTrigger.refresh();
+            if (!this.ready) return;
+
+            if (baunfire.container !== data.next.container) {
+                this.reinitWebflow();
+                await baunfire.mount(data.next.container);
+                baunfire.lenis?.resize();
+                baunfire.lenis?.start();
+                ScrollTrigger.refresh();
+            }
+
+            this.unlock();
         });
 
         const page = {
@@ -64,11 +65,67 @@ export const Transitions = {
         barba.init({
             timeout: 7000,
             preventRunning: true,
+            prevent: ({ href }) => this.isAnchor(href),
             transitions: [
                 { name: 'self', ...page },
                 { name: 'default', ...page, once: (data) => this.once(data.next.container) },
             ],
         });
+    },
+
+    handleClick(e) {
+        const link = e.target.closest?.('a[href]');
+        if (!this.ready || !link) return;
+
+        const href = barba.dom.getHref(link);
+        if (!href || barba.prevent.checkLink(link, e, href)) return;
+
+        if (this.busy) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+        }
+
+        this.lock();
+        this.updateNavState(href);
+    },
+
+    handlePopState(e) {
+        if (!this.ready) return;
+
+        if (this.busy || this.path() === this.shown) {
+            e.stopImmediatePropagation();
+            this.stale = this.stale || this.busy;
+            return;
+        }
+
+        this.lock();
+        this.updateNavState();
+    },
+
+    isAnchor(href) {
+        return Boolean(href) && Boolean(new URL(href, location.href).hash) && this.path(href) === this.path();
+    },
+
+    lock() {
+        this.busy = true;
+        clearTimeout(this.lockTimer);
+        this.lockTimer = setTimeout(() => this.unlock(), LOCK_TIMEOUT);
+    },
+
+    unlock() {
+        clearTimeout(this.lockTimer);
+        this.busy = false;
+        this.shown = this.path();
+
+        if (!this.stale) return;
+        this.stale = false;
+        barba.force(location.href);
+    },
+
+    path(href = location.href) {
+        const url = new URL(href, location.href);
+        return url.pathname + url.search;
     },
 
     get reduced() {
@@ -80,6 +137,7 @@ export const Transitions = {
         await baunfire.mount(container);
         await this.fontsReady();
         this.hidePanel();
+        this.shown = this.path();
         this.ready = true;
     },
 

@@ -136,7 +136,8 @@ Motion (same as the old site):
 - First load: page scrolls to top, blocks mount, the cover hides once fonts are ready (max 1s; CSS releases it after 4s if JS fails).
 - Leave: current page fades out, 0.4s, neutral ease.
 - Enter: new page is fixed on top, fades in 0.5s starting at 0.5s; at 0.4s the scroll resets and Lenis restarts, then blocks mount.
-- Same-page links use the same fade ("self" transition). Reduced motion swaps instantly.
+- Same-page links use the same fade ("self" transition). `#anchor` links on the current page do not: Barba ignores them (`prevent` option) and they scroll with Lenis. Reduced motion swaps instantly.
+- Navigation is locked from the click until the next page has mounted (`Transitions.busy`). Clicks in that window are ignored. Barba alone only blocks clicks once the next page has downloaded, so fast clicking used to start several transitions at once (stacked containers, doubled ScrollTriggers, URL not matching the page). Back/forward during the lock reloads the page at the URL you land on, so URL and content always match. Hash-only back/forward never reaches Barba. The lock releases itself after 10s as a safety net.
 - Between pages: blocks are unmounted (GSAP context reverted, cleanup functions run), Webflow page id and title sync, Webflow scripts re-init, `w--current` / `aria-current` update on links outside the container (header dot follows). The nav update runs on the click itself (and on back/forward), not in a Barba hook: Barba's hooks wait for the next page to download, which left the dot on the old item for a second or two.
 
 Test page: `/transition-test` (duplicate of Home). Delete it when real inner pages exist.

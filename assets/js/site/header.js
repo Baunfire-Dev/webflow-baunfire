@@ -3,7 +3,7 @@ const setupHeader = (header, baunfire) => {
     const toggles = header.querySelectorAll('[data-navigation-control="toggle"]');
     const menuLinks = header.querySelectorAll('.g-header-panel a');
     const desktopMq = window.matchMedia('(min-width: 992px)');
-    const scroll = { last: 0, threshold: 10, top: 50 };
+    const scroll = { last: 0, threshold: 10, top: 50, direction: '', started: '' };
 
     const script = () => {
         handleMenu();
@@ -34,6 +34,10 @@ const setupHeader = (header, baunfire) => {
 
     const handleScroll = () => {
         const setState = (direction, started) => {
+            if (direction === scroll.direction && started === scroll.started) return;
+            scroll.direction = direction;
+            scroll.started = started;
+
             [header, document.body].forEach((el) => {
                 el.dataset.scrollingDirection = direction;
                 el.dataset.scrollingStarted = started;
