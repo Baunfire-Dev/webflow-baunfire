@@ -362,16 +362,16 @@ Card: `.g-accordion-item.cc-card[data-accordion-item] > .cc-tab.u-designer-only 
 
 Section (Class `three-column-cards`, Theme dark, Background lavender, Top and Bottom None, named "3 Column Cards") > component **Three Column Cards Inner** (`1475d77d-07c5-7ae0-7784-15604e99ab25`, group 4 - Section Partials). Figma `2928:84076` desktop, `2975:44999` mobile. Home 8, "The future moves forward" (old site `blog-grid`).
 
-Structure: `.three-column-cards-inner[data-reveal-group] > .tcc-head > Title` + `.tcc-list[data-reveal-group-nested] > .tcc-item > a.tcc-card.g-card[data-cursor-text="Read more"] > (.tcc-media.g-card-media > img.tcc-image) + .tcc-text > (p.tcc-category.g-p-base + .tcc-body > (h3.tcc-name.g-h3 + p.tcc-link.g-p-base "Read more"))`.
+Structure: `.three-column-cards-inner > .tcc-head[data-reveal-group] > Title` + `.tcc-list[data-reveal-group] > .tcc-item > a.tcc-card.g-card[data-cursor-text="Read more"] > (.tcc-media.g-card-media > img.tcc-image) + .tcc-text > (p.tcc-category.g-p-base + .tcc-body > (h3.tcc-name.g-h3 + p.tcc-link.g-p-base "Read more"))`.
 
 - **Blog** CMS collection (`6aef9c724e31fc0f9c69dab7`, /blog/slug): Name, Thumbnail, Category (Option: News, Insight), Date Published (sets the order), Short Description. 3 sample items from Figma (no images yet).
-- Collection List: built and bound on the page (Blog, Date Published newest first, Limit 3; list `tcc-list` + `data-reveal-group-nested`, item `tcc-item`, card links to the Blog item page; image = Thumbnail, category = Category, heading = Name), then cut and pasted into the component after `.tcc-head` (the MCP can't bind CMS fields inside a component or move page elements into one).
+- Collection List: built and bound on the page (Blog, Date Published newest first, Limit 3; list `tcc-list` + `data-reveal-group`, item `tcc-item`, card links to the Blog item page; image = Thumbnail, category = Category, heading = Name), then cut and pasted into the component after `.tcc-head` (the MCP can't bind CMS fields inside a component or move page elements into one).
 - Inner prop: Title (rich text, Heading 2: line break after "future", bold the dash for lavender, italic "forward").
 - Title hanging indent (Global Styles): every line after the first starts 1.5em in, desktop and mobile (Figma ~83px at 56px, ~47px at 32px). Mobile centers the title block, text stays left.
 - Layout: 3 columns, 1.5rem apart, top aligned; one column at 767 and below, 4rem apart. Shapes by position: 5:4, 4:5, 5:4 (`.tcc-item:nth-child(3n + 2)` in Global Styles, so the Designer matches).
 - Fluid 393 to 1440: padding 120 to 160, title to cards 64 to 96, image to text 16 to 24. Category to title 16, title to "Read more" 24. Mobile text has 2.5rem right padding.
 - Mouse: whole card is the link, image edges inset on hover (`g-card-media`), cursor "Read more"; the "Read more" line hides (`blocks/three-column-cards.css`). Touch: the underlined line shows.
-- Motion: one reveal group: title, then the cards one after another.
+- Motion: two reveal groups: the title, then the cards one after another once the cards themselves reach 75% of the screen. (One group on the Inner started the cards while they were still below the screen, so they were done by the time they scrolled in.)
 
 ## Hover video
 
