@@ -7,10 +7,11 @@ import Cursor from '../site/cursor.js';
 import Reveal from '../site/reveal.js';
 import Parallax from '../site/parallax.js';
 import Media from '../site/media.js';
+import Accordion from '../site/accordion.js';
 import Transitions from '../site/transitions.js';
 import { BLOCKS } from '../blocks/index.js';
 
-registerModules([Global, Theme, Animation, Header, Cursor, ...BLOCKS, Reveal, Parallax, Media, Transitions]);
+registerModules([Global, Theme, Animation, Header, Cursor, ...BLOCKS, Accordion, Reveal, Parallax, Media, Transitions]);
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => baunfire.ready());

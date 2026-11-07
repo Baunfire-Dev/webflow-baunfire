@@ -7,7 +7,7 @@ const reduced = () => Boolean(window.__reduceMotion?.matches);
 const saveData = () => Boolean(navigator.connection?.saveData);
 
 export const Media = {
-    selector: '[data-hover-video]',
+    selector: '[data-hover-video], [data-autoplay-video]',
 
     mount(els) {
         const hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -17,20 +17,22 @@ export const Media = {
 
         const script = () => {
             els.forEach(video => {
-                if (video.dataset.hoverVideo) handleVideo(video);
+                if (video.dataset.hoverVideo || video.dataset.autoplayVideo) handleVideo(video);
             });
         };
 
         const handleVideo = (video) => {
             const trigger = video.closest('[data-hover-video-trigger]') || video.parentElement;
-            const item = { video, trigger, inView: false, hovering: false, timer: null };
+            const auto = !video.dataset.hoverVideo;
+            const src = video.dataset.hoverVideo || video.dataset.autoplayVideo;
+            const item = { video, trigger, src, auto, inView: false, hovering: false, timer: null };
 
             items.set(video, item);
             observer.observe(video);
 
             video.addEventListener('playing', () => wanted(item) && setPlaying(item, true), { signal });
 
-            if (!hover) return;
+            if (!hover || auto) return;
 
             trigger.addEventListener('pointerenter', () => {
                 item.hovering = true;
@@ -44,8 +46,8 @@ export const Media = {
         };
 
         const wanted = (item) => {
-            if (!item.inView || document.hidden || reduced()) return false;
-            return hover ? item.hovering : !saveData();
+            if (!item.inView || document.hidden || reduced() || item.video.closest('[data-video-off]')) return false;
+            return hover && !item.auto ? item.hovering : !saveData();
         };
 
         const setPlaying = (item, on) => {
@@ -58,7 +60,7 @@ export const Media = {
             clearTimeout(item.timer);
             if (!wanted(item)) return;
             if (!video.paused) return setPlaying(item, true);
-            if (!video.getAttribute('src')) video.src = video.dataset.hoverVideo;
+            if (!video.getAttribute('src')) video.src = item.src;
 
             video.muted = true;
             video.loop = true;
@@ -93,8 +95,10 @@ export const Media = {
 
         script();
         document.addEventListener('visibilitychange', handleVisibility, { signal });
+        Media.refresh = handleVisibility;
 
         return () => {
+            Media.refresh = null;
             controller.abort();
             observer.disconnect();
             items.forEach(item => {

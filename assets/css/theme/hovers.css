@@ -11,7 +11,7 @@
 
 	&-text,
 	&-icon {
-		transition: transform var(--g-btn-ease), opacity var(--g-btn-ease);
+		transition: transform var(--g-btn-ease), opacity var(--g-btn-ease), color 0.7s var(--ease-neutral);
 		transform: translateX(0) rotate(0.001deg);
 		will-change: transform;
 	}
@@ -53,6 +53,15 @@
 	}
 }
 
+body[data-theme-nav="light"] .g-btn.w-variant-40383c97-fc05-b094-76b5-ecbcdc642520 {
+	background-color: var(--_palette---neutral--black);
+	color: var(--_palette---neutral--white);
+
+	.g-btn-icon {
+		color: var(--_palette---brand--lime);
+	}
+}
+
 :is(.g-header-contact-link, .g-footer-link) {
 	&::before,
 	&::after {
@@ -89,7 +98,7 @@
 	}
 }
 
-[data-hover-video] {
+:is([data-hover-video], [data-autoplay-video]) {
 	transition: opacity 0.2s ease;
 
 	&[data-playing] {

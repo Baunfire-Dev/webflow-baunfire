@@ -26,7 +26,7 @@ Figma section components live in the "Components" frames on the style guide page
 | 2 | Base classes: g-h*, g-p-*, g-eyebrow, g-btn, g-container, g-section on new tokens | Done |
 | 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | Done. 3a, 3b, 3c (desktop), 3d and 3g verified live. Still to check live after push + publish: 3e gradients, 3f cursor, 3h reveals + parallax, and the Nov 2026 mobile header (375 / 768). |
 | 4 | Old-site code audit: catalogue every animation in its style.css / index.js | Done: `old-site-audit.md` > Feature catalogue and Home page map |
-| 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | 1 Hero homepage (+ Reel), 2 Home logo garden and 3 Work listing built, verify after push + publish. Next: 5 Partner your way |
+| 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | 1 Hero homepage (+ Reel), 2 Home logo garden, 3 Work listing and 5 Accordion with media built, verify after push + publish. Next: 6 Success |
 | 6 | Inner pages and CMS templates | Not started |
 
 ## Home page section order (from Figma)
@@ -67,7 +67,10 @@ Waiting on Rich:
 - Home 3, Work listing: built (see `components.md` > Work listing, Hover video), with the Work CMS collection and 5 placeholder items.
 - Work listing, in the Designer: bind the card link to the item page, the image to Thumbnail (alt from the field), the name, Short Description, and the video's `data-hover-video` attribute to Hover Video (optionally hide the video when it is empty); set Sort to Date Published, newest first (Limit 5 is set).
 
-Next: Home 5, Partner your way.
+- Home 5, Accordion with media ("Partner with us your way"): built (see `components.md` > Accordion, Accordion with media), with the reusable **Accordion Item** component and `site/accordion.js`.
+- Accordion with media, in the Designer: Title on Home as Heading 2 with "your" italic and a line break after "us"; upload one 4:5 image per row and set Image + Image Alt (and Video if any) on each Accordion Media Item.
+
+Next: Home 6, Success.
 
 ## Working notes for Claude
 
