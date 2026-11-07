@@ -303,6 +303,8 @@ Structure: `div.g-accordion-item[data-accordion-item][data-accordion-open] > h3.
 - Desktop: chevron next to the title. 767px and below: full-width rows, chevron on the right, hairline dividers (none under the last row). Row spacing belongs to the section using the rows (Accordion with media: 48px, 32px on mobile).
 - The title renders as a `div` inside the button (Webflow's Text Block can't be a `span`); browsers handle it and the button still announces the title.
 
+Optional `data-accordion-closable` on a `single` root: rows start closed (unless one has `data-accordion-open`), opening one closes the others, and clicking the open row closes it, so all rows can be closed. Used by the FAQ accordion; without it `single` keeps exactly one row open.
+
 Optional `data-accordion-query` on the `[data-accordion]` root (a media query, e.g. `(max-width: 767px)`): the accordion only runs while it matches. Outside it, the module removes its state and ARIA (`data-accordion-status`, `aria-expanded`, `inert`, ...) and the block CSS shows every panel. Used by Carousel cards.
 
 ## Accordion with media
@@ -381,8 +383,8 @@ Structure: `.faq-accordion-inner > .fa-head[data-reveal-group] > Title` + Collec
 
 - **FAQs** CMS collection (`6aefa3d062e0b52a66637714`): Name (the question), Lead (lavender line), Answer, Order, Show on Home. Home list: Show on Home is on, Order ascending, Limit 5. 4 sample items (only the second has real copy).
 - The list is built and bound on the page, then cut and pasted into the component after `.fa-head` (same MCP limit as the Blog list).
-- Shared `site/accordion.js` (single mode): exactly one row open, first on load. Rows reuse the `g-accordion-*` panel/clip/body/toggle classes so the open animation and ARIA come from the Accordion module.
-- Old site behavior (Figma "same functionality as build"), `blocks/faq-accordion.css`: the divider (#4d4d4d) fills lavender left to right when open; hovering a question moves the fill to that row (mouse only); the plus rotates into a lavender minus. 0.7s signature; none with reduced motion. Difference: the old site could close all rows.
+- Shared `site/accordion.js` (single + `data-accordion-closable`): all rows start closed (Rich, Nov 2026), one open at a time, clicking the open row closes it, like the old site. Rows reuse the `g-accordion-*` panel/clip/body/toggle classes so the open animation and ARIA come from the Accordion module.
+- Old site behavior (Figma "same functionality as build"), `blocks/faq-accordion.css`: the divider (#4d4d4d) fills lavender left to right when open; hovering a question moves the fill to that row (mouse only); the plus rotates into a lavender minus. 0.7s signature; none with reduced motion.
 - Fluid 393 to 1440: padding 120 to 160, title to list 64 to 96, rows 32 to 48 apart and 32 to 48 above each divider, icon 12 to 16px. Question to answer 48, lead (20px) to answer 24, answer max 46rem; the open row gets 32 extra space below on mobile (Figma) fading to 0 on desktop.
 
 ## Hover video
