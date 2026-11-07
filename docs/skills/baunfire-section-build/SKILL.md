@@ -30,6 +30,7 @@ Writing rules: short and plain, no em dashes, rem for every size, end every deli
 - Title `898bcbcb-c84c-8f6e-630e-1b200698b704` (the repeated section heading, one style: 56 to 28px sans, 56 to 32px serif italic, bold = lavender; editors must set the rich text block to Heading 2), Heading `d5b18f68-3b85-6e68-8ae9-33c84fb3c5ac` (single-style; Variant, Text, Tag), Button `2fe98012-67fe-ba40-250e-8030e300c402` (Black, White, Nav), Eyebrow `1a11ec37-c844-7831-de53-a6f00816d2f8`, Reel `fd95435b-c6e0-8819-d2f3-9945b55b0041`.
 - Tokens and type sizes: `docs/design-tokens.md`. Global text classes `g-display`, `g-h1` to `g-h4`, `g-p-base`, `g-p-sm`, `g-p-xs`, `g-eyebrow` set font only. Pick by Figma size, not by tag (a 56px h2 gets `g-h1`).
 - Accordion Item `e2a7b992-6dcb-72ab-9566-5845de7d0f4b` (Title, Body, Open), used inside any `[data-accordion]` element (`single` = one open at a time). Accordion Media Item `d69470d0-4ff4-b400-814b-e84bd05b4016` adds Image, Image Alt, Video for Accordion With Media.
+- Globe `4329dbdc-0574-aea0-8472-ccd7cfdebbce` (fixed spinning icon, `data-globe`).
 - Breakpoints: main 992+, medium 991 and below, small 767 and below, tiny 479 and below.
 - Build components inside a blank component (create_blank_component, then whtml with scope_component_id); page main only accepts components. whtml turns `<button>` into a link and drops classes: add a DOM `button` and set classes after. Text Blocks bind text, plain spans can't.
 

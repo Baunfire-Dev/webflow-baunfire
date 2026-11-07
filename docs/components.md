@@ -148,7 +148,7 @@ Section component props (group Theme): **Theme** (`light` / `dark`, default ligh
 
 Same mechanic as the old site: sections are transparent; whichever section crosses the middle of the screen sets `data-theme-nav` and `data-bg-nav` on `body` and `header.g-header` (`assets/js/site/theme.js`, one ScrollTrigger per section, `top center` to `bottom center`). Gaps keep the last theme. On a page change the next page's first section is applied as it fades in.
 
-- `body[data-theme-nav="dark"]` remaps the Theme variables (Global Styles, second embed, below the Toolkit line): surface/page → black, text/primary → white, text/secondary → line-art, border/default → dark-gray. The four theme variables are registered with `@property` in `global.css` and fade themselves over 0.7s (neutral ease) on `body`, so everything using them (page background, inherited text, `text/secondary` paragraphs, `border/default` lines) changes together. Before, only `body` color faded, so paragraphs and borders that set their own color jumped ahead of headings.
+- `body[data-theme-nav="dark"]` remaps the Theme variables (Global Styles, second embed, below the Toolkit line): surface/page → black, text/primary → white, text/secondary → line-art, border/default → dark-gray. The four theme variables are registered with `@property` in `global.css` and fade themselves over 0.7s (neutral ease) on `body`, so everything using them (page background, inherited text, `text/secondary` paragraphs, `border/default` lines) changes together. Before, only `body` color faded, so paragraphs and borders that set their own color jumped ahead of headings. The header has no color rule of its own: `.g-header` uses text/primary, so the nav logo, links and burger fade with the footer. Don't add a hard color for dark (Global Styles used to set white on `.g-header[data-theme-nav="dark"]`, which made the nav logo jump), and don't give header children their own `color` transition (they would trail the fade).
 - The header's dark resting look (white text, translucent pills, lime dot) lives in Global Styles embed 2 so the Designer shows it; the scrolled and menu-open dark states stay in `header.css`.
 - Starting theme per page: set the Header's **Theme** prop (group Config) to match the page's first section. It renders as `data-theme-nav` on the header, so the page paints in that theme before any JS and in the Designer (Global Styles embed 2 reads it with `:has()`; light sections reset to light values in the Designer), and `theme.js` copies it to `body` on load. The body color fade is off until after the first mount (`body[data-theme-ready]`), so a dark page never fades in from light.
 - In the Designer each section previews its own theme (same variables, scoped to `.wf-design-mode [data-theme-section]`).
@@ -319,6 +319,24 @@ Rows: component **Accordion Media Item** (`d69470d0-4ff4-b400-814b-e84bd05b4016`
 - Media per row (Rich, Nov 2026): block `assets/js/blocks/accordion-with-media.js` moves each row's `[data-accordion-media]` into `.awm-frame` on load and crossfades (0.7s neutral) to the open row's media; one row is always open, so there's always an image. Inactive media are `aria-hidden` and their videos stay paused (`data-video-off`, `Media.refresh()`). Mobile keeps one frame above the rows, like Figma. In the Designer each row's media shows under its row (12rem thumbnail) so editors see which image belongs to which row; `assets/css/blocks/accordion-with-media.css` hides it there on the live page until the move.
 - Video: optional per row, loops muted over that row's image while the row is open and the frame is on screen, not with reduced motion or data saver, fades in once playing (`Media` module, `data-autoplay-video`).
 - Motion: one reveal group for the whole content (Rich, Nov 2026): title then intro, the frame, the rows one after another, and the button animate together when the section comes into view, instead of the button waiting for its own scroll trigger.
+
+## Globe
+
+Component **Globe** (`4329dbdc-0574-aea0-8472-ccd7cfdebbce`, group 3 - Layout Partials): `div.g-globe[data-globe] > embed > svg`, 88×60 (5.5rem), lavender. The old site's icon, unchanged: five meridians morph left edge to center to right edge with SVG `<animate>` (6.25s loop, 1.25s apart) so the globe spins. No props, fixed icon (Rich, Nov 2026).
+
+- Improvement over the old site: `site/animation.js` (`handleGlobe`) pauses the SVG off screen (IntersectionObserver) and keeps it still with reduced motion; the old one spun forever. Cleanup on page change.
+- Each meridian's static `d` matches its own frame at time 0 (the old site had all five on the left edge, hidden under the outline). So wherever the animation doesn't run (Designer, paused, reduced motion) it still reads as a globe, and the first animated frame is identical, so there's no jump.
+
+## Icon text centered
+
+Section (Class `icon-text-centered`, Theme light, Background cream for the sand glow at the bottom, Top and Bottom None, named "Icon Text Centered") > component **Icon Text Centered Inner** (`790a36e8-a2e2-1a24-7e2d-3ab6cd7079e0`, group 4 - Section Partials). Figma `3585:76704` desktop, `3585:76722` mobile. Home 6, "Success is measured by...".
+
+Structure: `.icon-text-centered-inner[data-reveal-group] > (.itc-icon > Globe + p.itc-eyebrow.g-eyebrow) + (.itc-content[data-reveal-group-nested] > Title + p.itc-body.g-p-base)`.
+
+- Props: Eyebrow (default "Est. 2001"), Title (rich text; desktop line break after "by", "and" italic), Body.
+- Everything centered. Eyebrow in primary text (Figma black, the global eyebrow is gray), body in text/secondary, max 563px.
+- Spacing is all flex gaps, no margins: inner gap 48 to 64 (icon group to content), `.itc-content` gap 32 to 56 (title to body), `.itc-icon` gap 24 (globe to eyebrow). Padding 120 to 160. All fluid 393 to 1440.
+- Motion: one reveal group: icon group (globe + eyebrow together as one), then title, then body. No block JS.
 
 ## Hover video
 

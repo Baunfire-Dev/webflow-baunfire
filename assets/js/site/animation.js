@@ -7,6 +7,24 @@ export const Animation = {
 
     mount(els, baunfire, container) {
         this.handleLogo(container);
+        return this.handleGlobe(container);
+    },
+
+    handleGlobe(root) {
+        const globes = [...root.querySelectorAll('[data-globe] svg')];
+        if (!globes.length) return;
+
+        const spin = (svg, on) => (on ? svg.unpauseAnimations() : svg.pauseAnimations());
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(({ target, isIntersecting }) => spin(target, isIntersecting && !window.__reduceMotion?.matches));
+        });
+
+        globes.forEach((svg) => {
+            svg.pauseAnimations();
+            observer.observe(svg);
+        });
+
+        return () => observer.disconnect();
     },
 
     handleLogo(root, filter = () => true) {

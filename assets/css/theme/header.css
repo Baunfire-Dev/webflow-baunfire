@@ -22,7 +22,7 @@
 
 	&-links,
 	&-burger {
-		transition: background-color var(--g-header-fade), color var(--g-header-fade);
+		transition: background-color var(--g-header-fade);
 	}
 
 	&[data-scrolling-started="true"] :is(.g-header-links, .g-header-burger) {
