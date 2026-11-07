@@ -205,6 +205,7 @@ Improvements over the old build:
 - Scroll reveals use one IntersectionObserver instead of a ScrollTrigger per group, so nothing is recalculated while scrolling.
 - Nothing reveals under the loading panel: scroll reveals start once fonts are ready.
 - Reduced motion: nothing is hidden or animated.
+- Anything already scrolled past is shown finished, not animated (Rich, Nov 2026): at load, and after any jump (reload scroll restore, anchor links), reveals whose bottom is above the screen are set to their end state, so scrolling back up never shows sections animating in. The hero does the same (ellipse and reel shown). Elements on screen after the jump still animate normally.
 
 ## Parallax
 

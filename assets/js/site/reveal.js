@@ -95,13 +95,39 @@ export const Reveal = {
         gsap.set(texts, { autoAlpha: 0 });
 
         const fold = window.innerHeight;
-        const now = texts.filter((el) => el.getBoundingClientRect().top < fold);
-        const later = [...texts.filter((el) => !now.includes(el)), ...groups.keys()];
+        const passed = (el) => el.getBoundingClientRect().bottom <= 0;
+        const past = [...texts, ...groups.keys()].filter(passed);
+        const now = texts.filter((el) => !past.includes(el) && el.getBoundingClientRect().top < fold);
+        const later = [...texts, ...groups.keys()].filter((el) => !past.includes(el) && !now.includes(el));
+        const pending = new Set(later);
 
         const observers = new Map();
         let alive = true;
+        let queued = false;
 
-        const play = (el) => ctx.add(() => (groups.has(el) ? group(groups.get(el)) : text(el)));
+        const play = (el) => {
+            pending.delete(el);
+            ctx.add(() => (groups.has(el) ? group(groups.get(el)) : text(el)));
+        };
+
+        const finish = (el) => {
+            pending.delete(el);
+            observers.forEach((observer) => observer.unobserve(el));
+            gsap.set(groups.has(el) ? groups.get(el).map((item) => item.el) : el, { clearProps: HIDDEN });
+        };
+
+        const sweep = () => {
+            queued = false;
+            if (!alive) return;
+            pending.forEach((el) => passed(el) && finish(el));
+            if (!pending.size) window.removeEventListener('scroll', onScroll);
+        };
+
+        const onScroll = () => {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(sweep);
+        };
 
         const observe = (el) => {
             const start = parseFloat((el.dataset.start || '').split(' ').pop()) || GROUP.start;
@@ -120,6 +146,9 @@ export const Reveal = {
             observers.get(margin).observe(el);
         };
 
+        past.forEach(finish);
+        window.addEventListener('scroll', onScroll, { passive: true });
+
         fontsReady().then(() => {
             if (!alive) return;
             if (now.length) {
@@ -128,11 +157,12 @@ export const Reveal = {
                     document.dispatchEvent(new CustomEvent('baunfire:intro', { detail: { tl, container } }));
                 });
             }
-            later.forEach(observe);
+            later.filter((el) => pending.has(el)).forEach(observe);
         });
 
         return () => {
             alive = false;
+            window.removeEventListener('scroll', onScroll);
             observers.forEach((observer) => observer.disconnect());
         };
     },

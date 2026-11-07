@@ -37,6 +37,11 @@ export default defineBlock('section.hero-homepage', (els, baunfire) => {
             return;
         }
 
+        if (self.getBoundingClientRect().bottom <= 0) {
+            showAll(path, reel);
+            return;
+        }
+
         if (path) gsap.set(path, { drawSVG: DRAW.from });
         if (reel) gsap.set(reel, { y: REEL.distance, autoAlpha: 0 });
 
