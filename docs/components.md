@@ -148,7 +148,7 @@ Section component props (group Theme): **Theme** (`light` / `dark`, default ligh
 
 Same mechanic as the old site: sections are transparent; whichever section crosses the middle of the screen sets `data-theme-nav` and `data-bg-nav` on `body` and `header.g-header` (`assets/js/site/theme.js`, one ScrollTrigger per section, `top center` to `bottom center`). Gaps keep the last theme. On a page change the next page's first section is applied as it fades in.
 
-- `body[data-theme-nav="dark"]` remaps the Theme variables (Global Styles, second embed, below the Toolkit line): surface/page → black, text/primary → white, text/secondary → line-art, border/default → dark-gray. Body background and text fade over 0.7s (neutral ease, `global.css`).
+- `body[data-theme-nav="dark"]` remaps the Theme variables (Global Styles, second embed, below the Toolkit line): surface/page → black, text/primary → white, text/secondary → line-art, border/default → dark-gray. The four theme variables are registered with `@property` in `global.css` and fade themselves over 0.7s (neutral ease) on `body`, so everything using them (page background, inherited text, `text/secondary` paragraphs, `border/default` lines) changes together. Before, only `body` color faded, so paragraphs and borders that set their own color jumped ahead of headings.
 - The header's dark resting look (white text, translucent pills, lime dot) lives in Global Styles embed 2 so the Designer shows it; the scrolled and menu-open dark states stay in `header.css`.
 - Starting theme per page: set the Header's **Theme** prop (group Config) to match the page's first section. It renders as `data-theme-nav` on the header, so the page paints in that theme before any JS and in the Designer (Global Styles embed 2 reads it with `:has()`; light sections reset to light values in the Designer), and `theme.js` copies it to `body` on load. The body color fade is off until after the first mount (`body[data-theme-ready]`), so a dark page never fades in from light.
 - In the Designer each section previews its own theme (same variables, scoped to `.wf-design-mode [data-theme-section]`).
@@ -306,7 +306,7 @@ Structure: `div.g-accordion-item[data-accordion-item][data-accordion-open] > h3.
 
 Section (Class `accordion-with-media`, Theme light, Background lavender for the bottom glow, Top and Bottom None) > component **Accordion With Media Inner** (`cb81766b-bc98-a385-0bb7-3b9171a4a9ad`, group 4 - Section Partials). Figma `3585:76256` desktop (open state `3585:76584`), `3585:76289` mobile. Home 5, "Partner with us your way".
 
-Structure: `.accordion-with-media-inner > .awm-content > (.awm-head[data-reveal-group] > Title + p.awm-intro.g-p-base) + (.awm-media[data-reveal-group] > .awm-frame) + (.awm-list[data-accordion="single"][data-reveal-group] > slot Items with Accordion Media Items)` + `.awm-cta[data-reveal-group] > Button (Black)`.
+Structure: `.accordion-with-media-inner > .awm-content[data-reveal-group] > (.awm-head[data-reveal-group-nested] > Title + p.awm-intro.g-p-base) + (.awm-media > .awm-frame) + (.awm-list[data-accordion="single"] > slot Items[data-reveal-group-nested] with Accordion Media Items) + (.awm-cta > Button (Black))`. The button is the last grid row (full width) on desktop.
 
 Rows: component **Accordion Media Item** (`d69470d0-4ff4-b400-814b-e84bd05b4016`, group 4 - Section Partials), a copy of Accordion Item plus `div.awm-item-media[data-accordion-media] > img.awm-image + video.awm-video[data-autoplay-video]`.
 
@@ -317,7 +317,7 @@ Rows: component **Accordion Media Item** (`d69470d0-4ff4-b400-814b-e84bd05b4016`
 - Designer only (Global Styles embed 2, `.wf-design-mode` rules): the media column is hidden, the section is one full-width column, and each row is a 2-column grid with its text on the left and its image (12rem) on the right, so editors see every row with its own image. The live site is unaffected.
 - Media per row (Rich, Nov 2026): block `assets/js/blocks/accordion-with-media.js` moves each row's `[data-accordion-media]` into `.awm-frame` on load and crossfades (0.7s neutral) to the open row's media; one row is always open, so there's always an image. Inactive media are `aria-hidden` and their videos stay paused (`data-video-off`, `Media.refresh()`). Mobile keeps one frame above the rows, like Figma. In the Designer each row's media shows under its row (12rem thumbnail) so editors see which image belongs to which row; `assets/css/blocks/accordion-with-media.css` hides it there on the live page until the move.
 - Video: optional per row, loops muted over that row's image while the row is open and the frame is on screen, not with reduced motion or data saver, fades in once playing (`Media` module, `data-autoplay-video`).
-- Motion: reveal groups (title then intro, rows one after another, frame fade and lift, button).
+- Motion: one reveal group for the whole content (Rich, Nov 2026): title then intro, the frame, the rows one after another, and the button animate together when the section comes into view, instead of the button waiting for its own scroll trigger.
 
 ## Hover video
 
