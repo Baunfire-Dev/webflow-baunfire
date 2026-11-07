@@ -9,7 +9,7 @@ body {
 	&[data-bg-nav="limegreen"] [data-gradient="limegreen"],
 	&[data-bg-nav="cream"] [data-gradient="cream"],
 	&[data-bg-nav="cream-reversed"] [data-gradient="cream-reversed"],
-	&[data-scrolling-started="false"][data-theme-nav="light"]:not([data-bg-nav="transparent"]) [data-gradient="top"] {
+	&[data-scrolling-started="false"][data-theme-nav="light"] [data-gradient="top"] {
 		@apply opacity-100;
 	}
 
