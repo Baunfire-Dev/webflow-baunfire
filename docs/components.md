@@ -158,13 +158,13 @@ Same mechanic as the old site: sections are transparent; whichever section cross
 
 Component **Background Gradients**, placed first in the body on every page (outside `main`, so it doesn't fade on page changes). Fixed, full screen, behind everything (z -1), no pointer events.
 
-Structure: `div.g-gradients > div.g-gradients-layers > div.g-gradient[data-gradient=...]` x5 (`lavender`, `skyblue`, `limegreen`, `cream`, `cream-reversed`). Colors, height (75%, bottom), mask fade and the flipped `cream-reversed` (top) are Webflow classes and combos.
+Structure: `div.g-gradients > div.g-gradients-layers > div.g-gradient[data-gradient=...]` x5 (`lavender`, `skyblue`, `limegreen`, `cream`, `cream-reversed`), plus `div.g-gradient.is-top[data-gradient=top]` directly in `.g-gradients`. Colors, height (75%, bottom), mask fade and the flipped `cream-reversed` (top) are Webflow classes and combos.
 
 Behavior (`assets/css/theme/gradients.css`, matched to the old site), all 0.7s neutral fades:
 - The gradient matching `body[data-bg-nav]` fades to full; the rest stay at 0.
 - Layers sit at 0.7 opacity; 0.5 on limegreen, 1 on cream / cream-reversed, 0 on transparent.
 - Lavender on a dark section drops to 0.6.
-- Before the first scroll on a light page, `cream-reversed` shows at the top (`body[data-scrolling-started="false"]`).
+- Before the first scroll on a light page, the sand top gradient (`.g-gradient.is-top`, `data-gradient="top"`) shows behind the header and fades out once scrolling starts (`body[data-scrolling-started="false"]`), not on pages whose first section is transparent. It sits outside `.g-gradients-layers` so it is never dimmed. Shape from Figma (Rich, Nov 2026): solid sand `#f7efe9` behind the nav (81px mobile to 89px desktop), then fading to clear; on desktop it fades over 405px (ends at 494px), on mobile Figma has a hard edge under the nav, so the fade length is fluid from 0 to 405px. The old site showed `cream-reversed` here at 70% with its eased mask; `cream-reversed` stays available as a Section Background.
 
 `header.js` now mirrors `data-scrolling-direction` / `data-scrolling-started` onto `body` for this.
 
@@ -229,7 +229,7 @@ Props: Line 1, Line 2, Line 3 Start, Line 3 End (the lavender dash sits between 
 
 Motion (`assets/js/blocks/hero-homepage.js`, old site values; `hh-` = hero home): heading and paragraph via Reveal; ellipse draws from a single point into the full loop (old site's `0% 0%` to `30% 130%`, DrawSVG, 1.75s signature) 1s before the heading ends. `ELLIPSE.start` in `hero-homepage.js` moves where the line starts, as a percent along the path (currently -6, set by Rich; negative values start a little before the old point): 0 = upper left near the nav (old site value), 25 = right top, 30 = right middle, 50 = bottom right, 80 = left beside the paragraph, 85 = left beside the headline; the reel fades up 4rem (1.5s expo.out) at the old fade slot (0.4325s before the heading ends). Reduced motion: ellipse drawn, reel visible, nothing animates. Mobile: ellipse hidden (Figma). Fluid from 393 to 1440: headline 2 to 5rem (`.hh-title.g-display`), line 2 indent 2.125 to 6.875rem, text gap 2 to 3rem, top padding 3.5625 to 6.5625rem, gap to the reel 4 to 7.5rem; reel play button 6 to 7.6875rem; lightbox side padding 1.25 to 3rem.
 
-Background: the Figma hero fades from sand at the top to white to lavender at the bottom. Lavender is the Section Background; the sand is the `cream-reversed` background gradient, which shows at the top of light pages until the first 50px of scroll (see Background gradients).
+Background: the Figma hero fades from sand at the top to white to lavender at the bottom. Lavender is the Section Background; the sand is the top gradient (`data-gradient="top"`), which shows behind the header on light pages until the first 50px of scroll (see Background gradients).
 
 ## Reel
 

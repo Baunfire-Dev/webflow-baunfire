@@ -52,7 +52,7 @@ Built (details in `components.md`):
 - Section component now has Top / Bottom spacer props (group Spacings, Spacer variants None to 4xl, Base 7.5rem). Hero homepage: set its Bottom to None if not done yet (no bottom spacing in Figma).
 - Global shell: header (desktop + Nov 2026 mobile menu), footer, Lenis, section themes with a per-page start theme (Header Theme prop), Barba transitions, background gradients, cursor (text only), reveals, parallax.
 - Home 1, Hero homepage: Webflow component Hero Homepage Inner in a Section (Class `hero-homepage`, Theme light, Background lavender), block `hero-homepage.js`, reusable Reel (`helpers/reel.js`, `css/theme/reel.css`). Rich set `ELLIPSE.start` to -6.
-- The sand fade at the top of the Figma hero is the `cream-reversed` background gradient: it shows at the top of light pages until the first 50px of scroll (`gradients.css`), like the old site.
+- The sand behind the nav and at the top of the hero is the top gradient (`.g-gradient.is-top`): solid sand behind the nav, fading to clear like Figma; shows on light pages until the first 50px of scroll (`gradients.css`).
 
 Uncommitted in the repo right now: `hero-homepage.js` (`ELLIPSE.start` -6) and `custom.min.js`.
 
