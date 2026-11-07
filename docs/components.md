@@ -373,6 +373,18 @@ Structure: `.three-column-cards-inner > .tcc-head[data-reveal-group] > Title` + 
 - Mouse: whole card is the link, image edges inset on hover (`g-card-media`), cursor "Read more"; the "Read more" line hides (`blocks/three-column-cards.css`). Touch: the underlined line shows.
 - Motion: two reveal groups: the title, then the cards one after another once the cards themselves reach 75% of the screen. (One group on the Inner started the cards while they were still below the screen, so they were done by the time they scrolled in.)
 
+## FAQ accordion
+
+Section (Class `faq-accordion`, Theme dark, Background lavender, Top and Bottom None, named "FAQ Accordion") > component **FAQ Accordion Inner** (`0c20d0f5-b81f-a55c-b0dd-004108c81109`, group 4 - Section Partials). Figma `2928:84077` desktop, `2975:45000` mobile. Home 9.
+
+Structure: `.faq-accordion-inner > .fa-head[data-reveal-group] > Title` + Collection List `.fa-list[data-accordion="single"][data-reveal-group] > .fa-item[data-accordion-item] > (h3.g-accordion-heading > button.g-accordion-toggle.fa-toggle[data-accordion-toggle] > (.g-accordion-title.g-h3 + .fa-icon > .fa-icon-bar x2)) + .g-accordion-panel[data-accordion-panel] > .g-accordion-clip > .g-accordion-body.fa-body > (p.fa-lead + p.fa-answer.g-p-base)) + .fa-line > .fa-fill`.
+
+- **FAQs** CMS collection (`6aefa3d062e0b52a66637714`): Name (the question), Lead (lavender line), Answer, Order, Show on Home. Home list: Show on Home is on, Order ascending, Limit 5. 4 sample items (only the second has real copy).
+- The list is built and bound on the page, then cut and pasted into the component after `.fa-head` (same MCP limit as the Blog list).
+- Shared `site/accordion.js` (single mode): exactly one row open, first on load. Rows reuse the `g-accordion-*` panel/clip/body/toggle classes so the open animation and ARIA come from the Accordion module.
+- Old site behavior (Figma "same functionality as build"), `blocks/faq-accordion.css`: the divider (#4d4d4d) fills lavender left to right when open; hovering a question moves the fill to that row (mouse only); the plus rotates into a lavender minus. 0.7s signature; none with reduced motion. Difference: the old site could close all rows.
+- Fluid 393 to 1440: padding 120 to 160, title to list 64 to 96, rows 32 to 48 apart and 32 to 48 above each divider, icon 12 to 16px. Question to answer 48, lead (20px) to answer 24, answer max 46rem; the open row gets 32 extra space below on mobile (Figma) fading to 0 on desktop.
+
 ## Hover video
 
 `site/media.js` (module `Media`) handles any `video[data-hover-video]` (and `video[data-autoplay-video]`, which plays while on screen instead of on hover; see Accordion with media): the attribute's value is the MP4 link (bind it to the CMS field). Mouse: plays muted while the thumbnail is hovered (the video's parent, e.g. `.wl-media`; a `[data-hover-video-trigger]` ancestor overrides it), not the whole card, like the old site. On leave it fades out in 0.2s (ease) and only then pauses and rewinds, so the rewind is never seen and the next hover starts from the beginning; hovering back in during the fade just fades it back in. Same as the old site. Touch: plays while on screen. Never with reduced motion; pauses off screen and in hidden tabs; the video file loads on first play only. `data-playing` fades the video in over the image (0.2s ease, `hovers.css`). An empty value (no Hover Video set) is ignored. JS sets muted and loop itself, so the attributes in Webflow don't matter.
