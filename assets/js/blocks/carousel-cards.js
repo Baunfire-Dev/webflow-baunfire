@@ -3,6 +3,7 @@ import { defineBlock } from '../app/baunfire.js';
 const QUERY = '(min-width: 768px)';
 const DURATION = 1.5;
 const EASE = 'expo.out';
+const ZOOM = { scale: 0.95, in: 0.6, out: 0.9 };
 const KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
 
 let uid = 0;
@@ -93,9 +94,25 @@ export default defineBlock('section.carousel-cards', (els) => {
             minDuration: 0.2,
             zIndexBoost: false,
             snap: { x: value => snaps[closest(value)] },
+            onDragStart() { zoom(true); },
+            onRelease() { zoom(false); },
             onDrag() { setActive(closest(this.x)); },
             onThrowUpdate() { setActive(closest(this.x)); },
         })[0];
+
+        const zoom = (on) => {
+            if (window.__reduceMotion?.matches) return;
+            if (on) {
+                const rect = viewport.getBoundingClientRect();
+                gsap.set(viewport, { transformOrigin: `${window.innerWidth / 2 - rect.left}px 50%` });
+            }
+            gsap.to(viewport, {
+                scale: on ? ZOOM.scale : 1,
+                duration: on ? ZOOM.in : ZOOM.out,
+                ease: EASE,
+                overwrite: true,
+            });
+        };
 
         const goTo = (i) => {
             setActive(i);
@@ -138,8 +155,9 @@ export default defineBlock('section.carousel-cards', (els) => {
             local.abort();
             observer.disconnect();
             draggable.kill();
-            gsap.killTweensOf(track);
+            gsap.killTweensOf([track, viewport]);
             gsap.set(track, { clearProps: 'transform' });
+            gsap.set(viewport, { clearProps: 'transform,transformOrigin' });
             tabs.forEach(tab => tab.removeAttribute('data-active'));
         };
     };

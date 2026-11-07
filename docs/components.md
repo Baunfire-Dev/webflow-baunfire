@@ -356,6 +356,7 @@ Card: `.g-accordion-item.cc-card[data-accordion-item] > .cc-tab.u-designer-only 
 - Designer only (Global Styles): cards in a grid, 3 columns on desktop, 2 at 991 and below, 1 at 767 and below, each card full width with its Tab pill on top; the empty tab row is hidden. The rule targets `.cc-viewport:has(> .cc-card)` or `.cc-viewport > :not(.cc-card)` because the Designer may not render a slot wrapper. Also Designer only: `.g-accordion-panel` gets one full-width column, because the Designer treats the panel (`display: grid`) as a Grid element and adds its default 2 columns (`wf-grid`), which squeezed card content to half width.
 - The bold lead word is Graphik Medium (`.cc-copy strong { font-weight: 500 }` in Global Styles); without it the Designer used a synthetic bold.
 - Motion: head group (title, tabs), then cards staggered, then the button. No drag cursor label.
+- Drag zoom (experimental, Rich, Nov 2026): once a drag starts, the viewport scales to 0.95 around the screen center (0.6s `expo.out`) and eases back to 1 on release (0.9s) while the throw finishes. Tab clicks don't zoom; off with reduced motion. Tune or remove with `ZOOM` at the top of `carousel-cards.js`.
 
 ## Hover video
 
