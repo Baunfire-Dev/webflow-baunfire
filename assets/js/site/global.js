@@ -11,7 +11,6 @@ export const Global = {
     mount(els, baunfire, container) {
         this.handleCurrentYear();
         this.handleAnchorLinks(container);
-        this.handleHubspotForms(container);
         return this.observeCollectionLists(container);
     },
 
@@ -73,33 +72,6 @@ export const Global = {
         };
 
         document.body.appendChild(script);
-    },
-
-    importHubspotScript(portalId) {
-        window._hubspotPromises = window._hubspotPromises || {};
-
-        if (window._hubspotPromises[portalId]) {
-            return window._hubspotPromises[portalId];
-        }
-
-        window._hubspotPromises[portalId] = new Promise((resolve, reject) => {
-            this.fancyLog('Loading Hubspot...');
-
-            const script = document.createElement('script');
-            script.src = `https://js.hsforms.net/forms/embed/developer/${portalId}.js`;
-            script.defer = true;
-
-            script.onload = () => {
-                this.fancyLog('Hubspot Embed loaded.');
-                resolve();
-            };
-
-            script.onerror = () => reject(new Error('Failed to load Hubspot Embed script.'));
-
-            document.body.appendChild(script);
-        });
-
-        return window._hubspotPromises[portalId];
     },
 
     importVimeoScript(callback) {
@@ -282,100 +254,6 @@ export const Global = {
     formatNumber(value, decimals) {
         let s = (+value).toLocaleString("en-US").split(".");
         return decimals ? s[0] + "." + ((s[1] || "") + "00000000").substr(0, decimals) : s[0];
-    },
-
-    handleHubspotForms(root = document) {
-        const forms = root.querySelectorAll(".g-hs-form");
-        if (!forms.length) return;
-
-        const stylizeBtn = (container) => {
-            const submitBTN = container.querySelector('button.hsfc-Button[type="submit"]');
-            if (!submitBTN || submitBTN.dataset.stylized) return;
-            submitBTN.dataset.stylized = 'true';
-        };
-
-        const handleEntrance = (container) => {
-            const formContainer = container.querySelector('[data-hs-island]');
-            if (!formContainer) return;
-
-            gsap.fromTo(formContainer,
-                {
-                    autoAlpha: 0,
-                },
-                {
-                    autoAlpha: 1,
-                    duration: 0.3,
-                    ease: "power1.out"
-                }
-            )
-        };
-
-        const showError = (container) => {
-            clearTimeout(container._hsTimeout);
-            if (container.dataset.hsDone) return;
-            container.dataset.hsDone = 'error';
-
-            container.querySelector('.g-hs-error')?.classList.add('active');
-            container.querySelector('.g-hs-loading')?.classList.add('disabled');
-        };
-
-        const showReady = (container) => {
-            clearTimeout(container._hsTimeout);
-            if (container.dataset.hsDone === 'ready') return;
-            container.dataset.hsDone = 'ready';
-
-            container.querySelectorAll('.g-hs-props, .g-hs-error, .g-hs-loading')
-                .forEach(el => el.remove());
-
-            stylizeBtn(container);
-            handleEntrance(container);
-        };
-
-        const resolveContainer = (event) => {
-            let instanceId = event.detail?.instanceId;
-            if (!instanceId) {
-                try {
-                    instanceId = window.HubSpotFormsV4?.getFormFromEvent(event)?.getInstanceId?.();
-                } catch (e) { }
-            }
-            if (!instanceId) return null;
-
-            const island = document.getElementById('hs-form-island-' + instanceId);
-            return island?.closest('.g-hs-form') || null;
-        };
-
-        const startForms = () => forms.forEach(form => {
-            form.classList.add('hs-form-frame');
-            form._hsTimeout = setTimeout(() => showError(form), 10000);
-            this.importHubspotScript(form.dataset.portalId).catch(() => showError(form));
-        });
-
-        if (this._hsListening) return startForms();
-
-        this._hsListening = true;
-
-        window.addEventListener('hs-form-event:on-ready', (event) => {
-            const container = resolveContainer(event);
-            if (!container) return;
-
-            showReady(container);
-
-            if (!container._hsResizeObserver) {
-                container._hsResizeObserver = new ResizeObserver(() => {
-                    baunfire.Global.screenSizeChange();
-                });
-
-                container._hsResizeObserver.observe(container);
-            }
-
-            baunfire.Global.screenSizeChange();
-        });
-
-        window.addEventListener('hs-form-event:on-submission:success', (event) => {
-            baunfire.Global.screenSizeChange();
-        });
-
-        startForms();
     },
 };
 

@@ -1,4 +1,5 @@
 import baunfire from '../app/baunfire.js';
+import { fontsReady } from '../helpers/fonts.js';
 
 const EASE = 'expo.out';
 const HIDDEN = 'opacity,visibility,transform';
@@ -17,11 +18,6 @@ const seconds = (value, fallback) => {
     const ms = parseFloat(value);
     return Number.isNaN(ms) ? fallback : ms / 1000;
 };
-
-const fontsReady = (max = 1000) => Promise.race([
-    document.fonts?.ready ?? Promise.resolve(),
-    new Promise((resolve) => setTimeout(resolve, max)),
-]);
 
 const fade = (els) => gsap.fromTo(els, { y: '1em', autoAlpha: 0 }, {
     y: 0, autoAlpha: 1, duration: FADE.duration, stagger: FADE.stagger, ease: EASE, clearProps: HIDDEN,

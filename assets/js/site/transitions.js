@@ -1,4 +1,5 @@
 import baunfire from '../app/baunfire.js';
+import { fontsReady } from '../helpers/fonts.js';
 
 const LOCK_TIMEOUT = 10000;
 
@@ -15,7 +16,7 @@ export const Transitions = {
         const container = document.querySelector('[data-barba="container"]');
 
         if (typeof barba === 'undefined' || !container || window.Webflow?.env?.('editor')) {
-            this.fontsReady().then(() => this.hidePanel());
+            fontsReady().then(() => this.hidePanel());
             return;
         }
 
@@ -135,7 +136,7 @@ export const Transitions = {
     async once(container) {
         this.resetPage(container);
         await baunfire.mount(container);
-        await this.fontsReady();
+        await fontsReady();
         this.hidePanel();
         this.shown = this.path();
         this.ready = true;
@@ -180,11 +181,6 @@ export const Transitions = {
 
     hidePanel() {
         if (this.panel) gsap.set(this.panel, { autoAlpha: 0 });
-    },
-
-    fontsReady(max = 1000) {
-        const fonts = document.fonts?.ready ?? Promise.resolve();
-        return Promise.race([fonts, new Promise((resolve) => setTimeout(resolve, max))]);
     },
 
     syncWebflowState(next) {

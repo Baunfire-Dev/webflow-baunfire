@@ -25,7 +25,6 @@ reduceMotion.addEventListener('change', (e) => {
     lenis.options.smoothWheel = !e.matches;
 });
 
-new ResizeObserver(() => lenis.resize()).observe(document.body);
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add((time) => lenis.raf(time * 1000));
 gsap.ticker.lagSmoothing(0);
