@@ -1,4 +1,19 @@
 .faq-accordion {
+	.fa-item .g-accordion-panel {
+		overflow: hidden;
+	}
+
+	.fa-item .g-accordion-clip {
+		overflow: visible;
+	}
+
+	.fa-item[data-accordion-item] .fa-body,
+	[data-accordion-ready] .fa-item[data-accordion-item] .fa-body {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
 	.fa-fill {
 		transform-origin: left center;
 		transform: scaleX(0) rotate(0.001deg);
