@@ -21,6 +21,19 @@
 		transform: translateX(-3em) rotate(0.001deg);
 	}
 
+	&-icon svg {
+		width: 100%;
+		height: auto;
+
+		[fill]:not([fill="none"]) {
+			fill: currentColor;
+		}
+
+		[stroke]:not([stroke="none"]) {
+			stroke: currentColor;
+		}
+	}
+
 	@media (hover: hover) and (pointer: fine) {
 		&:hover {
 			.g-btn-icon.is-lead {
