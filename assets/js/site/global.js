@@ -1,7 +1,4 @@
 import baunfire from '../app/baunfire.js';
-import config from '../../../config.json';
-
-const { templateURL } = config;
 
 export const Global = {
     init() {
@@ -41,83 +38,6 @@ export const Global = {
         }).observe(document.body);
     },
 
-    importSwiperScript(callback) {
-        if (typeof Swiper !== 'undefined') {
-            callback?.();
-            return;
-        }
-
-        if (this._swiperLoading) {
-            this._swiperQueue.push(callback);
-            return;
-        }
-
-        this._swiperLoading = true;
-        this._swiperQueue = [];
-
-        this.fancyLog('Loading Swiper...');
-
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = `${templateURL}/assets/css/external/swiper-bundle.min.css`;
-        document.head.appendChild(link);
-
-        const script = document.createElement('script');
-        script.src = `${templateURL}/assets/js/external/swiper-bundle.min.js`;
-        script.defer = true;
-
-        script.onload = () => {
-            this.fancyLog('Swiper loaded.');
-            this._swiperLoading = false;
-            callback?.();
-            this._swiperQueue.forEach(cb => cb?.());
-            this._swiperQueue = [];
-        };
-
-        script.onerror = () => {
-            this._swiperLoading = false;
-            console.error('Failed to load Swiper script.');
-        };
-
-        document.body.appendChild(script);
-    },
-
-    importVimeoScript(callback) {
-        if (typeof Vimeo !== "undefined") {
-            callback?.();
-            return;
-        }
-
-        if (this._vimeoLoading) {
-            this._vimeoQueue.push(callback);
-            return;
-        }
-
-        this._vimeoLoading = true;
-        this._vimeoQueue = [];
-
-        this.fancyLog("Loading Vimeo Player...");
-
-        const script = document.createElement("script");
-        script.src = `${templateURL}/assets/js/external/vimeo-player.js`;
-        script.defer = true;
-
-        script.onload = () => {
-            this.fancyLog("Vimeo Player loaded.");
-            this._vimeoLoading = false;
-            callback?.();
-            this._vimeoQueue.forEach(cb => cb?.());
-            this._vimeoQueue = [];
-        };
-
-        script.onerror = () => {
-            this._vimeoLoading = false;
-            console.error("Failed to load Vimeo Player script.");
-        };
-
-        document.body.appendChild(script);
-    },
-
     handleAnchorLinks(root = document) {
         root.querySelectorAll('a[href^="#"]').forEach((anchor) => {
             anchor.addEventListener('click', (e) => {
@@ -140,37 +60,6 @@ export const Global = {
                 history.pushState(null, '', hash);
             });
         });
-    },
-
-    handleTextCount(el, duration = 0.8, withTrigger = false, parent) {
-        const counter = el.querySelector("[data-amount]");
-        if (!counter) return;
-        
-        const rawAmount = counter.dataset.amount.toString();
-        const clean = v => (v + "").replace(/[^\d\.-]/gi, "");
-        const num = clean(rawAmount);
-        const decimals = (num.split(".")[1] || "").length;
-
-        const proxy = { val: parseFloat(clean(counter.textContent)) || 0 };
-
-        const props = {
-            val: +num,
-            duration: duration,
-            ease: "power1.inOut",
-            once: true,
-            onUpdate: () => {
-                counter.textContent = this.formatNumber(proxy.val, decimals);
-            }
-        };
-
-        if (withTrigger && parent) {
-            props.scrollTrigger = {
-                trigger: parent,
-                start: baunfire.anim.start
-            };
-        }
-
-        gsap.to(proxy, props);
     },
 
     observeCollectionLists(root = document) {
@@ -223,13 +112,6 @@ export const Global = {
         }
     },
 
-    callAfterResize(func, delay = 0.2) {
-        const dc = gsap.delayedCall(delay, func).pause();
-        const handler = () => dc.restart(true);
-        window.addEventListener("resize", handler);
-        return handler;
-    },
-
     fancyLog(message, type = "info") {
         const styles = {
             info: {
@@ -257,11 +139,6 @@ export const Global = {
         } else {
             console.log(`%c${label} %c ${message}`, style1, style2);
         }
-    },
-
-    formatNumber(value, decimals) {
-        let s = (+value).toLocaleString("en-US").split(".");
-        return decimals ? s[0] + "." + ((s[1] || "") + "00000000").substr(0, decimals) : s[0];
     },
 };
 

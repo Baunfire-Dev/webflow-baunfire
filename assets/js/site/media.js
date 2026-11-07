@@ -1,4 +1,5 @@
 import baunfire from '../app/baunfire.js';
+import { releaseVideo } from '../helpers/video.js';
 
 const MARGIN = '10% 0px 10% 0px';
 const FADE = 200;
@@ -103,7 +104,7 @@ export const Media = {
             observer.disconnect();
             items.forEach(item => {
                 clearTimeout(item.timer);
-                item.video.pause();
+                releaseVideo(item.video);
             });
         };
     },

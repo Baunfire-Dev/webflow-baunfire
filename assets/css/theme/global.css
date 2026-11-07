@@ -104,38 +104,6 @@ body {
 	}
 }
 
-@property --_theme---surface--page {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: #ffffff;
-}
-
-@property --_theme---text--primary {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: #000000;
-}
-
-@property --_theme---text--secondary {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: #4d4d4d;
-}
-
-@property --_theme---border--default {
-	syntax: '<color>';
-	inherits: true;
-	initial-value: #e5e5e5;
-}
-
-body[data-theme-ready] {
-	transition:
-		--_theme---surface--page 0.7s var(--ease-neutral),
-		--_theme---text--primary 0.7s var(--ease-neutral),
-		--_theme---text--secondary 0.7s var(--ease-neutral),
-		--_theme---border--default 0.7s var(--ease-neutral);
-}
-
 button, [type="button"], [type="reset"] {
     @apply !outline-none;
 }

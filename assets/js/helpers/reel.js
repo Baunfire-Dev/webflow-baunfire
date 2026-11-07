@@ -1,3 +1,5 @@
+import { releaseVideo } from './video.js';
+
 const MOTION = { duration: 1, ease: 'signature' };
 const CLOSE = { duration: 0.7, ease: 'signature' };
 const CLOSE_AT = 0.2;
@@ -199,10 +201,10 @@ export const setupReel = (reel, baunfire) => {
         controller.abort();
         observer.disconnect();
         state.tl?.kill();
-        pauseLoop();
-        video.pause();
         if (dialog.open) dialog.close();
         restore();
         if (state.locked) lock(false);
+        releaseVideo(loop);
+        releaseVideo(video);
     };
 };
