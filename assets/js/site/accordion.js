@@ -12,23 +12,44 @@ export const Accordion = {
         const { signal } = controller;
 
         const script = () => {
-            els.forEach(self => handleAccordion(self));
+            els.forEach(self => handleRoot(self));
         };
 
-        const handleAccordion = (self) => {
+        const handleRoot = (self) => {
+            const query = self.dataset.accordionQuery;
+            if (!query) return handleAccordion(self, signal);
+
+            const media = window.matchMedia(query);
+            let stop = null;
+
+            const update = () => {
+                stop?.();
+                stop = media.matches ? handleAccordion(self) : null;
+            };
+
+            update();
+            media.addEventListener('change', update, { signal });
+            signal.addEventListener('abort', () => stop?.());
+        };
+
+        const handleAccordion = (self, parent) => {
+            const local = new AbortController();
+            const opts = { signal: local.signal };
+            parent?.addEventListener('abort', () => local.abort());
+
             const single = self.dataset.accordion === 'single';
             const items = [...self.querySelectorAll('[data-accordion-item]')]
                 .filter(item => item.closest('[data-accordion]') === self)
                 .map(setupItem)
                 .filter(Boolean);
 
-            if (!items.length) return;
+            if (!items.length) return null;
 
             const opened = items.filter(item => item.el.dataset.accordionOpen === 'true');
             const start = single ? [opened[0] || items[0]] : opened;
 
             items.forEach(item => setState(item, start.includes(item), single));
-            requestAnimationFrame(() => self.toggleAttribute('data-accordion-ready', true));
+            const frame = requestAnimationFrame(() => self.toggleAttribute('data-accordion-ready', true));
 
             items.forEach(item => {
                 item.toggle.addEventListener('click', () => {
@@ -36,10 +57,17 @@ export const Accordion = {
                     if (single && !open) return;
                     if (single) items.forEach(other => other !== item && setState(other, false, single));
                     setState(item, open, single);
-                }, { signal });
+                }, opts);
 
-                item.toggle.addEventListener('keydown', (e) => handleKeys(e, items, item), { signal });
+                item.toggle.addEventListener('keydown', (e) => handleKeys(e, items, item), opts);
             });
+
+            return () => {
+                local.abort();
+                cancelAnimationFrame(frame);
+                self.removeAttribute('data-accordion-ready');
+                items.forEach(resetItem);
+            };
         };
 
         const setupItem = (el) => {
@@ -55,6 +83,13 @@ export const Accordion = {
             panel.setAttribute('aria-labelledby', toggle.id);
 
             return { el, toggle, panel };
+        };
+
+        const resetItem = ({ el, toggle, panel }) => {
+            delete el.dataset.accordionStatus;
+            ['aria-controls', 'aria-expanded', 'aria-disabled'].forEach(name => toggle.removeAttribute(name));
+            ['role', 'aria-labelledby'].forEach(name => panel.removeAttribute(name));
+            panel.inert = false;
         };
 
         const setState = (item, open, single) => {

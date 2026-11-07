@@ -1,0 +1,74 @@
+.carousel-cards {
+	overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+	.carousel-cards {
+		[data-carousel-viewport] {
+			overflow-x: clip;
+		}
+
+		[data-carousel-track] {
+			display: flex;
+			align-items: flex-start;
+			gap: 1.5rem;
+			width: max-content;
+			user-select: none;
+		}
+
+		.cc-card {
+			width: 32.4375rem;
+
+			.cc-media {
+				aspect-ratio: 519 / 346;
+			}
+
+			&:nth-child(3n + 2) {
+				width: 25.6875rem;
+
+				.cc-media {
+					aspect-ratio: 411 / 503;
+				}
+			}
+
+			&:nth-child(3n) {
+				width: 32rem;
+
+				.cc-media {
+					aspect-ratio: 512 / 410;
+				}
+			}
+		}
+
+		.cc-card[data-accordion-item] [data-accordion-panel] {
+			grid-template-rows: 1fr;
+		}
+
+		.cc-card[data-accordion-item] .g-accordion-body {
+			opacity: 1;
+			transform: none;
+		}
+	}
+}
+
+@media (max-width: 767px) {
+	.carousel-cards {
+		[data-carousel-track] {
+			display: flex;
+			flex-direction: column;
+			gap: 2rem;
+		}
+
+		.cc-card:last-child {
+			border-bottom: 0;
+		}
+
+		.g-accordion-icon {
+			color: var(--_palette---neutral--line-art);
+		}
+
+		.cc-card[data-accordion-status="open"] .g-accordion-icon {
+			color: var(--_palette---brand--lavender);
+		}
+	}
+}

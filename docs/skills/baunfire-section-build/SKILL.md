@@ -31,6 +31,8 @@ Writing rules: short and plain, no em dashes, rem for every size, end every deli
 - Tokens and type sizes: `docs/design-tokens.md`. Global text classes `g-display`, `g-h1` to `g-h4`, `g-p-base`, `g-p-sm`, `g-p-xs`, `g-eyebrow` set font only. Pick by Figma size, not by tag (a 56px h2 gets `g-h1`).
 - Accordion Item `e2a7b992-6dcb-72ab-9566-5845de7d0f4b` (Title, Body, Open), used inside any `[data-accordion]` element (`single` = one open at a time). Accordion Media Item `d69470d0-4ff4-b400-814b-e84bd05b4016` adds Image, Image Alt, Video for Accordion With Media.
 - Globe `4329dbdc-0574-aea0-8472-ccd7cfdebbce` (fixed spinning icon, `data-globe`).
+- Carousel Card `6ed69356-00aa-a3f0-39f7-aaa47128628b`, Carousel Cards Inner `e43a1de3-0a1f-560d-dba8-679db9520e57`.
+- Fill a component instance's slot (including a placed Section) with data_component_builder > insert_in_slot (slot_name, nested children by component name); insert_component_instance can't target slots.
 - Breakpoints: main 992+, medium 991 and below, small 767 and below, tiny 479 and below.
 - Build components inside a blank component (create_blank_component, then whtml with scope_component_id); page main only accepts components. whtml turns `<button>` into a link and drops classes: add a DOM `button` and set classes after. Text Blocks bind text, plain spans can't.
 

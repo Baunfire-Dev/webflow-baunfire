@@ -303,6 +303,8 @@ Structure: `div.g-accordion-item[data-accordion-item][data-accordion-open] > h3.
 - Desktop: chevron next to the title. 767px and below: full-width rows, chevron on the right, hairline dividers (none under the last row). Row spacing belongs to the section using the rows (Accordion with media: 48px, 32px on mobile).
 - The title renders as a `div` inside the button (Webflow's Text Block can't be a `span`); browsers handle it and the button still announces the title.
 
+Optional `data-accordion-query` on the `[data-accordion]` root (a media query, e.g. `(max-width: 767px)`): the accordion only runs while it matches. Outside it, the module removes its state and ARIA (`data-accordion-status`, `aria-expanded`, `inert`, ...) and the block CSS shows every panel. Used by Carousel cards.
+
 ## Accordion with media
 
 Section (Class `accordion-with-media`, Theme light, Background lavender for the bottom glow, Top and Bottom None) > component **Accordion With Media Inner** (`cb81766b-bc98-a385-0bb7-3b9171a4a9ad`, group 4 - Section Partials). Figma `3585:76256` desktop (open state `3585:76584`), `3585:76289` mobile. Home 5, "Partner with us your way".
@@ -337,6 +339,23 @@ Structure: `.icon-text-centered-inner[data-reveal-group] > (.itc-icon > Globe + 
 - Everything centered. Eyebrow in primary text (Figma black, the global eyebrow is gray), body in text/secondary, max 563px.
 - Spacing is all flex gaps, no margins: inner gap 48 to 64 (icon group to content), `.itc-content` gap 32 to 56 (title to body), `.itc-icon` gap 24 (globe to eyebrow). Padding 120 to 160. All fluid 393 to 1440.
 - Motion: one reveal group: icon group (globe + eyebrow together as one), then title, then body. No block JS.
+
+## Carousel cards
+
+Section (Class `carousel-cards`, Theme light, Background lavender, Top and Bottom None, named "Carousel Cards") > component **Carousel Cards Inner** (`e43a1de3-0a1f-560d-dba8-679db9520e57`, group 4 - Section Partials), Cards slot holds **Carousel Card** instances (`6ed69356-00aa-a3f0-39f7-aaa47128628b`). Figma `3585:76878` desktop, `3585:76753` mobile. Home 7, "Partnering with forward thinking clients".
+
+Structure: `.carousel-cards-inner > (.cc-head[data-reveal-group] > Title + .cc-tabs[data-carousel-tabs]) + (.cc-main[data-reveal-group] > .cc-viewport[data-carousel-viewport][data-accordion="single"][data-accordion-query="(max-width: 767px)"] > slot[data-carousel-track][data-reveal-group-nested] > cards) + .cc-cta > Button`.
+
+Card: `.g-accordion-item.cc-card[data-accordion-item] > .cc-tab.u-designer-only (Tab) + h3.cc-heading > button toggle (Tab + chevron) + panel > body > .cc-media > img.cc-image + .cc-text > h3.cc-title.g-h3 (Title) + .cc-copy.g-p-base (rich text)`.
+
+- Inner props: Title (rich text, Heading 2, "forward" italic, line break after it), CTA Text, CTA Link (default /clients).
+- Card props: Tab (jump link and mobile row label), Title (desktop heading), Text (rich text; bold the first word, it shows black via Global Styles `.cc-copy strong`), Image, Alt.
+- Desktop and tablet (768+): `blocks/carousel-cards.js` builds the tab row from each card's Tab text (`button.cc-tab.g-p-sm`, `aria-controls` the card) and makes the row draggable (GSAP Draggable + Inertia, snaps to each card's left edge, old slider values: 0.4s, edge resistance 0.75). Tabs jump to their card; the active tab gets `data-active` (no style yet, not in the design). Arrow keys, Home, End move between tabs. Focus inside a card brings it into view. Resizes re-measure. The row bleeds to the right screen edge (`margin-right: calc(50% - 50vw)`, section `overflow-x: clip`).
+- Card sizes repeat landscape 519x346, portrait 411x503, wide 512x410 by position (`nth-child(3n+1/3n+2/3n)` in `carousel-cards.css`), so no per-card setting. One image per card, cropped with object-fit cover.
+- Mobile (767 and below): the same cards are a one-open accordion labeled with Tab; first open. Chevron gray closed, lavender open; last row has no border.
+- Designer only (Global Styles): cards in a grid, 3 columns on desktop, 2 at 991 and below, 1 at 767 and below, each card full width with its Tab pill on top; the empty tab row is hidden. The rule targets `.cc-viewport:has(> .cc-card)` or `.cc-viewport > :not(.cc-card)` because the Designer may not render a slot wrapper. Also Designer only: `.g-accordion-panel` gets one full-width column, because the Designer treats the panel (`display: grid`) as a Grid element and adds its default 2 columns (`wf-grid`), which squeezed card content to half width.
+- The bold lead word is Graphik Medium (`.cc-copy strong { font-weight: 500 }` in Global Styles); without it the Designer used a synthetic bold.
+- Motion: head group (title, tabs), then cards staggered, then the button. No drag cursor label.
 
 ## Hover video
 

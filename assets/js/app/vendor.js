@@ -4,11 +4,13 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { CustomEase } from 'gsap/CustomEase';
 import { SplitText } from 'gsap/SplitText';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { Draggable } from 'gsap/Draggable';
+import { InertiaPlugin } from 'gsap/InertiaPlugin';
 import Lenis from 'lenis';
 import barba from '@barba/core';
 import motion from '../../../assets/json/motion.json';
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, CustomEase, SplitText, DrawSVGPlugin);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, CustomEase, SplitText, DrawSVGPlugin, Draggable, InertiaPlugin);
 
 Object.entries(motion.ease).forEach(([name, curve]) => CustomEase.create(name, curve.join(',')));
 
@@ -35,6 +37,8 @@ window.ScrollToPlugin = ScrollToPlugin;
 window.CustomEase = CustomEase;
 window.SplitText = SplitText;
 window.DrawSVGPlugin = DrawSVGPlugin;
+window.Draggable = Draggable;
+window.InertiaPlugin = InertiaPlugin;
 window.Lenis = Lenis;
 window.barba = barba;
 window.__lenis = lenis;
