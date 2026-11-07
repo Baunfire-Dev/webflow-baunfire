@@ -1,0 +1,7 @@
+.three-column-cards {
+	@media (hover: hover) and (pointer: fine) {
+		.tcc-link {
+			@apply hidden;
+		}
+	}
+}

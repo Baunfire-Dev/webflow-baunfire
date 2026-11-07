@@ -62,6 +62,15 @@ body[data-theme-nav="light"] .g-btn.w-variant-40383c97-fc05-b094-76b5-ecbcdc6425
 	}
 }
 
+body[data-theme-nav="dark"] .g-btn:not([class*="w-variant-"]) {
+	background-color: var(--_palette---neutral--white);
+	color: var(--_palette---neutral--black);
+
+	.g-btn-icon {
+		color: var(--_palette---brand--lavender);
+	}
+}
+
 :is(.g-header-contact-link, .g-footer-link) {
 	&::before,
 	&::after {

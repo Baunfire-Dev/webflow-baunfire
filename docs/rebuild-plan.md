@@ -26,7 +26,7 @@ Figma section components live in the "Components" frames on the style guide page
 | 2 | Base classes: g-h*, g-p-*, g-eyebrow, g-btn, g-container, g-section on new tokens | Done |
 | 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | Done. 3a, 3b, 3c (desktop), 3d and 3g verified live. Still to check live after push + publish: 3e gradients, 3f cursor, 3h reveals + parallax, and the Nov 2026 mobile header (375 / 768). |
 | 4 | Old-site code audit: catalogue every animation in its style.css / index.js | Done: `old-site-audit.md` > Feature catalogue and Home page map |
-| 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | 1 Hero homepage (+ Reel), 2 Home logo garden, 3 Work listing 5 Accordion with media, 6 Icon text centered and 7 Carousel cards built, verify after push + publish. Next: 8 |
+| 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | 1 Hero homepage (+ Reel), 2 Home logo garden, 3 Work listing 5 Accordion with media, 6 Icon text centered, 7 Carousel cards and 8 3 column cards built, verify after push + publish. Next: 9 FAQs |
 | 6 | Inner pages and CMS templates | Not started |
 
 ## Home page section order (from Figma)
@@ -74,7 +74,7 @@ Waiting on Rich:
 - Icon text centered, in the Designer: Title on Home as Heading 2, line break (shift + enter) after "by", "and" italic.
 - Footer: link columns now shrink to their content between 992 and about 1080px instead of overflowing (`g-footer-cols` max 46rem, `minmax(min-content, 11.9375rem)` columns, 2.5rem gap in `g-footer-inner`).
 
-Next: Home 8. Carousel cards needs its 7 images uploaded, the Title formatted and the bold lead words set (Designer).
+Next: Home 9, FAQs. 3 column cards needs the Blog Collection List built and bound (Rich). Carousel cards needs its 7 images uploaded, the Title formatted and the bold lead words set (Designer).
 
 ## Working notes for Claude
 

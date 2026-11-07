@@ -288,7 +288,7 @@ Structure: `.work-listing-inner[data-reveal-group] > .wl-head > Title` + collect
 - Fluid 393 to 1440: top padding 64 to 160, title to cards 64 to 160, rows 96 to 120, image to text 24 to 32, name to description 16 to 24, cards to button 120 to 160, bottom padding 120 to 160. Name uses the H2 size (28 to 40), description body text in text/secondary, text max 32.4375rem.
 - Mouse: whole card is the link, cursor bubble "View case study", image edges inset 0.375em when the card is hovered (`.g-card-media` in `hovers.css`, shared with future cards), hover video plays only while the thumbnail itself is hovered. Touch: the underlined "View case study" line shows (hidden for mouse users), hover videos autoplay while on screen (old site behaviour), not with data saver.
 - Motion: one reveal group like the old site: title, then the cards one after another (nested stagger), then the button.
-- The button is the White variant. When the page theme turns light (the next light section passes the middle of the screen), White buttons switch to the Black look (black background, white text, lime arrow) over 0.7s so they don't vanish on the white page, and switch back on dark (`hovers.css`, `body[data-theme-nav="light"]`). Applies to every White button on the site.
+- The button is the White variant. When the page theme turns light (the next light section passes the middle of the screen), White buttons switch to the Black look (black background, white text, lime arrow) over 0.7s so they don't vanish on the white page, and switch back on dark (`hovers.css`, `body[data-theme-nav="light"]`). Applies to every White button on the site. The reverse too (Rich, Nov 2026): Black buttons (base variant, `.g-btn` without a variant class) switch to the White look (white background, black text, lavender arrow) when the theme turns dark, and back on light. The Nav button is untouched.
 
 ## Accordion
 
@@ -357,6 +357,21 @@ Card: `.g-accordion-item.cc-card[data-accordion-item] > .cc-tab.u-designer-only 
 - The bold lead word is Graphik Medium (`.cc-copy strong { font-weight: 500 }` in Global Styles); without it the Designer used a synthetic bold.
 - Motion: head group (title, tabs), then cards staggered, then the button. No drag cursor label.
 - Drag zoom (experimental, Rich, Nov 2026): once a drag starts, the viewport scales to 0.95 around the screen center (0.6s `expo.out`) and eases back to 1 on release (0.9s) while the throw finishes. Tab clicks don't zoom; off with reduced motion. Tune or remove with `ZOOM` at the top of `carousel-cards.js`.
+
+## 3 column cards
+
+Section (Class `three-column-cards`, Theme dark, Background lavender, Top and Bottom None, named "3 Column Cards") > component **Three Column Cards Inner** (`1475d77d-07c5-7ae0-7784-15604e99ab25`, group 4 - Section Partials). Figma `2928:84076` desktop, `2975:44999` mobile. Home 8, "The future moves forward" (old site `blog-grid`).
+
+Structure: `.three-column-cards-inner[data-reveal-group] > .tcc-head > Title` + `.tcc-list[data-reveal-group-nested] > .tcc-item > a.tcc-card.g-card[data-cursor-text="Read more"] > (.tcc-media.g-card-media > img.tcc-image) + .tcc-text > (p.tcc-category.g-p-base + .tcc-body > (h3.tcc-name.g-h3 + p.tcc-link.g-p-base "Read more"))`.
+
+- **Blog** CMS collection (`6aef9c724e31fc0f9c69dab7`, /blog/slug): Name, Thumbnail, Category (Option: News, Insight), Date Published (sets the order), Short Description. 3 sample items from Figma (no images yet).
+- Collection List: built and bound on the page (Blog, Date Published newest first, Limit 3; list `tcc-list` + `data-reveal-group-nested`, item `tcc-item`, card links to the Blog item page; image = Thumbnail, category = Category, heading = Name), then cut and pasted into the component after `.tcc-head` (the MCP can't bind CMS fields inside a component or move page elements into one).
+- Inner prop: Title (rich text, Heading 2: line break after "future", bold the dash for lavender, italic "forward").
+- Title hanging indent (Global Styles): every line after the first starts 1.5em in, desktop and mobile (Figma ~83px at 56px, ~47px at 32px). Mobile centers the title block, text stays left.
+- Layout: 3 columns, 1.5rem apart, top aligned; one column at 767 and below, 4rem apart. Shapes by position: 5:4, 4:5, 5:4 (`.tcc-item:nth-child(3n + 2)` in Global Styles, so the Designer matches).
+- Fluid 393 to 1440: padding 120 to 160, title to cards 64 to 96, image to text 16 to 24. Category to title 16, title to "Read more" 24. Mobile text has 2.5rem right padding.
+- Mouse: whole card is the link, image edges inset on hover (`g-card-media`), cursor "Read more"; the "Read more" line hides (`blocks/three-column-cards.css`). Touch: the underlined line shows.
+- Motion: one reveal group: title, then the cards one after another.
 
 ## Hover video
 
