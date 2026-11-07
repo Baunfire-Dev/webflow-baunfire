@@ -7,9 +7,23 @@
 		@apply opacity-100;
 	}
 
+	&[data-reel-status="open"] .reel-trigger {
+		@apply opacity-0;
+	}
+
+	&[data-reel-status="open"][data-reel-looped] .reel-media.is-loop {
+		@apply opacity-100;
+		transition: none;
+	}
+
 	&-dialog {
 		&[open] {
 			@apply flex;
+		}
+
+		&[data-closing] {
+			@apply flex pointer-events-none;
+			z-index: 150;
 		}
 
 		&::backdrop {

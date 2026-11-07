@@ -1,7 +1,7 @@
 import baunfire from '../app/baunfire.js';
 
-const PAUSE_DELAY = 200;
 const MARGIN = '10% 0px 10% 0px';
+const FADE = 200;
 
 const reduced = () => Boolean(window.__reduceMotion?.matches);
 const saveData = () => Boolean(navigator.connection?.saveData);
@@ -17,12 +17,12 @@ export const Media = {
 
         const script = () => {
             els.forEach(video => {
-                if (video.dataset.src) handleVideo(video);
+                if (video.dataset.hoverVideo) handleVideo(video);
             });
         };
 
         const handleVideo = (video) => {
-            const trigger = video.closest('a, button, [data-hover-video-trigger]') || video.parentElement;
+            const trigger = video.closest('[data-hover-video-trigger]') || video.parentElement;
             const item = { video, trigger, inView: false, hovering: false, timer: null };
 
             items.set(video, item);
@@ -39,7 +39,7 @@ export const Media = {
 
             trigger.addEventListener('pointerleave', () => {
                 item.hovering = false;
-                stop(item, true);
+                stop(item, FADE);
             }, { signal });
         };
 
@@ -57,19 +57,21 @@ export const Media = {
 
             clearTimeout(item.timer);
             if (!wanted(item)) return;
-            if (!video.getAttribute('src')) video.src = video.dataset.src;
+            if (!video.paused) return setPlaying(item, true);
+            if (!video.getAttribute('src')) video.src = video.dataset.hoverVideo;
 
             video.muted = true;
+            video.loop = true;
             video.play().catch(() => {});
         };
 
-        const stop = (item, reset = false) => {
+        const stop = (item, delay = 0) => {
             setPlaying(item, false);
             clearTimeout(item.timer);
             item.timer = setTimeout(() => {
                 item.video.pause();
-                if (reset) item.video.currentTime = 0;
-            }, reset ? PAUSE_DELAY : 0);
+                if (delay) item.video.currentTime = 0;
+            }, delay);
         };
 
         const handleView = (entries) => {

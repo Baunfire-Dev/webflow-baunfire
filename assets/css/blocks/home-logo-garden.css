@@ -1,0 +1,7 @@
+.hlg-logo {
+	transition: filter 0.7s var(--ease-neutral);
+}
+
+body[data-theme-nav="dark"] .hlg-logo {
+	filter: saturate(0%) invert(100%);
+}

@@ -1,5 +1,6 @@
 const MOTION = { duration: 1, ease: 'signature' };
 const CLOSE = { duration: 0.7, ease: 'signature' };
+const CLOSE_AT = 0.2;
 const FLIGHT = 'position,top,left,width,height,maxWidth,zIndex,borderRadius';
 
 const loaded = document.readyState === 'complete'
@@ -51,11 +52,19 @@ export const setupReel = (reel, baunfire) => {
         else baunfire.lenis?.start();
     };
 
+    const warm = () => {
+        if (video.getAttribute('src') || !video.dataset.src) return;
+        video.preload = 'auto';
+        video.src = video.dataset.src;
+    };
+
     const open = () => {
         if (dialog.open || state.busy) return;
 
-        if (!video.getAttribute('src') && video.dataset.src) video.src = video.dataset.src;
-        if (poster?.currentSrc) video.poster = poster.currentSrc;
+        warm();
+        if (video.readyState < 2 && poster?.currentSrc) video.poster = poster.currentSrc;
+        else video.removeAttribute('poster');
+        reel.toggleAttribute('data-reel-looped', Boolean(loop?.currentTime));
 
         const scrollY = window.scrollY;
         pauseLoop();
@@ -81,16 +90,51 @@ export const setupReel = (reel, baunfire) => {
             .set(frame, { backgroundColor: 'transparent' }, 0)
             .fromTo(dialog, { backgroundColor: 'rgba(0, 0, 0, 0)' }, { backgroundColor: 'rgba(0, 0, 0, 1)', ...MOTION, clearProps: 'backgroundColor' }, 0)
             .fromTo(video, { ...from, borderRadius: radius }, { ...to, ...MOTION }, 0)
-            .fromTo(close, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...CLOSE, clearProps: 'opacity,transform' }, 0.3);
+            .fromTo(close, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...CLOSE, clearProps: 'opacity,transform' }, CLOSE_AT);
+    };
+
+    const contained = () => {
+        const list = [];
+        for (let el = dialog.parentElement; el; el = el.parentElement) {
+            if (getComputedStyle(el).contain !== 'none') list.push(el);
+        }
+        return list;
+    };
+
+    const release = () => {
+        if (!dialog.hasAttribute('data-closing')) {
+            state.uncontained = contained();
+            state.uncontained.forEach(el => { el.style.contain = 'none'; });
+        }
+        dialog.toggleAttribute('data-closing', true);
+        if (dialog.open) dialog.close();
+        if (state.locked) lock(false);
+    };
+
+    const restore = () => {
+        state.uncontained?.forEach(el => el.style.removeProperty('contain'));
+        state.uncontained = null;
+        dialog.removeAttribute('data-closing');
     };
 
     const finish = () => {
-        dialog.close();
-        gsap.set([video, frame, dialog, close], { clearProps: `${FLIGHT},backgroundColor,opacity,visibility,transform` });
+        release();
+        restore();
+        gsap.set([video, frame, dialog, close, trigger, reel], { clearProps: `${FLIGHT},backgroundColor,opacity,visibility,transform` });
         setStatus(loop?.currentTime > 0 ? 'playing' : '');
-        lock(false);
+        reel.removeAttribute('data-reel-looped');
         state.busy = false;
         playLoop();
+    };
+
+    const follow = (from, progress) => {
+        const to = box(reel);
+        gsap.set(trigger, {
+            top: gsap.utils.interpolate(from.top, to.top, progress),
+            left: gsap.utils.interpolate(from.left, to.left, progress),
+            width: gsap.utils.interpolate(from.width, to.width, progress),
+            height: gsap.utils.interpolate(from.height, to.height, progress),
+        });
     };
 
     const shut = () => {
@@ -105,16 +149,27 @@ export const setupReel = (reel, baunfire) => {
 
         state.busy = true;
         const from = box(video);
-        const to = box(trigger);
+        const flight = { progress: 0 };
+        const scrollY = window.scrollY;
+
+        release();
+        if (window.scrollY !== scrollY) window.scrollTo(0, scrollY);
+        gsap.set(reel, { height: reel.offsetHeight });
+        gsap.set(video, { autoAlpha: 0 });
+        gsap.set(trigger, { ...from, zIndex: 151 });
+        setStatus('playing');
+        playLoop();
 
         state.tl = gsap.timeline({ onComplete: finish })
             .set(frame, { backgroundColor: 'transparent' }, 0)
-            .fromTo(video, { ...from, borderRadius: radius }, { ...to, ...MOTION }, 0)
+            .to(flight, { progress: 1, ...MOTION, onUpdate: () => follow(from, flight.progress) }, 0)
             .to(dialog, { backgroundColor: 'rgba(0, 0, 0, 0)', ...MOTION }, 0)
             .to(close, { opacity: 0, scale: 0.5, ...CLOSE }, 0);
     };
 
     trigger.addEventListener('click', open, { signal });
+    trigger.addEventListener('pointerenter', warm, { signal });
+    trigger.addEventListener('focus', warm, { signal });
     close?.addEventListener('click', shut, { signal });
     dialog.addEventListener('cancel', (e) => {
         e.preventDefault();
@@ -147,6 +202,7 @@ export const setupReel = (reel, baunfire) => {
         pauseLoop();
         video.pause();
         if (dialog.open) dialog.close();
+        restore();
         if (state.locked) lock(false);
     };
 };

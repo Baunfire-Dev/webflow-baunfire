@@ -65,7 +65,7 @@ Waiting on Rich:
 - Push + publish, then live checks on baunfirev2.webflow.io: gradients (including the hero sand fade), cursor, mobile header at 375 and 768, hero intro and reel, logo garden.
 
 - Home 3, Work listing: built (see `components.md` > Work listing, Hover video), with the Work CMS collection and 5 placeholder items.
-- Work listing, in the Designer: bind the card link to the item page, the image to Thumbnail (alt from the field), the name, Short Description, and the video's `data-src` attribute to Hover Video (optionally hide the video when it is empty); set Sort to Date Published, newest first (Limit 5 is set).
+- Work listing, in the Designer: bind the card link to the item page, the image to Thumbnail (alt from the field), the name, Short Description, and the video's `data-hover-video` attribute to Hover Video (optionally hide the video when it is empty); set Sort to Date Published, newest first (Limit 5 is set).
 
 Next: Home 5, Partner your way.
 

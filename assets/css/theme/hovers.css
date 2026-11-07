@@ -76,7 +76,7 @@
 }
 
 [data-hover-video] {
-	transition: opacity 0.4s var(--ease-neutral);
+	transition: opacity 0.2s ease;
 
 	&[data-playing] {
 		@apply opacity-100;
