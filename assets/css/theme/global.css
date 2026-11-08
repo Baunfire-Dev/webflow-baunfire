@@ -59,12 +59,6 @@ section {
 	@apply contain-paint mb-[-1px];
 }
 
-html:not(.wf-design-mode) body::after {
-	@apply fixed inset-0 pointer-events-none;
-	content: "";
-	z-index: 300;
-}
-
 .hide-scrollbar {
 	&::-webkit-scrollbar {
 		display: none;

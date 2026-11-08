@@ -124,7 +124,7 @@ Site modules (`site/*.js`) can have `init(baunfire)` (once, on first load, for t
 
 GSAP, ScrollTrigger, ScrollToPlugin and Lenis are loaded by `core.min.js` and put on `window`, so blocks use bare `gsap` / `ScrollTrigger` without importing. Lenis drives `ScrollTrigger.update` and `gsap.ticker`.
 
-Useful helpers on `baunfire.Global`: `screenSizeChange()` (refresh ScrollTrigger + Lenis after injecting DOM), `importSwiperScript`, `importVimeoScript`, `callAfterResize`, `fancyLog`.
+Useful helpers on `baunfire.Global`: `screenSizeChange()` (refresh ScrollTrigger + Lenis after injecting DOM), `siteScrolling(enabled)`, `fancyLog`.
 
 ### Webflow section selectors
 

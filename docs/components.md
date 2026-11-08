@@ -157,7 +157,7 @@ Same mechanic as the old site: sections are transparent; whichever section cross
 
 ## Background gradients
 
-Component **Background Gradients**, placed first in the body on every page (outside `main`, so it doesn't fade on page changes). Fixed, full screen, behind everything (z -1), no pointer events.
+Component **Background Gradients**, placed first in the body on every page (outside `main`, so it doesn't fade on page changes). Fixed, behind everything (z -1), no pointer events. Its height is `100lvh` (the screen height with the browser toolbars hidden), not `bottom: 0`, so on phones it doesn't resize when Safari's toolbar hides and shows: the gradients stay put and reach under the bottom toolbar instead of their edge jumping up and down.
 
 Structure: `div.g-gradients > div.g-gradients-layers > div.g-gradient[data-gradient=...]` x5 (`lavender`, `skyblue`, `limegreen`, `cream`, `cream-reversed`), plus `div.g-gradient.is-top[data-gradient=top]` directly in `.g-gradients`. Colors, height (bottom; `clamp(25rem, 15.6173rem + 38.2044vw, 75%)`: 400px at 393 like the Figma mobile frames, growing with width, capped at 75% of the screen, so desktop is unchanged), mask fade and the flipped `cream-reversed` (top) are Webflow classes and combos.
 
