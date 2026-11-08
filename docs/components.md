@@ -133,7 +133,7 @@ Footer (component)             outside the container (and outside main): stays o
 Duplicate an existing page to get this structure. The body gets `data-barba="wrapper"` from JS.
 
 Motion (same as the old site):
-- First load: page scrolls to top, blocks mount, the cover hides once fonts are ready (max 1s; CSS releases it after 4s if JS fails).
+- First load: page scrolls to top, blocks mount, the cover hides once fonts are ready (max 1s; CSS releases it after 4s if JS fails). It hides with opacity only and stays in the page (no clicks, `pointer-events: none`), like the old site's transition layer: trial for Safari 26, which seems to fill the area under its bottom toolbar with the page color only when a full-screen fixed element sits over the page.
 - Leave: current page fades out, 0.4s, neutral ease.
 - Enter: new page is fixed on top, fades in 0.5s starting at 0.5s; at 0.4s the scroll resets and Lenis restarts, then blocks mount.
 - Same-page links use the same fade ("self" transition). `#anchor` links on the current page do not: Barba ignores them (`prevent` option) and they scroll with Lenis. Reduced motion swaps instantly.

@@ -179,7 +179,7 @@ export const Transitions = {
     },
 
     hidePanel() {
-        if (this.panel) gsap.set(this.panel, { autoAlpha: 0 });
+        if (this.panel) gsap.set(this.panel, { opacity: 0 });
     },
 
     syncWebflowState(next) {

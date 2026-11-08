@@ -87,7 +87,6 @@ a {
 @keyframes g-transition-release {
 	to {
 		opacity: 0;
-		visibility: hidden;
 	}
 }
 
