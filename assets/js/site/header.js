@@ -1,7 +1,7 @@
 const setupHeader = (header, baunfire) => {
     const burger = header.querySelector('.g-header-burger');
     const toggles = header.querySelectorAll('[data-navigation-control="toggle"]');
-    const menuLinks = header.querySelectorAll('.g-header-panel a');
+    const links = header.querySelectorAll('a[href]');
     const desktopMq = window.matchMedia('(min-width: 992px)');
     const scroll = { last: 0, threshold: 10, top: 50, direction: '', started: '' };
 
@@ -21,7 +21,7 @@ const setupHeader = (header, baunfire) => {
 
     const handleMenu = () => {
         toggles.forEach(toggle => toggle.addEventListener('click', () => setOpen(!isOpen())));
-        menuLinks.forEach(link => link.addEventListener('click', () => setOpen(false)));
+        links.forEach(link => link.addEventListener('click', () => setOpen(false)));
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && isOpen()) setOpen(false);

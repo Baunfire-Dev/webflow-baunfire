@@ -3,14 +3,22 @@
 	transition: opacity 0.7s var(--ease-neutral);
 }
 
+[data-gradient="top"] {
+	transition: opacity 0.7s var(--ease-neutral), visibility 0s linear 0.7s;
+}
+
 body {
 	&[data-bg-nav="lavender"] [data-gradient="lavender"],
 	&[data-bg-nav="skyblue"] [data-gradient="skyblue"],
 	&[data-bg-nav="limegreen"] [data-gradient="limegreen"],
 	&[data-bg-nav="cream"] [data-gradient="cream"],
-	&[data-bg-nav="cream-reversed"] [data-gradient="cream-reversed"],
-	&[data-scrolling-started="false"][data-theme-nav="light"] [data-gradient="top"] {
+	&[data-bg-nav="cream-reversed"] [data-gradient="cream-reversed"] {
 		@apply opacity-100;
+	}
+
+	&[data-scrolling-started="false"][data-theme-nav="light"] [data-gradient="top"] {
+		@apply visible opacity-100;
+		transition-delay: 0s;
 	}
 
 	&[data-bg-nav="lavender"][data-theme-nav="dark"] [data-gradient="lavender"] {

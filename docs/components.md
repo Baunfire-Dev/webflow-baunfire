@@ -133,7 +133,7 @@ Footer (component)             outside the container (and outside main): stays o
 Duplicate an existing page to get this structure. The body gets `data-barba="wrapper"` from JS.
 
 Motion (same as the old site):
-- First load: page scrolls to top, blocks mount, the cover hides once fonts are ready (max 1s; CSS releases it after 4s if JS fails). It hides with opacity only and stays in the page (no clicks, `pointer-events: none`), like the old site's transition layer: trial for Safari 26, which seems to fill the area under its bottom toolbar with the page color only when a full-screen fixed element sits over the page.
+- First load: page scrolls to top, blocks mount, the cover hides once fonts are ready (max 1s; CSS releases it after 4s if JS fails). It hides with opacity only and stays in the page (no clicks, `pointer-events: none`), like the old site's transition layer. This is what makes Safari 26 fill the area under its bottom toolbar with the page color instead of showing the page through it (see `decisions.md`); don't hide it with `visibility` or `display`.
 - Leave: current page fades out, 0.4s, neutral ease.
 - Enter: new page is fixed on top, fades in 0.5s starting at 0.5s; at 0.4s the scroll resets and Lenis restarts, then blocks mount.
 - Same-page links use the same fade ("self" transition). `#anchor` links on the current page do not: Barba ignores them (`prevent` option) and they scroll with Lenis. Reduced motion swaps instantly.
@@ -165,7 +165,7 @@ Behavior (`assets/css/theme/gradients.css`, matched to the old site), all 0.7s n
 - The gradient matching `body[data-bg-nav]` fades to full; the rest stay at 0.
 - Layers sit at 0.7 opacity; 0.5 on limegreen, 1 on cream / cream-reversed, 0 on transparent.
 - Lavender on a dark section drops to 0.6.
-- Before the first scroll on a light page, the sand top gradient (`.g-gradient.is-top`, `data-gradient="top"`) shows behind the header and fades out once scrolling starts (`body[data-scrolling-started="false"]`). It shows on every light page, including ones whose first section is transparent. It sits outside `.g-gradients-layers` so it is never dimmed. Shape from Figma (Rich, Nov 2026): solid sand `#f7efe9` behind the nav (81px mobile to 89px desktop), then fading to clear; the fade ends at 300px on mobile (Figma has a hard edge there; Rich asked for a soft fade) and 494px on desktop (Figma's 405px fade), fluid in between. The old site showed `cream-reversed` here at 70% with its eased mask; `cream-reversed` stays available as a Section Background.
+- Before the first scroll on a light page, the sand top gradient (`.g-gradient.is-top`, `data-gradient="top"`) shows behind the header and fades out once scrolling starts (`body[data-scrolling-started="false"]`). It shows on every light page, including ones whose first section is transparent. It sits outside `.g-gradients-layers` so it is never dimmed. When it fades out it also turns `visibility: hidden` (Webflow combo `.g-gradient.is-top`; `gradients.css` shows it and delays the hide until the 0.7s fade ends), because Safari 26 colors its top bar from fixed layers at the top of the screen, and a sand layer at opacity 0 still counted, leaving the top bar sand after scrolling and on dark pages. Shape from Figma (Rich, Nov 2026): solid sand `#f7efe9` behind the nav (81px mobile to 89px desktop), then fading to clear; the fade ends at 300px on mobile (Figma has a hard edge there; Rich asked for a soft fade) and 494px on desktop (Figma's 405px fade), fluid in between. The old site showed `cream-reversed` here at 70% with its eased mask; `cream-reversed` stays available as a Section Background.
 
 `header.js` now mirrors `data-scrolling-direction` / `data-scrolling-started` onto `body` for this.
 
@@ -247,7 +247,7 @@ Behavior (`assets/js/helpers/reel.js`, `assets/css/theme/reel.css`):
 - Native `dialog`: focus moves to the close button, Tab stays inside, focus returns to the thumbnail on close.
 - Hover (mouse only): thumbnail edges inset 0.375em (0.7s respond); close button turns 180 degrees.
 - Full reel downloads only when opened.
-- `global.css` has a generic `dialog` slide-up animation from the starter; the reel turns it off (`dialog.reel-dialog { animation: none }`) because it moved the whole lightbox 2.5rem during the open and made the reel jump. The lightbox fits the screen height (frame width capped by `100svh`), so opening it never scrolls the page.
+- `global.css` has a generic `dialog` slide-up animation from the starter; the reel turns it off (`dialog.reel-dialog { animation: none }`) because it moved the whole lightbox 2.5rem during the open and made the reel jump. The lightbox fits the screen height (frame width capped by `100svh`), so opening it never scrolls the page. The video is centered on the screen: `.reel-dialog-inner` has 4.5rem bottom padding to balance the close button row above the video (2.5rem button + 2rem gap), the dialog has 1rem top and bottom padding, and the width cap is `min(80rem, (100svh - 11rem) * 16 / 9)`, so the close button always stays at least 1rem from the top.
 
 ## Title
 
