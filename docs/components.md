@@ -59,7 +59,7 @@ Nav links are Header Link instances, not Header props.
 
 | Attribute | Values | Set by |
 |---|---|---|
-| `data-navigation-status` | not-active / active | burger, Esc, menu link click; closes when resized to 992px+ |
+| `data-navigation-status` | not-active / active | burger, Esc, a click on any header link (menu links, contact links, logo, "Let's talk"); closes when resized to 992px+ |
 | `data-scrolling-started` | true after 50px | scroll |
 | `data-scrolling-direction` | up / down (10px threshold) | scroll |
 | `data-theme-nav` | light / dark | section themes (step 3b) |
