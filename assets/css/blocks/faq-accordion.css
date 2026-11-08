@@ -1,3 +1,9 @@
+@property --fa-open {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+
 .faq-accordion {
 	.fa-item .g-accordion-panel {
 		overflow: hidden;
@@ -20,6 +26,7 @@
 	}
 
 	.fa-icon {
+		color: color-mix(in srgb, var(--_palette---brand--lavender) calc(var(--fa-open) * 100%), var(--_theme---text--primary));
 		transform: rotate(-180deg);
 	}
 
@@ -33,7 +40,7 @@
 		}
 
 		.fa-icon {
-			color: var(--_palette---brand--lavender);
+			--fa-open: 1;
 			transform: rotate(0.001deg);
 		}
 
@@ -49,7 +56,7 @@
 		}
 
 		.fa-icon {
-			transition: transform 0.7s var(--ease-signature), color 0.7s var(--ease-neutral);
+			transition: transform 0.7s var(--ease-signature), --fa-open 0.7s var(--ease-neutral);
 		}
 	}
 
