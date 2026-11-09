@@ -1,5 +1,6 @@
 import { defineBlock } from '../app/baunfire.js';
 import { setupReel } from '../helpers/reel.js';
+import { ellipseDraw } from '../helpers/ellipse.js';
 
 export default defineBlock('section.hero-homepage', (els, baunfire) => {
     const ELLIPSE = { start: -6, duration: 1.75, ease: 'signature', offset: 1 };
@@ -7,10 +8,7 @@ export default defineBlock('section.hero-homepage', (els, baunfire) => {
     const FALLBACK = 4000;
     const HIDDEN = 'opacity,visibility,transform';
 
-    const DRAW = {
-        from: `${ELLIPSE.start}% ${ELLIPSE.start}%`,
-        to: `${ELLIPSE.start + 30}% ${ELLIPSE.start + 130}%`
-    };
+    const DRAW = ellipseDraw(ELLIPSE.start);
 
     const cleanups = [];
 

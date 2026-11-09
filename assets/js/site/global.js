@@ -3,6 +3,7 @@ import baunfire from '../app/baunfire.js';
 export const Global = {
     init() {
         this.observePageHeight();
+        this.observeFooterHeight();
     },
 
     mount(els, baunfire, container) {
@@ -16,6 +17,15 @@ export const Global = {
         document.querySelectorAll('[data-current-year]').forEach((el) => {
             el.textContent = year;
         });
+    },
+
+    observeFooterHeight() {
+        const footer = document.querySelector('footer.g-footer');
+        if (!footer) return;
+
+        new ResizeObserver(() => {
+            document.documentElement.style.setProperty('--g-footer-height', `${footer.offsetHeight}px`);
+        }).observe(footer);
     },
 
     observePageHeight() {

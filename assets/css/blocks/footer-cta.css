@@ -1,0 +1,13 @@
+.footer-cta-inner {
+	min-height: calc(100svh - var(--g-footer-height, 0px));
+
+	&::before,
+	&::after {
+		content: "";
+		flex: 4 1 0;
+	}
+
+	&::after {
+		flex-grow: 1;
+	}
+}

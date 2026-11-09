@@ -255,7 +255,8 @@ Component **Title** (`898bcbcb-c84c-8f6e-630e-1b200698b704`, group 3 - Layout Pa
 
 Structure: `div.g-title > div.w-richtext > h2`. The tag comes from the block type in the rich text toolbar: always set it to **Heading 2** (or 3). Webflow can't put rich text inside a heading tag, so the heading lives inside the wrappers; the divs don't matter for SEO, the `h2` does. In the Designer a Title block that isn't a heading gets a red dashed outline as a reminder (live site unaffected).
 
-- One style only (Rich, Nov 2026: the pattern repeats across the site). Sans Avantt 600 and serif italic both 56px desktop to 32px mobile; tracking -4%. Fluid 393 to 1440:
+- Variants (Rich, Nov 2026): **H2** (base, the repeated section heading) and **Display** (`9c319115-84ab-55ef-c731-74971c6f44cf`, Display type tokens: Avantt 800, 80 to 36px, uppercase; used by the Footer CTA). The rich text block is still Heading 2.
+- H2 is one style only (Rich, Nov 2026: the pattern repeats across the site). Sans Avantt 600 and serif italic both 56px desktop to 32px mobile; tracking -4%. Fluid 393 to 1440:
   - `.g-title` font-size `clamp(2rem, 1.437rem + 2.2923vw, 3.5rem)`, line-height `clamp(2.4rem, 1.9871rem + 1.681vw, 3.5rem)` (100% on desktop, 120% on mobile), letter-spacing -0.04em.
   - `em`: GT Super Text italic 400, same size.
   - `strong` turns lavender at the heading's own weight (used for the dash).
@@ -386,6 +387,17 @@ Structure: `.faq-accordion-inner > .fa-head[data-reveal-group] > Title` + Collec
 - Shared `site/accordion.js` (single + `data-accordion-closable`): all rows start closed (Rich, Nov 2026), one open at a time, clicking the open row closes it, like the old site. Rows reuse the `g-accordion-*` panel/clip/body/toggle classes so the open animation and ARIA come from the Accordion module.
 - Old site behavior (Figma "same functionality as build"), `blocks/faq-accordion.css`: the divider (#4d4d4d) fills lavender left to right when open; hovering a question moves the fill to that row (mouse only); the plus rotates into a lavender minus (the lavender is mixed in through a `--fa-open` 0 to 1 number, so the icon follows the page's theme fade in step with the text instead of trailing it); the answer doesn't fade or move: it stays still and the divider uncovers it as the row opens, like the old site. The divider sits right at the opening edge: the closed-row gap is padding on the question, the space under the answer is inside the panel, and the panel (not `.g-accordion-clip`) clips, because mid-animation the panel box runs up to ~40px taller than its animating row. 0.7s signature; none with reduced motion.
 - Fluid 393 to 1440: padding 120 to 160, title to list 64 to 96, rows 32 to 48 apart, question to divider 32 to 48 (padding on `.fa-toggle`), icon 12 to 16px. Open: question to answer 48 (`.fa-body` top padding 16 to 0 on top of the question padding), lead (20px) to answer 24, answer to divider 64 to 48 (`.fa-body` bottom padding), answer max 46rem.
+
+## Footer CTA
+
+Section (Class `footer-cta`, Theme light, Background transparent, Top and Bottom None, named "Footer CTA", last in `main`, right before the footer) > component **Footer CTA Inner** (`b897f362-152c-00b2-dbf9-fd7d82ef3ffe`, group 4 - Section Partials). Figma `3114:115146` desktop, `3588:78311` mobile. Home 11 (old site `prefooter`).
+
+Structure: `.footer-cta-inner > .fcta-content[data-reveal-group] > (.fcta-ellipse[aria-hidden][data-ignore="true"] > embed > svg path.fcta-ellipse-path) + Title (Display variant) + Button (Black)`.
+
+- Props: Title (rich text: Heading 2, bold the dash for lavender, line break after "move"), CTA Text (default "Become a client"), CTA Link (default /lets-talk).
+- Fills the screen with the footer (Figma note): `blocks/footer-cta.css` gives the inner `min-height: calc(100svh - var(--g-footer-height))`; `Global.observeFooterHeight()` (`site/global.js`) keeps `--g-footer-height` on `html` in sync with the footer (ResizeObserver; the footer lives outside the Barba container). Extra height is split 4:1 above and below the content (`::before` / `::after` flex items), which lands on the Figma spacing at a 961px tall desktop window. Where the content plus the footer is taller than the screen (short desktops, phones), the Figma padding applies instead.
+- Fluid 393 to 1440: padding top 120 to 160, bottom 24 to 48, heading to button 80 to 64. Ellipse box 347 to 802px wide (the -30 deg ellipse, 680 x 427 at desktop), centered on the content and raised 77 to 47px like Figma; it runs past the section bottom on desktop and is clipped there (section `contain: paint`), like the Figma frame. Same gray as the hero ellipse.
+- Motion (old prefooter): heading and button fade up as one reveal group; the ellipse is skipped by the group (`data-ignore`) and draws from a point into the full loop when the section reaches 66% of the screen (`blocks/footer-cta.js`, IntersectionObserver, 1.75s signature, same `ellipseDraw()` values as the hero from `helpers/ellipse.js`). Reduced motion or already scrolled past: drawn, no animation.
 
 ## Hover video
 
