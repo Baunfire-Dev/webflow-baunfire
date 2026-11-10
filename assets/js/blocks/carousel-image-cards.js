@@ -216,17 +216,38 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             onRefresh: render,
         });
 
+        const place = () => {
+            const d = window.scrollY - layout.lock;
+            return layout.hold > 0 && d >= 0 && d <= layout.hold ? d / layout.hold : null;
+        };
+
+        const keep = (progress) => {
+            if (progress !== null) scrollTo(layout.lock + progress * layout.hold);
+        };
+
+        let frame = 0;
+        const quick = () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const progress = place();
+                measure();
+                keep(progress);
+                render(trigger);
+            });
+        };
+
         const onRefreshInit = () => {
-            saved.progress = trigger.isActive ? trigger.progress : null;
+            saved.progress = place();
             measure();
         };
 
         const onRefresh = () => {
-            if (saved.progress === null) return;
-
-            scrollTo(trigger.start + saved.progress * (trigger.end - trigger.start));
+            keep(saved.progress);
             saved.progress = null;
+            render(trigger);
         };
+
+        window.addEventListener('resize', quick, { passive: true, signal: local.signal });
 
         ScrollTrigger.addEventListener('refreshInit', onRefreshInit);
         ScrollTrigger.addEventListener('refresh', onRefresh);
@@ -239,11 +260,27 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             scrollTo(layout.lock + Math.max(0, Math.min(d, layout.hold)));
         }, { signal: local.signal });
 
+        const settle = gsap.delayedCall(0.15, () => ScrollTrigger.refresh()).pause();
+        const size = { main: 0, track: 0 };
+        const observer = new ResizeObserver(() => {
+            const next = { main: main.offsetHeight, track: track.offsetWidth };
+            if (next.main === size.main && next.track === size.track) return;
+            Object.assign(size, next);
+            quick();
+            settle.restart(true);
+        });
+
+        observer.observe(main);
+        observer.observe(track);
+
         ScrollTrigger.refresh();
         render(trigger);
 
         return () => {
             local.abort();
+            observer.disconnect();
+            settle.kill();
+            cancelAnimationFrame(frame);
             ScrollTrigger.removeEventListener('refreshInit', onRefreshInit);
             ScrollTrigger.removeEventListener('refresh', onRefresh);
             trigger.kill();

@@ -48,6 +48,10 @@
 			opacity: 1;
 			transform: none;
 		}
+
+		.cc-card[data-accordion-item] :is([data-accordion-panel], .g-accordion-body) {
+			transition: none;
+		}
 	}
 }
 
