@@ -4,7 +4,7 @@ import { createCardSlider } from '../helpers/card-slider.js';
 const MODE = 'scroll';
 const QUERY = '(min-width: 768px)';
 const SCROLL_QUERY = '(min-width: 992px)';
-const SCROLL = { speed: 1, entry: 3, read: 26, drift: 0.4 };
+const SCROLL = { speed: 0.8, entry: 20, corner: 24, read: 26, drift: 0.4, bottom: 2 };
 const DURATION = 1.5;
 const EASE = 'signature';
 const KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
@@ -149,7 +149,7 @@ export default defineBlock('section.carousel-image-cards', (els) => {
         const pin = main.parentElement.matches('.cc-pin') ? main.parentElement : null;
         if (!pin) return null;
 
-        const layout = { top: 0, lead: 0, hold: 0, corner: 0, shift: 0 };
+        const layout = { top: 0, lock: 0, lead: 0, hold: 0, corner: 0, shift: 0, ramp: 0, edge: 0 };
         const saved = { progress: null };
         const setX = gsap.quickSetter(track, 'x', 'px');
         const setY = gsap.quickSetter(main, 'y', 'px');
@@ -161,15 +161,19 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             const height = main.offsetHeight;
             const rows = viewport.getBoundingClientRect();
             const box = main.getBoundingClientRect();
-            const block = height <= vh ? height : rows.height;
-            const offset = height <= vh ? 0 : rows.top - box.top;
             const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+            const center = (vh - rows.height) / 2 - (rows.top - box.top);
+            const fit = vh - height - SCROLL.bottom * rem;
+            const speed = SCROLL.speed;
 
-            layout.top = Math.round((vh - block) / 2 - offset);
+            layout.top = Math.round(height <= vh ? Math.max(Math.min(center, fit), (vh - height) / 2) : center);
             layout.lead = vh - layout.top;
-            layout.corner = Math.max(1, Math.min(4 * SCROLL.entry * rem / SCROLL.speed, layout.lead, distance() / SCROLL.speed / 2));
-            layout.shift = SCROLL.speed * layout.corner / 4;
-            layout.hold = (distance() + layout.shift) / SCROLL.speed + SCROLL.read * rem;
+            layout.lock = pin.getBoundingClientRect().top + window.scrollY - layout.top;
+            layout.corner = Math.max(1, Math.min(SCROLL.corner * rem, distance() / speed / 2));
+            layout.shift = Math.min(SCROLL.entry * rem, distance() / 2);
+            layout.ramp = (layout.shift + Math.sqrt(layout.shift ** 2 + 2 * layout.shift * layout.corner * speed)) / speed;
+            layout.edge = distance() + layout.shift - speed * (layout.ramp + layout.corner) / 2 + speed * layout.corner;
+            layout.hold = layout.edge / speed + SCROLL.read * rem;
 
             self.style.setProperty('--cc-top', `${layout.top}px`);
             pin.style.height = `${Math.round(height + layout.hold)}px`;
@@ -180,33 +184,33 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             return Math.abs(d) < corner ? (corner - Math.abs(d)) ** 2 / (4 * corner) : 0;
         };
 
-        const slide = (at) => {
-            const { lead, corner, shift } = layout;
-            const d = at - lead;
+        const slide = (d) => {
+            const { corner, shift, ramp, edge } = layout;
+            const speed = SCROLL.speed;
 
-            if (d <= -corner) return shift;
-            if (d < corner) return shift - SCROLL.speed * (d + (corner - d) ** 2 / (4 * corner));
+            if (d <= -ramp) return shift;
+            if (d < corner) return shift - speed * (d + ramp) ** 2 / (2 * (ramp + corner));
 
-            const u = d - (distance() + shift) / SCROLL.speed;
-            if (u <= 0) return shift - SCROLL.speed * d;
+            const u = d - edge / speed;
+            if (u <= 0) return shift - speed * (ramp + corner) / 2 - speed * (d - corner);
 
             const ease = Math.min(u, corner);
             const eased = ease - (1 - SCROLL.drift) * ease * ease / (2 * corner);
             const after = Math.max(0, u - corner) * SCROLL.drift;
-            return -distance() - SCROLL.speed * (eased + after);
+            return -distance() - speed * (eased + after);
         };
 
         const render = (st) => {
-            const at = st.scroll() - st.start;
-            setX(slide(at));
-            setY(bend(at - layout.lead) - bend(at - layout.lead - layout.hold));
+            const d = st.scroll() - layout.lock;
+            setX(slide(d));
+            setY(bend(d) - bend(d - layout.hold));
         };
 
         measure();
 
         const trigger = ScrollTrigger.create({
             trigger: pin,
-            start: 'top bottom',
+            start: () => layout.lock - Math.max(layout.lead, layout.ramp, layout.corner),
             end: 'bottom top',
             onUpdate: render,
             onRefresh: render,
@@ -231,8 +235,8 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             const card = cards.find(item => item.contains(e.target));
             if (!card || !distance()) return;
 
-            const at = layout.lead + (layout.shift + Math.min(card.offsetLeft, distance())) / SCROLL.speed;
-            scrollTo(trigger.start + Math.min(at, layout.lead + layout.hold));
+            const d = layout.corner + (Math.min(card.offsetLeft, distance()) - layout.shift + SCROLL.speed * (layout.ramp + layout.corner) / 2) / SCROLL.speed;
+            scrollTo(layout.lock + Math.max(0, Math.min(d, layout.hold)));
         }, { signal: local.signal });
 
         ScrollTrigger.refresh();
