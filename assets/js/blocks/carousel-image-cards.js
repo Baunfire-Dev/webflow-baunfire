@@ -4,7 +4,7 @@ import { createCardSlider } from '../helpers/card-slider.js';
 const MODE = 'scroll';
 const QUERY = '(min-width: 768px)';
 const SCROLL_QUERY = '(min-width: 992px)';
-const SCROLL = { scrub: true, speed: 1, edge: 3 };
+const SCROLL = { scrub: true, speed: 1, edge: 16 };
 const DURATION = 1.5;
 const EASE = 'signature';
 const KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
@@ -167,29 +167,29 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             layout.tail = layout.top + height;
 
             self.style.setProperty('--cc-top', `${layout.top}px`);
-            pin.style.height = `${Math.round(height + distance() / SCROLL.speed)}px`;
+            pin.style.height = `${Math.round(height + hold())}px`;
         };
+
+        const entry = () => Math.min(distance(), layout.lead * SCROLL.speed / SCROLL.edge);
+        const exit = () => layout.tail * SCROLL.speed / SCROLL.edge;
+        const hold = () => (distance() - entry()) / SCROLL.speed;
 
         measure();
 
-        const entry = () => layout.lead * SCROLL.speed / SCROLL.edge;
-        const exit = () => layout.tail * SCROLL.speed / SCROLL.edge;
-
         const ease = (progress) => {
-            const hold = distance() / SCROLL.speed;
-            const total = layout.lead + hold + layout.tail;
-            const travel = entry() + distance() + exit();
+            const total = layout.lead + hold() + layout.tail;
+            const travel = distance() + exit();
             const at = progress * total;
 
             if (at < layout.lead) return entry() * (at / layout.lead) ** SCROLL.edge / travel;
-            if (at < layout.lead + hold) return (entry() + (at - layout.lead) * SCROLL.speed) / travel;
+            if (at < layout.lead + hold()) return (entry() + (at - layout.lead) * SCROLL.speed) / travel;
 
-            const out = (at - layout.lead - hold) / layout.tail;
-            return (entry() + distance() + exit() * (1 - (1 - out) ** SCROLL.edge)) / travel;
+            const out = (at - layout.lead - hold()) / layout.tail;
+            return (distance() + exit() * (1 - (1 - out) ** SCROLL.edge)) / travel;
         };
 
         const tween = gsap.fromTo(track, {
-            x: entry,
+            x: 0,
         }, {
             x: () => -distance() - exit(),
             ease,
@@ -224,7 +224,7 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             const st = tween.scrollTrigger;
             if (!card || !distance()) return;
 
-            scrollTo(st.start + layout.lead + Math.min(card.offsetLeft, distance()) / SCROLL.speed);
+            scrollTo(st.start + layout.lead + Math.max(0, Math.min(card.offsetLeft, distance()) - entry()) / SCROLL.speed);
         }, { signal: local.signal });
 
         ScrollTrigger.refresh();
