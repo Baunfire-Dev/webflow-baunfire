@@ -4,7 +4,7 @@ import { createCardSlider } from '../helpers/card-slider.js';
 const MODE = 'scroll';
 const QUERY = '(min-width: 768px)';
 const SCROLL_QUERY = '(min-width: 992px)';
-const SCROLL = { speed: 0.8, entry: 20, corner: 10, read: 26, drift: 0.4, bottom: 2 };
+const SCROLL = { speed: 0.8, entry: 20, corner: 10, read: 26, drift: 0.4, bottom: 2, top: 5.5 };
 const DURATION = 1.5;
 const EASE = 'signature';
 const KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
@@ -166,7 +166,7 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             const fit = vh - height - SCROLL.bottom * rem;
             const speed = SCROLL.speed;
 
-            layout.top = Math.round(height <= vh ? Math.max(Math.min(center, fit), (vh - height) / 2) : center);
+            layout.top = Math.round(Math.min(center, Math.max(fit, SCROLL.top * rem)));
             layout.lead = vh - layout.top;
             layout.lock = pin.getBoundingClientRect().top + window.scrollY - layout.top;
             layout.corner = Math.max(1, Math.min(SCROLL.corner * rem, distance() / speed / 2));
