@@ -2,3 +2,8 @@
 	padding: 0.05em;
 	margin: -0.05em;
 }
+
+.g-reveal-word-mask,
+.g-reveal-word {
+	text-indent: 0;
+}

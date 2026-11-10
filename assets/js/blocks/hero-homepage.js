@@ -1,11 +1,11 @@
 import { defineBlock } from '../app/baunfire.js';
 import { setupReel } from '../helpers/reel.js';
 import { ellipseDraw } from '../helpers/ellipse.js';
+import { onIntro, introAt } from '../helpers/intro.js';
 
 export default defineBlock('section.hero-homepage', (els, baunfire) => {
     const ELLIPSE = { start: -6, duration: 1.75, ease: 'signature', offset: 1 };
     const REEL = { distance: '4rem', duration: 1.5, ease: 'expo.out', offset: 0.4325 };
-    const FALLBACK = 4000;
     const HIDDEN = 'opacity,visibility,transform';
 
     const DRAW = ellipseDraw(ELLIPSE.start);
@@ -43,32 +43,19 @@ export default defineBlock('section.hero-homepage', (els, baunfire) => {
         if (path) gsap.set(path, { drawSVG: DRAW.from });
         if (reel) gsap.set(reel, { y: REEL.distance, autoAlpha: 0 });
 
-        const timer = setTimeout(() => showAll(path, reel), FALLBACK);
-
-        const onIntro = ({ detail }) => {
-            if (detail.container && !detail.container.contains(self)) return;
-
-            clearTimeout(timer);
-            addToIntro(detail.tl, path, reel);
-        };
-
-        document.addEventListener('baunfire:intro', onIntro);
-
-        cleanups.push(() => {
-            clearTimeout(timer);
-            document.removeEventListener('baunfire:intro', onIntro);
-        });
+        cleanups.push(onIntro(self, {
+            add: (tl) => addToIntro(tl, path, reel),
+            show: () => showAll(path, reel)
+        }));
     };
 
     const addToIntro = (tl, path, reel) => {
-        const at = (offset) => Math.max(0, tl.labels.afterHeading - offset);
-
         if (path) {
             tl.to(path, {
                 drawSVG: DRAW.to,
                 duration: ELLIPSE.duration,
                 ease: ELLIPSE.ease
-            }, at(ELLIPSE.offset));
+            }, introAt(tl, ELLIPSE.offset));
         }
 
         if (reel) {
@@ -78,7 +65,7 @@ export default defineBlock('section.hero-homepage', (els, baunfire) => {
                 duration: REEL.duration,
                 ease: REEL.ease,
                 clearProps: HIDDEN
-            }, at(REEL.offset));
+            }, introAt(tl, REEL.offset));
         }
     };
 

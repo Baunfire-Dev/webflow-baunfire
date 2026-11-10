@@ -1,0 +1,23 @@
+@media (min-width: 992px) {
+	section.images-marquee {
+		margin-top: calc(-1 * min(25svh, 15rem) - clamp(2.625rem, 2.1089rem + 2.1012vw, 4rem));
+	}
+}
+
+.images-marquee-inner {
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+
+	.im-img {
+		-webkit-user-drag: none;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		cursor: grab;
+
+		&:active {
+			cursor: grabbing;
+		}
+	}
+}
