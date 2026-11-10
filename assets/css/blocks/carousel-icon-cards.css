@@ -62,8 +62,8 @@
 		}
 	}
 
-	&[data-carousel-static] .cic-controls {
-		display: none;
+	&[data-carousel-scrollable] .cic-controls {
+		display: flex;
 	}
 
 	@media (hover: hover) and (pointer: fine) {

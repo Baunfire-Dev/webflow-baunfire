@@ -52,7 +52,7 @@ export default defineBlock('section.carousel-icon-cards', (els) => {
 
             if (rebuild) buildDots();
 
-            self.toggleAttribute('data-carousel-static', !active);
+            self.toggleAttribute('data-carousel-scrollable', active);
             if (prev) prev.disabled = state.current <= 0;
             if (next) next.disabled = state.current >= stops.length - 1;
             state.dots.forEach((dot, i) => dot.setAttribute('aria-current', i === state.current ? 'true' : 'false'));
@@ -66,7 +66,7 @@ export default defineBlock('section.carousel-icon-cards', (els) => {
         cleanups.push(() => {
             local.abort();
             slider.destroy();
-            self.removeAttribute('data-carousel-static');
+            self.removeAttribute('data-carousel-scrollable');
         });
     };
 
