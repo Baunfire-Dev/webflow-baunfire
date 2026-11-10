@@ -43,6 +43,23 @@
 	}
 }
 
+@media (min-width: 992px) {
+	.carousel-image-cards[data-carousel-scroll] {
+		.cc-tabs {
+			display: none;
+		}
+
+		.cc-main {
+			position: sticky;
+			top: var(--cc-top, 0px);
+		}
+
+		[data-carousel-track] {
+			will-change: transform;
+		}
+	}
+}
+
 @media (max-width: 767px) {
 	.carousel-image-cards {
 		[data-carousel-track] {
