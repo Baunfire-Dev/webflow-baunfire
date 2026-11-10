@@ -4,7 +4,7 @@ import { createCardSlider } from '../helpers/card-slider.js';
 const MODE = 'scroll';
 const QUERY = '(min-width: 768px)';
 const SCROLL_QUERY = '(min-width: 992px)';
-const SCROLL = { speed: 0.8, entry: 20, corner: 24, read: 26, drift: 0.4, bottom: 2 };
+const SCROLL = { speed: 0.8, entry: 20, corner: 10, read: 26, drift: 0.4, bottom: 2 };
 const DURATION = 1.5;
 const EASE = 'signature';
 const KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
@@ -216,38 +216,17 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             onRefresh: render,
         });
 
-        const place = () => {
-            const d = window.scrollY - layout.lock;
-            return layout.hold > 0 && d >= 0 && d <= layout.hold ? d / layout.hold : null;
-        };
-
-        const keep = (progress) => {
-            if (progress !== null) scrollTo(layout.lock + progress * layout.hold);
-        };
-
-        let frame = 0;
-        const quick = () => {
-            cancelAnimationFrame(frame);
-            frame = requestAnimationFrame(() => {
-                const progress = place();
-                measure();
-                keep(progress);
-                render(trigger);
-            });
-        };
-
         const onRefreshInit = () => {
-            saved.progress = place();
+            saved.progress = trigger.isActive ? trigger.progress : null;
             measure();
         };
 
         const onRefresh = () => {
-            keep(saved.progress);
-            saved.progress = null;
-            render(trigger);
-        };
+            if (saved.progress === null) return;
 
-        window.addEventListener('resize', quick, { passive: true, signal: local.signal });
+            scrollTo(trigger.start + saved.progress * (trigger.end - trigger.start));
+            saved.progress = null;
+        };
 
         ScrollTrigger.addEventListener('refreshInit', onRefreshInit);
         ScrollTrigger.addEventListener('refresh', onRefresh);
@@ -266,7 +245,6 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             const next = { main: main.offsetHeight, track: track.offsetWidth };
             if (next.main === size.main && next.track === size.track) return;
             Object.assign(size, next);
-            quick();
             settle.restart(true);
         });
 
@@ -280,7 +258,6 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             local.abort();
             observer.disconnect();
             settle.kill();
-            cancelAnimationFrame(frame);
             ScrollTrigger.removeEventListener('refreshInit', onRefreshInit);
             ScrollTrigger.removeEventListener('refresh', onRefresh);
             trigger.kill();
