@@ -45,10 +45,7 @@ export const Accordion = {
 
             if (!items.length) return null;
 
-            const opened = items.filter(item => item.el.dataset.accordionOpen === 'true');
-            const start = single ? opened.slice(0, 1) : opened;
-
-            items.forEach(item => setState(item, start.includes(item)));
+            items.forEach(item => setState(item, false));
             const frame = requestAnimationFrame(() => self.toggleAttribute('data-accordion-ready', true));
 
             items.forEach(item => {
