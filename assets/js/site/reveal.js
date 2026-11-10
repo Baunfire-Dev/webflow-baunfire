@@ -87,7 +87,8 @@ export const Reveal = {
         if (window.__reduceMotion?.matches) return;
 
         const ctx = baunfire.ctx;
-        const all = [...els];
+        const shared = [...document.querySelectorAll(Reveal.selector)].filter((el) => !container.contains(el));
+        const all = [...els, ...shared];
         const groups = new Map(all.filter((el) => el.hasAttribute('data-reveal-group')).map((el) => [el, groupItems(el)]));
         const texts = all.filter((el) => el.hasAttribute('data-reveal') && !el.closest('[data-reveal-group]'));
 

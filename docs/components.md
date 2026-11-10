@@ -90,7 +90,7 @@ Webflow component `Footer` (`20254705-98ce-8072-7ebf-f4333056552f`). Layout and 
 
 ```
 footer.g-footer
-  .g-container > .g-footer-inner          desktop: row, space-between, 64 top / 32 bottom. 991px and below: column-reverse, gap 64, 32 / 32
+  .g-container > .g-footer-inner[data-reveal-group]   desktop: row, space-between, 64 top / 32 bottom. 991px and below: column-reverse, gap 64, 32 / 32
     .g-footer-brand                       desktop: min-height 16rem, logo top, legal bottom. 991px and below: mark, then legal, gap 24
       a.g-footer-logo [data-hover-logo]   full logo (same SVG as the header), 150px wide, hidden at 991px and below
       .g-footer-mark [aria-hidden]        brand mark, 25px, shown at 991px and below only; line-height 0 so the embed's line box doesn't add height
@@ -193,7 +193,7 @@ Text, `data-reveal`:
 - `words`: heading words slide up from a mask (0.8s, stagger 0.034s).
 - `lines`: lines fade up half a line (1.25s, stagger 0.068s).
 - `fade`: fades up 1em (1.5s, stagger 0.125s between fade elements).
-- Above the fold, they play together as the page intro once fonts are ready: display and words at 0.15s on first load (as the loading cover lifts) and 0.1s after a page change (the page mounts 0.4s into the transition, so the heading starts as the new page fades in, same moment as the old site), lines and fades overlapping after them (old site's order). Below the fold, each plays on its own when it scrolls 25% into the screen.
+- Above the fold, they play together as the page intro once fonts are ready: display and words at 0.15s on first load (as the loading cover lifts) and 0.1s after a page change (the page mounts 0.4s into the transition, so the heading starts as the new page fades in, same moment as the old site), lines and fades overlapping after them (old site's order). Below the fold, each plays on its own when it scrolls 25% into the screen. Reveals outside the page container (the footer, which stays across page changes) are picked up on every page mount too, so they play again on each page like the old site.
 
 Groups, `data-reveal-group` on a wrapper: its direct children fade up 4em one after another (1.5s, 100ms apart) when the wrapper reaches 75% of the screen.
 - Options on the wrapper: `data-stagger` (ms), `data-distance` (e.g. `2em`), `data-start` (percent of the screen, e.g. `80%`; the old `top 80%` format also works).
