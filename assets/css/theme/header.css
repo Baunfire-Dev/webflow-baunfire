@@ -72,6 +72,18 @@
 	}
 
 	@media (min-width: 992px) {
+		&-links {
+			transition: background-color var(--g-header-fade), opacity var(--g-header-ease) 0.0667s;
+		}
+
+		&[data-navigation-status="not-active"][data-scrolling-started="true"][data-scrolling-direction="down"] .g-header-panel {
+			opacity: 1;
+		}
+
+		&[data-navigation-status="not-active"][data-scrolling-started="true"][data-scrolling-direction="down"] .g-header-links {
+			@apply opacity-0;
+		}
+
 		&[data-scrolling-started="true"] .g-header-links {
 			background-color: rgba(234, 233, 232, 0.8);
 		}

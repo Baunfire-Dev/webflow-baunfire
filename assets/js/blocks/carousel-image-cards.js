@@ -1,4 +1,5 @@
 import { defineBlock } from '../app/baunfire.js';
+import { createCardSlider } from '../helpers/card-slider.js';
 
 const QUERY = '(min-width: 768px)';
 const DURATION = 1.5;
@@ -65,99 +66,24 @@ export default defineBlock('section.carousel-image-cards', (els) => {
     const handleSlider = (viewport, track, cards, tabs) => {
         const local = new AbortController();
         const opts = { signal: local.signal };
-        let snaps = [];
-        let minX = 0;
-        let index = 0;
 
-        const measure = () => {
-            minX = Math.min(0, viewport.parentElement.clientWidth - track.offsetWidth);
-            snaps = cards.map(card => Math.max(minX, -card.offsetLeft));
-        };
-
-        const closest = (x) => snaps.reduce((best, snap, i) => (Math.abs(snap - x) < Math.abs(snaps[best] - x) ? i : best), 0);
-
-        const setActive = (i) => {
-            index = i;
-            tabs.forEach((tab, j) => tab.toggleAttribute('data-active', j === i));
-        };
-
-        measure();
-
-        const draggable = Draggable.create(track, {
-            type: 'x',
-            inertia: true,
-            bounds: { minX, maxX: 0 },
-            edgeResistance: 0.75,
-            dragResistance: 0.05,
-            throwResistance: 2000,
-            maxDuration: 0.6,
-            minDuration: 0.2,
-            zIndexBoost: false,
-            snap: { x: value => snaps[closest(value)] },
-            onDragStart() { zoom(true); },
-            onRelease() { zoom(false); },
-            onDrag() { setActive(closest(this.x)); },
-            onThrowUpdate() { setActive(closest(this.x)); },
-        })[0];
-
-        const zoom = (on) => {
-            if (window.__reduceMotion?.matches) return;
-            if (on) {
-                const rect = viewport.getBoundingClientRect();
-                gsap.set(viewport, { transformOrigin: `${window.innerWidth / 2 - rect.left}px 50%` });
-            }
-            gsap.to(viewport, {
-                scale: on ? ZOOM.scale : 1,
-                duration: on ? ZOOM.in : ZOOM.out,
-                ease: EASE,
-                overwrite: true,
-            });
-        };
-
-        const goTo = (i) => {
-            setActive(i);
-            draggable.tween?.kill();
-            gsap.to(track, {
-                x: snaps[i],
-                duration: window.__reduceMotion?.matches ? 0 : DURATION,
-                ease: EASE,
-                overwrite: true,
-                onUpdate: () => draggable.update(),
-            });
-        };
-
-        const refresh = () => {
-            measure();
-            draggable.applyBounds({ minX, maxX: 0 });
-            if (minX < 0) draggable.enable();
-            else draggable.disable();
-            gsap.set(track, { x: snaps[index] });
-            draggable.update();
-        };
+        const slider = createCardSlider({
+            viewport,
+            track,
+            cards,
+            jump: { duration: DURATION, ease: EASE },
+            zoom: { ...ZOOM, ease: EASE },
+            onChange: (i) => tabs.forEach((tab, j) => tab.toggleAttribute('data-active', j === i)),
+        });
 
         tabs.forEach((tab, i) => {
-            tab.addEventListener('click', () => goTo(i), opts);
+            tab.addEventListener('click', () => slider.goTo(i), opts);
             tab.addEventListener('keydown', (e) => handleKeys(e, tabs, i), opts);
         });
 
-        track.addEventListener('focusin', (e) => {
-            const i = cards.findIndex(card => card.contains(e.target));
-            if (i > -1 && i !== index) goTo(i);
-        }, opts);
-
-        const observer = new ResizeObserver(refresh);
-        observer.observe(viewport);
-
-        setActive(0);
-        refresh();
-
         return () => {
             local.abort();
-            observer.disconnect();
-            draggable.kill();
-            gsap.killTweensOf([track, viewport]);
-            gsap.set(track, { clearProps: 'transform' });
-            gsap.set(viewport, { clearProps: 'transform,transformOrigin' });
+            slider.destroy();
             tabs.forEach(tab => tab.removeAttribute('data-active'));
         };
     };

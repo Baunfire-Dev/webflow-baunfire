@@ -53,6 +53,7 @@ Built (details in `components.md`):
 - Global shell: header (desktop + Nov 2026 mobile menu), footer, Lenis, section themes with a per-page start theme (Header Theme prop), Barba transitions, background gradients, cursor (text only), reveals, parallax.
 - About 1, Secondary hero: component Secondary Hero Inner in a Section (Class `secondary-hero`, light, lavender, Top and Bottom None), block `secondary-hero.js`; built like the old About header (100svh, indented line 2, ellipse).
 - About 2, Images marquee: Images Marquee Inner + Images Marquee Item in a Section (No container, Class `images-marquee`, light, lavender, Top and Bottom None), block `images-marquee.js` + `images-marquee.css`. Placeholder photos for now; the Figma photos need uploading.
+- About, Carousel icon cards: Carousel Icon Cards Inner + Carousel Icon Card in a Section (Class `carousel-icon-cards`, light, lavender, Top and Bottom None), block `carousel-icon-cards.js` + `.css` on the shared `helpers/card-slider.js`. Icons need uploading (Rich).
 - Home 1, Hero homepage: Webflow component Hero Homepage Inner in a Section (Class `hero-homepage`, Theme light, Background lavender), block `hero-homepage.js`, reusable Reel (`helpers/reel.js`, `css/theme/reel.css`). Rich set `ELLIPSE.start` to -6.
 - The sand behind the nav and at the top of the hero is the top gradient (`.g-gradient.is-top`): solid sand behind the nav, fading to clear like Figma; shows on light pages until the first 50px of scroll (`gradients.css`).
 
