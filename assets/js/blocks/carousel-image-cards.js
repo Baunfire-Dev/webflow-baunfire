@@ -8,7 +8,7 @@ const KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
 
 let uid = 0;
 
-export default defineBlock('section.carousel-cards', (els) => {
+export default defineBlock('section.carousel-image-cards', (els) => {
     const controller = new AbortController();
     const { signal } = controller;
     const stops = [];

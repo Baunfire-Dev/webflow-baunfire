@@ -1,4 +1,4 @@
-.carousel-cards {
+.carousel-image-cards {
 	overflow-x: clip;
 
 	.cc-card:nth-child(3n + 2) .cc-media {
@@ -11,7 +11,7 @@
 }
 
 @media (min-width: 768px) {
-	.carousel-cards {
+	.carousel-image-cards {
 		[data-carousel-track] {
 			display: flex;
 			align-items: flex-start;
@@ -44,7 +44,7 @@
 }
 
 @media (max-width: 767px) {
-	.carousel-cards {
+	.carousel-image-cards {
 		[data-carousel-track] {
 			display: flex;
 			flex-direction: column;
