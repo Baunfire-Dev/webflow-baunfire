@@ -15,21 +15,29 @@
 		[data-carousel-track] {
 			display: flex;
 			align-items: flex-start;
-			gap: 1.5rem;
+			gap: 2.5rem;
 			width: max-content;
 			user-select: none;
 		}
 
 		.cc-card {
-			width: 32.4375rem;
+			width: 27.125rem;
 
 			&:nth-child(3n + 2) {
-				width: 25.6875rem;
+				width: 21.4375rem;
 			}
 
 			&:nth-child(3n) {
-				width: 32rem;
+				width: 26.75rem;
 			}
+		}
+
+		.cc-card:nth-child(3n + 2) .cc-media {
+			aspect-ratio: 343 / 420;
+		}
+
+		.cc-card:nth-child(3n) .cc-media {
+			aspect-ratio: 428 / 343;
 		}
 
 		.cc-card[data-accordion-item] [data-accordion-panel] {
