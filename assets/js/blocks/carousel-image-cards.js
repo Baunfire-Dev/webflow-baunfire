@@ -33,10 +33,42 @@ export default defineBlock('section.carousel-image-cards', (els) => {
         const scrollMedia = window.matchMedia(SCROLL_QUERY);
         const scroll = MODE === 'scroll';
         let stop = null;
+        let anchor = null;
+        let last = null;
+        let resized = null;
+        let settle = null;
 
         self.toggleAttribute('data-carousel-scroll', scroll);
 
+        const position = () => {
+            const box = viewport.parentElement.getBoundingClientRect();
+            return box.bottom > 0 && box.top < window.innerHeight ? box.top : null;
+        };
+
+        const remember = () => {
+            if (!settle) last = position();
+        };
+
+        const restore = () => {
+            if (anchor === null) return remember();
+            scrollTo(viewport.parentElement.getBoundingClientRect().top + window.scrollY - anchor);
+            anchor = null;
+            remember();
+        };
+
+        const onResize = () => {
+            if (!settle) resized = last;
+            clearTimeout(settle);
+            settle = setTimeout(() => {
+                settle = null;
+                resized = null;
+                remember();
+            }, 1000);
+        };
+
         const update = () => {
+            anchor = settle ? resized : position();
+
             stop?.();
             stop = scroll && scrollMedia.matches ? handleScroll(self, viewport, track, cards) ?? handleSlider(viewport, track, cards, tabs)
                 : media.matches ? handleSlider(viewport, track, cards, tabs)
@@ -44,12 +76,24 @@ export default defineBlock('section.carousel-image-cards', (els) => {
         };
 
         update();
+        anchor = null;
         media.addEventListener('change', update, { signal });
         scrollMedia.addEventListener('change', update, { signal });
+        ScrollTrigger.addEventListener('refresh', restore);
+        window.addEventListener('resize', onResize, { capture: true, signal });
+        window.addEventListener('scroll', remember, { passive: true, signal });
+        remember();
         stops.push(() => {
+            clearTimeout(settle);
+            ScrollTrigger.removeEventListener('refresh', restore);
             stop?.();
             self.removeAttribute('data-carousel-scroll');
         });
+    };
+
+    const scrollTo = (y) => {
+        if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
+        else window.scrollTo(0, y);
     };
 
     const handleTabs = (list, cards) => {
@@ -106,6 +150,7 @@ export default defineBlock('section.carousel-image-cards', (els) => {
         if (!pin) return null;
 
         const layout = { top: 0, lead: 0, tail: 0 };
+        const saved = { progress: null };
 
         const distance = () => Math.max(0, track.offsetWidth - main.clientWidth);
 
@@ -138,24 +183,40 @@ export default defineBlock('section.carousel-image-cards', (els) => {
                 end: 'bottom top',
                 scrub: SCROLL.scrub,
                 invalidateOnRefresh: true,
-                onRefreshInit: measure,
             },
         });
+
+        const onRefreshInit = () => {
+            const st = tween.scrollTrigger;
+            saved.progress = st?.isActive ? st.progress : null;
+            measure();
+        };
+
+        const onRefresh = () => {
+            const st = tween.scrollTrigger;
+            if (saved.progress === null || !st) return;
+
+            scrollTo(st.start + saved.progress * (st.end - st.start));
+            saved.progress = null;
+        };
+
+        ScrollTrigger.addEventListener('refreshInit', onRefreshInit);
+        ScrollTrigger.addEventListener('refresh', onRefresh);
 
         track.addEventListener('focusin', (e) => {
             const card = cards.find(item => item.contains(e.target));
             const st = tween.scrollTrigger;
             if (!card || !distance()) return;
 
-            const target = st.start + layout.lead + Math.min(card.offsetLeft, distance()) / SCROLL.speed;
-            if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true });
-            else window.scrollTo(0, target);
+            scrollTo(st.start + layout.lead + Math.min(card.offsetLeft, distance()) / SCROLL.speed);
         }, { signal: local.signal });
 
         ScrollTrigger.refresh();
 
         return () => {
             local.abort();
+            ScrollTrigger.removeEventListener('refreshInit', onRefreshInit);
+            ScrollTrigger.removeEventListener('refresh', onRefresh);
             tween.scrollTrigger?.kill();
             tween.kill();
             pin.style.removeProperty('height');
