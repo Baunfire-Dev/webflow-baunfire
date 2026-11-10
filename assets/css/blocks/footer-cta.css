@@ -1,5 +1,5 @@
 .footer-cta-inner {
-	min-height: calc(100svh - var(--g-footer-height, 0px));
+	min-height: min(calc(100svh - var(--g-footer-height, 0px)), 45rem);
 
 	&::before,
 	&::after {
