@@ -162,6 +162,7 @@ Component **Background Gradients**, placed first in the body on every page (outs
 Structure: `div.g-gradients > div.g-gradients-layers > div.g-gradient[data-gradient=...]` x5 (`lavender`, `skyblue`, `limegreen`, `cream`, `cream-reversed`), plus `div.g-gradient.is-top[data-gradient=top]` directly in `.g-gradients`. Colors, height (bottom; `clamp(25rem, 15.6173rem + 38.2044vw, 75%)`: 400px at 393 like the Figma mobile frames, growing with width, capped at 75% of the screen, so desktop is unchanged), mask fade and the flipped `cream-reversed` (top) are Webflow classes and combos.
 
 Behavior (`assets/css/theme/gradients.css`, matched to the old site), all 0.7s neutral fades:
+- Grain against banding (Rich, Nov 2026): `.g-gradients-layers::after` lays a 64px random noise tile (embedded PNG, about 4KB) over the colored gradients at 3% opacity. It breaks up the visible lines (banding) in the dark purple gradient: tested, the widest flat stripe went from 18px to 3px, the overall color is unchanged and each pixel moves about 2 of 255 shades. It dims and hides with the layers, so transparent pages get none. The sand top gradient sits outside the layers and has no grain. A smoother fade (more mask stops) didn't measurably help and flattening the layers made it worse.
 - The gradient matching `body[data-bg-nav]` fades to full; the rest stay at 0.
 - Layers sit at 0.7 opacity; 0.5 on limegreen, 1 on cream / cream-reversed, 0 on transparent.
 - Lavender on a dark section drops to 0.6.
