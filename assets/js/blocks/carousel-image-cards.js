@@ -4,7 +4,7 @@ import { createCardSlider } from '../helpers/card-slider.js';
 const MODE = 'scroll';
 const QUERY = '(min-width: 768px)';
 const SCROLL_QUERY = '(min-width: 992px)';
-const SCROLL = { speed: 1, entry: 6, read: 32, drift: 0.2 };
+const SCROLL = { speed: 1, entry: 2, read: 26, drift: 0.4 };
 const DURATION = 1.5;
 const EASE = 'signature';
 const KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
