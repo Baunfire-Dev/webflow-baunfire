@@ -66,6 +66,7 @@ Writing rules: short and plain, no em dashes, rem for every size, end every deli
 - Intro motion above the fold: listen for `baunfire:intro` and add tweens to `detail.tl` at offsets from `tl.labels.afterHeading`, with a fallback timer.
 - Reusable functions go in `assets/js/helpers/`; shared partial CSS in `assets/css/theme/` (imported in `tailwind.css`); `assets/css/blocks/<block-name>.css` only for one section. Bare nested CSS, no `@layer`, rem, hover rules inside `(hover: hover) and (pointer: fine)`.
 - Eases from motion.json (`signature`, `neutral`, `respond`, ...). Respect `window.__reduceMotion`.
+- Scroll-locked sections: CSS sticky in a tall wrapper, never ScrollTrigger `pin`, and the scrubbed range starts before the lock and ends after it, so the motion carries through (`docs/old-site-audit.md` > Scroll-driven sections).
 - Build in the device shell:
   - CSS: `npx tailwindcss -i assets/css/theme/tailwind.css -o assets/css/bundles/styles.css --postcss --minify`
   - JS (node_modules hold the Windows esbuild): `ESBUILD_BINARY_PATH=$HOME/esb/node_modules/@esbuild/linux-x64/bin/esbuild node build/compile-scripts.js` (install `@esbuild/linux-x64` into `$HOME/esb` first if missing).

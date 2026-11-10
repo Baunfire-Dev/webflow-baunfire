@@ -75,6 +75,19 @@ CMS templates: Case Studies, Services, Media, Quotes, Case Categories, Client Lo
 | --animation-default-out | 0.7s cubic-default-out | |
 | --animation-ease | 0.7s cubic-ease | |
 
+## Scroll-driven sections (pinning feel)
+
+The old site never uses ScrollTrigger `pin`. Its scroll sections (Home services scroll, Services process scroll, About ethos scroll) all use the same recipe, measured live (Nov 2026):
+
+- Markup: a tall `__content` (Home services: 3801px, 3x the screen) holding a `__sticky` child (`position: sticky; top: 0`, one screen tall). The browser does the locking natively, so there's no fixed/pin-spacer swap and no one-frame jump.
+- One ScrollTrigger on `__content`, `start: "top center"`, `end: "bottom center"`, `scrub: true` (Lenis lerp 0.165 gives the smoothing). The motion range is longer than the lock: it starts half a screen before the sticky engages and ends half a screen after it lets go. About 17% of the motion happens on the way in and 17% on the way out.
+- Why it doesn't feel like a pin: something is already moving when the page stops, and still moving when it starts again. The eye follows that motion, so the hand-off from vertical scroll to the effect is never a full stop. A pin whose effect starts exactly at the lock (page stops, then the effect starts from zero) reads as "stuck".
+- Measured on the carousel (same wheel input): ScrollTrigger pin with the range equal to the lock had a 2857 px/s frame-to-frame velocity jump at the lock (vertical to zero, horizontal from zero). The sticky + lead-in version peaked at 1107 px/s, with cards moving diagonally in and out of the lock.
+
+Rule for V2: scroll-locked sections use CSS sticky inside a tall wrapper, and the scrubbed range starts before the lock and ends after it, linear (`ease: 'none'`), `scrub: true`. Learned on the carousel (Rich, Nov 2026):
+- Keep it moving the whole time it's on screen (range from entering at the bottom to leaving at the top). Any stretch where it's visible but still reads as stuck, scrolling down or back up.
+- The motion before and after the lock is extra, not taken from the content: content must be fully readable while locked (first item in place when it locks, last item in place when it unlocks).
+
 ## Button hover (style.css)
 
 Markup: `.btn > .btn__inner > [arrow, text, arrow]`, inner has `overflow: hidden`.

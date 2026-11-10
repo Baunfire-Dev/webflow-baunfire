@@ -4,10 +4,9 @@ import { createCardSlider } from '../helpers/card-slider.js';
 const MODE = 'scroll';
 const QUERY = '(min-width: 768px)';
 const SCROLL_QUERY = '(min-width: 992px)';
-const SCROLL = { scrub: true, lead: 0.5, hold: 0.4 };
+const SCROLL = { scrub: true, speed: 1 };
 const DURATION = 1.5;
 const EASE = 'signature';
-const ZOOM = { scale: 0.95, in: 0.6, out: 0.9 };
 const KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
 
 let uid = 0;
@@ -85,7 +84,6 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             track,
             cards,
             jump: { duration: DURATION, ease: EASE },
-            zoom: { ...ZOOM, ease: EASE },
             onChange: (i) => tabs.forEach((tab, j) => tab.toggleAttribute('data-active', j === i)),
         });
 
@@ -118,27 +116,26 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             const box = main.getBoundingClientRect();
             const block = height <= vh ? height : rows.height;
             const offset = height <= vh ? 0 : rows.top - box.top;
-            const travel = distance();
 
             layout.top = Math.round((vh - block) / 2 - offset);
-            layout.lead = Math.round(Math.min(vh - layout.top, vh * SCROLL.lead));
-            layout.tail = Math.round(vh * SCROLL.lead);
+            layout.lead = vh - layout.top;
+            layout.tail = layout.top + height;
 
-            const hold = Math.max(travel * SCROLL.hold, travel - layout.lead - layout.tail);
             self.style.setProperty('--cc-top', `${layout.top}px`);
-            pin.style.height = `${Math.round(height + hold)}px`;
+            pin.style.height = `${Math.round(height + distance() / SCROLL.speed)}px`;
         };
 
-        gsap.set(track, { x: 0 });
         measure();
 
-        const tween = gsap.to(track, {
-            x: () => -distance(),
+        const tween = gsap.fromTo(track, {
+            x: () => layout.lead * SCROLL.speed,
+        }, {
+            x: () => -distance() - layout.tail * SCROLL.speed,
             ease: 'none',
             scrollTrigger: {
                 trigger: pin,
-                start: () => `top ${layout.top + layout.lead}px`,
-                end: () => `bottom ${layout.top + main.offsetHeight - layout.tail}px`,
+                start: 'top bottom',
+                end: 'bottom top',
                 scrub: SCROLL.scrub,
                 invalidateOnRefresh: true,
                 onRefreshInit: measure,
@@ -150,7 +147,7 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             const st = tween.scrollTrigger;
             if (!card || !distance()) return;
 
-            const target = st.start + Math.min(1, card.offsetLeft / distance()) * (st.end - st.start);
+            const target = st.start + layout.lead + Math.min(card.offsetLeft, distance()) / SCROLL.speed;
             if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true });
             else window.scrollTo(0, target);
         }, { signal: local.signal });
