@@ -3,7 +3,7 @@ import { createCardSlider } from '../helpers/card-slider.js';
 
 const QUERY = '(min-width: 768px)';
 const DURATION = 1.5;
-const EASE = 'expo.out';
+const EASE = 'signature';
 const ZOOM = { scale: 0.95, in: 0.6, out: 0.9 };
 const KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
 

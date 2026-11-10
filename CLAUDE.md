@@ -26,6 +26,8 @@ Then read `docs/README.md` and `docs/rebuild-plan.md` > Current state. Everythin
 
 These apply to everyone working in this repo, whether a developer or Claude.
 
+**GSAP defaults match the old site:** `gsap.defaults({ ease: 'signature', duration: 0.7 })` in `app/vendor.js` (the old site's `osmo` ease and 0.7s). Old code that names no ease or duration relies on this.
+
 **Drop all comments.** No explanatory comments, no section banners, no JSDoc — in JS, CSS, or config. Write the code bare and explain reasoning in chat instead. Leave existing comments alone unless asked to touch them.
 
 **Build layout with template literals, not `createElement`.** Small functions that each return an HTML string, composed with `.map().join('')`, then one `insertAdjacentHTML`. Not append chains.
