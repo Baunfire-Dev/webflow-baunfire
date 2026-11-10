@@ -38,8 +38,6 @@ export const Accordion = {
             parent?.addEventListener('abort', () => local.abort());
 
             const single = self.dataset.accordion === 'single';
-            const closable = self.hasAttribute('data-accordion-closable');
-            const locked = single && !closable;
             const items = [...self.querySelectorAll('[data-accordion-item]')]
                 .filter(item => item.closest('[data-accordion]') === self)
                 .map(setupItem)
@@ -48,17 +46,16 @@ export const Accordion = {
             if (!items.length) return null;
 
             const opened = items.filter(item => item.el.dataset.accordionOpen === 'true');
-            const start = locked ? [opened[0] || items[0]] : single ? opened.slice(0, 1) : opened;
+            const start = single ? opened.slice(0, 1) : opened;
 
-            items.forEach(item => setState(item, start.includes(item), locked));
+            items.forEach(item => setState(item, start.includes(item)));
             const frame = requestAnimationFrame(() => self.toggleAttribute('data-accordion-ready', true));
 
             items.forEach(item => {
                 item.toggle.addEventListener('click', () => {
                     const open = item.el.dataset.accordionStatus !== 'open';
-                    if (locked && !open) return;
-                    if (single && open) items.forEach(other => other !== item && setState(other, false, locked));
-                    setState(item, open, locked);
+                    if (single && open) items.forEach(other => other !== item && setState(other, false));
+                    setState(item, open);
                 }, opts);
 
                 item.toggle.addEventListener('keydown', (e) => handleKeys(e, items, item), opts);
@@ -89,16 +86,14 @@ export const Accordion = {
 
         const resetItem = ({ el, toggle, panel }) => {
             delete el.dataset.accordionStatus;
-            ['aria-controls', 'aria-expanded', 'aria-disabled'].forEach(name => toggle.removeAttribute(name));
+            ['aria-controls', 'aria-expanded'].forEach(name => toggle.removeAttribute(name));
             ['role', 'aria-labelledby'].forEach(name => panel.removeAttribute(name));
             panel.inert = false;
         };
 
-        const setState = (item, open, locked) => {
+        const setState = (item, open) => {
             item.el.dataset.accordionStatus = open ? 'open' : 'closed';
             item.toggle.setAttribute('aria-expanded', String(open));
-            if (locked && open) item.toggle.setAttribute('aria-disabled', 'true');
-            else item.toggle.removeAttribute('aria-disabled');
             item.panel.inert = !open;
             item.el.dispatchEvent(new CustomEvent('accordion:toggle', { bubbles: true, detail: { open } }));
         };

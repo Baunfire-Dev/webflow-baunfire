@@ -313,18 +313,16 @@ Optional `data-accordion-query` on the `[data-accordion]` root (a media query, e
 
 Section (Class `accordion-with-media`, Theme light, Background lavender for the bottom glow, Top and Bottom None) > component **Accordion With Media Inner** (`cb81766b-bc98-a385-0bb7-3b9171a4a9ad`, group 4 - Section Partials). Figma `3585:76256` desktop (open state `3585:76584`), `3585:76289` mobile. Home 5, "Partner with us your way".
 
-Structure: `.accordion-with-media-inner > .awm-content[data-reveal-group] > (.awm-head[data-reveal-group-nested] > Title + p.awm-intro.g-p-base) + (.awm-media > .awm-frame) + (.awm-list[data-accordion="single"] > slot Items[data-reveal-group-nested] with Accordion Media Items) + (.awm-cta > Button (Black))`. The button is the last grid row (full width) on desktop.
+Structure: `.accordion-with-media-inner > .awm-content[data-reveal-group] > (.awm-head[data-reveal-group-nested] > Title + p.awm-intro.g-p-base) + (.awm-media > .awm-frame > img.awm-image + video.awm-video[data-autoplay-video]) + (.awm-list[data-accordion="single"] > slot Items[data-reveal-group-nested] with Accordion Media Items) + (.awm-cta > Button (Black))`. The button is the last grid row (full width) on desktop.
 
-Rows: component **Accordion Media Item** (`d69470d0-4ff4-b400-814b-e84bd05b4016`, group 4 - Section Partials), a copy of Accordion Item plus `div.awm-item-media[data-accordion-media] > img.awm-image + video.awm-video[data-autoplay-video]`.
+Rows: component **Accordion Media Item** (`d69470d0-4ff4-b400-814b-e84bd05b4016`, group 4 - Section Partials), a copy of Accordion Item (title and body only).
 
-- Inner props: Title (rich text), Intro, Button Text, Button Link (default /lets-talk). Row props: Title, Body, Open, Image + Image Alt, Video (optional direct MP4).
-- Layout: desktop grid 408 / 488px columns inside 1062px, image spans the text and rows and starts 96px lower. 991px and below: one column, title and intro centered, then image, rows, button. Image 4:5 on desktop, 5:4 on tablet and mobile (cover crop).
+- One shared media for the whole block (Rich, Nov 2026; it used to be one per row with a crossfade): Inner props Image + Image Alt + Video (optional direct MP4) on the frame. Row props: Title, Body, Open. Other Inner props: Title (rich text), Paragraph, Button Text, Button Link (default /lets-talk).
+- Layout: desktop grid 408 / 488px columns inside 1062px, the frame spans the text and rows and starts 96px lower. 991px and below: one column, title and intro centered, then the frame, rows, button. Frame 4:5 on desktop, 5:4 on tablet and mobile (cover crop). The Designer shows the same layout (the old Designer-only row thumbnails are gone).
 - Fluid 393 to 1440: top/bottom padding 120 to 160, title to intro 32 to 48, intro to rows and content to button 64 to 96.
 - Rows fill the 408px column (`.awm-list` stretches them). Spacing sits on the rows (`.g-accordion-item.awm-item`: 48px, 32px at 767px and below, none on the first) because the slot can add a wrapper that swallows the list's gap; the slot has `data-reveal-group-nested` so rows still reveal one after another.
-- Designer only (Global Styles embed 2, `.wf-design-mode` rules): the media column is hidden, the section is one full-width column, and each row is a 2-column grid with its text on the left and its image (12rem) on the right, so editors see every row with its own image. The live site is unaffected.
-- Media per row (Rich, Nov 2026): block `assets/js/blocks/accordion-with-media.js` moves each row's `[data-accordion-media]` into `.awm-frame` on load and crossfades (0.7s neutral) to the open row's media; one row is always open, so there's always an image. Inactive media are `aria-hidden` and their videos stay paused (`data-video-off`, `Media.refresh()`). Mobile keeps one frame above the rows, like Figma. In the Designer each row's media shows under its row (12rem thumbnail) so editors see which image belongs to which row; `assets/css/blocks/accordion-with-media.css` hides it there on the live page until the move.
-- Video: optional per row, loops muted over that row's image while the row is open and the frame is on screen, not with reduced motion or data saver, fades in once playing (`Media` module, `data-autoplay-video`).
-- Motion: one reveal group for the whole content (Rich, Nov 2026): title then intro, the frame, the rows one after another, and the button animate together when the section comes into view, instead of the button waiting for its own scroll trigger.
+- Video: optional, loops muted over the image while the frame is on screen, not with reduced motion or data saver, fades in once playing (global `Media` module, `data-autoplay-video`). No block JS or CSS (`blocks/accordion-with-media.*` removed); the rows use the shared accordion (`site/accordion.js`).
+- Motion: one reveal group for the whole content: title then intro, the frame, the rows one after another, and the button.
 
 ## Globe
 

@@ -50,10 +50,6 @@
 	}
 }
 
-.g-accordion-toggle[aria-disabled="true"] {
-	cursor: default;
-}
-
 .g-accordion-toggle:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 0.25rem;
