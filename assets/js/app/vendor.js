@@ -14,6 +14,8 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, CustomEase, SplitText, DrawSV
 
 Object.entries(motion.ease).forEach(([name, curve]) => CustomEase.create(name, curve.join(',')));
 
+gsap.defaults({ ease: 'signature', duration: 0.7 });
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const lenis = new Lenis({

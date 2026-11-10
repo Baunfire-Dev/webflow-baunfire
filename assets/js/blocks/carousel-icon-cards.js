@@ -2,7 +2,7 @@ import { defineBlock } from '../app/baunfire.js';
 import { createCardSlider } from '../helpers/card-slider.js';
 
 export default defineBlock('section.carousel-icon-cards', (els) => {
-    const JUMP = { duration: 0.4, ease: 'power1.out' };
+    const JUMP = { duration: 0.4, ease: 'signature' };
 
     const cleanups = [];
 

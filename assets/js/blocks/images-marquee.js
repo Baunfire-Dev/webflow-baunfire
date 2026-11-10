@@ -2,7 +2,7 @@ import { defineBlock } from '../app/baunfire.js';
 
 export default defineBlock('section.images-marquee', (els) => {
     const LOOP = { duration: 30 };
-    const DRAG = { sensitivity: 0.01, max: 35, burst: 0.1, settle: 1, resume: 1 };
+    const DRAG = { sensitivity: 0.01, max: 35, burst: 0.1, settle: 1, resume: 1, ease: 'signature' };
 
     const cleanups = [];
 
@@ -74,7 +74,7 @@ export default defineBlock('section.images-marquee', (els) => {
         const fling = (observer) => {
             const value = gsap.utils.clamp(-DRAG.max, DRAG.max, observer.velocityX * -DRAG.sensitivity);
 
-            const tl = gsap.timeline().to(speed, { value, duration: DRAG.burst, overwrite: true });
+            const tl = gsap.timeline({ defaults: { ease: DRAG.ease } }).to(speed, { value, duration: DRAG.burst, overwrite: true });
 
             if (value >= 0) {
                 tl.to(speed, { value: restSpeed(), duration: DRAG.settle });
@@ -82,7 +82,7 @@ export default defineBlock('section.images-marquee', (els) => {
             }
 
             tl.to(speed, { value: 0, duration: DRAG.settle })
-                .to(speed, { value: restSpeed(), duration: DRAG.resume, ease: 'power1.inOut' });
+                .to(speed, { value: restSpeed(), duration: DRAG.resume });
         };
 
         const drag = ScrollTrigger.observe({
@@ -104,7 +104,7 @@ export default defineBlock('section.images-marquee', (els) => {
         });
         view.observe(wrap);
 
-        const onMotion = () => gsap.to(speed, { value: restSpeed(), duration: DRAG.settle, overwrite: true });
+        const onMotion = () => gsap.to(speed, { value: restSpeed(), duration: DRAG.settle, ease: DRAG.ease, overwrite: true });
         window.__reduceMotion?.addEventListener('change', onMotion);
 
         cleanups.push(() => {
