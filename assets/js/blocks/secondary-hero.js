@@ -1,9 +1,11 @@
 import { defineBlock } from '../app/baunfire.js';
 import { ellipseDraw } from '../helpers/ellipse.js';
 import { onIntro, introAt } from '../helpers/intro.js';
+import { fitIndent } from '../helpers/indent.js';
 
 export default defineBlock('section.secondary-hero', (els) => {
     const ELLIPSE = { start: -6, duration: 1.75, ease: 'signature', offset: 1 };
+    const INDENT = 3.6;
 
     const DRAW = ellipseDraw(ELLIPSE.start);
 
@@ -12,6 +14,7 @@ export default defineBlock('section.secondary-hero', (els) => {
     const script = () => {
         els.forEach(self => {
             handleEllipse(self);
+            cleanups.push(fitIndent(self.querySelector('.sh-heading'), { max: INDENT }));
         });
     };
 
