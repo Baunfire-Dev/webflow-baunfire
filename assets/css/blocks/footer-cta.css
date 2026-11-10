@@ -1,3 +1,7 @@
+section.footer-cta {
+	contain: none;
+}
+
 .footer-cta-inner {
 	min-height: min(calc(100svh - var(--g-footer-height, 0px)), 45rem);
 
