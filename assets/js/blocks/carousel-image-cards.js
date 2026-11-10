@@ -4,7 +4,7 @@ import { createCardSlider } from '../helpers/card-slider.js';
 const MODE = 'scroll';
 const QUERY = '(min-width: 768px)';
 const SCROLL_QUERY = '(min-width: 992px)';
-const SCROLL = { scrub: true, speed: 1, edge: 16 };
+const SCROLL = { speed: 1, entry: 6, read: 32, drift: 0.2 };
 const DURATION = 1.5;
 const EASE = 'signature';
 const KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
@@ -149,8 +149,10 @@ export default defineBlock('section.carousel-image-cards', (els) => {
         const pin = main.parentElement.matches('.cc-pin') ? main.parentElement : null;
         if (!pin) return null;
 
-        const layout = { top: 0, lead: 0, tail: 0 };
+        const layout = { top: 0, lead: 0, hold: 0, corner: 0, shift: 0 };
         const saved = { progress: null };
+        const setX = gsap.quickSetter(track, 'x', 'px');
+        const setY = gsap.quickSetter(main, 'y', 'px');
 
         const distance = () => Math.max(0, track.offsetWidth - main.clientWidth);
 
@@ -161,58 +163,64 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             const box = main.getBoundingClientRect();
             const block = height <= vh ? height : rows.height;
             const offset = height <= vh ? 0 : rows.top - box.top;
+            const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
             layout.top = Math.round((vh - block) / 2 - offset);
             layout.lead = vh - layout.top;
-            layout.tail = layout.top + height;
+            layout.corner = Math.max(1, Math.min(4 * SCROLL.entry * rem / SCROLL.speed, layout.lead, distance() / SCROLL.speed / 2));
+            layout.shift = SCROLL.speed * layout.corner / 4;
+            layout.hold = (distance() + layout.shift) / SCROLL.speed + SCROLL.read * rem;
 
             self.style.setProperty('--cc-top', `${layout.top}px`);
-            pin.style.height = `${Math.round(height + hold())}px`;
+            pin.style.height = `${Math.round(height + layout.hold)}px`;
         };
 
-        const entry = () => Math.min(distance(), layout.lead * SCROLL.speed / SCROLL.edge);
-        const exit = () => layout.tail * SCROLL.speed / SCROLL.edge;
-        const hold = () => (distance() - entry()) / SCROLL.speed;
+        const bend = (d) => {
+            const { corner } = layout;
+            return Math.abs(d) < corner ? (corner - Math.abs(d)) ** 2 / (4 * corner) : 0;
+        };
+
+        const slide = (at) => {
+            const { lead, corner, shift } = layout;
+            const d = at - lead;
+
+            if (d <= -corner) return shift;
+            if (d < corner) return shift - SCROLL.speed * (d + (corner - d) ** 2 / (4 * corner));
+
+            const u = d - (distance() + shift) / SCROLL.speed;
+            if (u <= 0) return shift - SCROLL.speed * d;
+
+            const ease = Math.min(u, corner);
+            const eased = ease - (1 - SCROLL.drift) * ease * ease / (2 * corner);
+            const after = Math.max(0, u - corner) * SCROLL.drift;
+            return -distance() - SCROLL.speed * (eased + after);
+        };
+
+        const render = (st) => {
+            const at = st.scroll() - st.start;
+            setX(slide(at));
+            setY(bend(at - layout.lead) - bend(at - layout.lead - layout.hold));
+        };
 
         measure();
 
-        const ease = (progress) => {
-            const total = layout.lead + hold() + layout.tail;
-            const travel = distance() + exit();
-            const at = progress * total;
-
-            if (at < layout.lead) return entry() * (at / layout.lead) ** SCROLL.edge / travel;
-            if (at < layout.lead + hold()) return (entry() + (at - layout.lead) * SCROLL.speed) / travel;
-
-            const out = (at - layout.lead - hold()) / layout.tail;
-            return (distance() + exit() * (1 - (1 - out) ** SCROLL.edge)) / travel;
-        };
-
-        const tween = gsap.fromTo(track, {
-            x: 0,
-        }, {
-            x: () => -distance() - exit(),
-            ease,
-            scrollTrigger: {
-                trigger: pin,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: SCROLL.scrub,
-                invalidateOnRefresh: true,
-            },
+        const trigger = ScrollTrigger.create({
+            trigger: pin,
+            start: 'top bottom',
+            end: 'bottom top',
+            onUpdate: render,
+            onRefresh: render,
         });
 
         const onRefreshInit = () => {
-            const st = tween.scrollTrigger;
-            saved.progress = st?.isActive ? st.progress : null;
+            saved.progress = trigger.isActive ? trigger.progress : null;
             measure();
         };
 
         const onRefresh = () => {
-            const st = tween.scrollTrigger;
-            if (saved.progress === null || !st) return;
+            if (saved.progress === null) return;
 
-            scrollTo(st.start + saved.progress * (st.end - st.start));
+            scrollTo(trigger.start + saved.progress * (trigger.end - trigger.start));
             saved.progress = null;
         };
 
@@ -221,23 +229,23 @@ export default defineBlock('section.carousel-image-cards', (els) => {
 
         track.addEventListener('focusin', (e) => {
             const card = cards.find(item => item.contains(e.target));
-            const st = tween.scrollTrigger;
             if (!card || !distance()) return;
 
-            scrollTo(st.start + layout.lead + Math.max(0, Math.min(card.offsetLeft, distance()) - entry()) / SCROLL.speed);
+            const at = layout.lead + (layout.shift + Math.min(card.offsetLeft, distance())) / SCROLL.speed;
+            scrollTo(trigger.start + Math.min(at, layout.lead + layout.hold));
         }, { signal: local.signal });
 
         ScrollTrigger.refresh();
+        render(trigger);
 
         return () => {
             local.abort();
             ScrollTrigger.removeEventListener('refreshInit', onRefreshInit);
             ScrollTrigger.removeEventListener('refresh', onRefresh);
-            tween.scrollTrigger?.kill();
-            tween.kill();
+            trigger.kill();
             pin.style.removeProperty('height');
             self.style.removeProperty('--cc-top');
-            gsap.set(track, { clearProps: 'transform' });
+            gsap.set([track, main], { clearProps: 'transform' });
         };
     };
 

@@ -87,6 +87,7 @@ The old site never uses ScrollTrigger `pin`. Its scroll sections (Home services 
 Rule for V2: scroll-locked sections use CSS sticky inside a tall wrapper, and the scrubbed range starts before the lock and ends after it, linear (`ease: 'none'`), `scrub: true`. Learned on the carousel (Rich, Nov 2026):
 - Keep it moving the whole time it's on screen (range from entering at the bottom to leaving at the top). Any stretch where it's visible but still reads as stuck, scrolling down or back up.
 - The motion before and after the lock is extra, not taken from the content: content must be fully readable while locked (first item in place when it locks, last item in place when it unlocks).
+- Round the corner. Sticky stops the vertical motion in one frame; if the sideways (or other) motion only starts there, the eye feels the stop. Ease vertical speed down and the new motion up over the same stretch of scroll so the total speed is constant (a small translateY on the sticky element handles the vertical part).
 
 ## Button hover (style.css)
 
