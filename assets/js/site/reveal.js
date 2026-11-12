@@ -12,7 +12,7 @@ const SPLIT = {
 };
 
 const FADE = { duration: 1.5, stagger: 0.125 };
-const LEAD = { first: 0.15, page: 0.1 };
+const LEAD = { first: 0.15, page: 0.1, groups: -0.56 };
 const GROUP = { duration: 1.5, distance: '4em', stagger: 0.1, start: 75 };
 const SOLO = ['.home-logo-garden-inner', '.work-listing-inner', '.itc-wrap'];
 const TOGETHER = ['.itc-content'];
@@ -41,7 +41,7 @@ const text = (el) => {
     });
 };
 
-const intro = (els, lead) => {
+const intro = (els, lead, units = []) => {
     const tl = gsap.timeline();
     const of = (kind) => els.filter((el) => el.dataset.reveal === kind);
 
@@ -51,8 +51,14 @@ const intro = (els, lead) => {
 
     of('lines').forEach((el) => tl.add(text(el), Math.max(0, after - 0.625)));
     if (of('fade').length) tl.add(fade(of('fade')), Math.max(0, after - 0.4325));
+    units.forEach((items, i) => tl.add(group(items), Math.max(0, after + LEAD.groups) + i * GROUP.stagger));
 
     return tl;
+};
+
+const startOf = (el) => {
+    const tuned = Object.entries(START).find(([selector]) => el.matches(selector))?.[1];
+    return parseFloat((el.dataset.start || '').split(' ').pop()) || tuned || GROUP.start;
 };
 
 const pixels = (node, value) => (/[^r]em$/.test(value) ? parseFloat(value) * parseFloat(getComputedStyle(node).fontSize) : value);
@@ -123,7 +129,8 @@ export const Reveal = {
         const passed = (el) => el.getBoundingClientRect().bottom <= 0;
         const past = [...texts, ...groups.keys()].filter(passed);
         const now = texts.filter((el) => !past.includes(el) && el.getBoundingClientRect().top < fold);
-        const later = [...texts, ...groups.keys()].filter((el) => !past.includes(el) && !now.includes(el));
+        const shown = [...groups.keys()].filter((el) => !past.includes(el) && el.getClientRects().length && el.getBoundingClientRect().top < fold * startOf(el) / 100);
+        const later = [...texts, ...groups.keys()].filter((el) => !past.includes(el) && !now.includes(el) && !shown.includes(el));
         const pending = new Set(later);
 
         const observers = new Map();
@@ -166,8 +173,7 @@ export const Reveal = {
         };
 
         const observe = (el) => {
-            const tuned = Object.entries(START).find(([selector]) => el.matches(selector))?.[1];
-            const start = parseFloat((el.dataset.start || '').split(' ').pop()) || tuned || GROUP.start;
+            const start = startOf(el);
             const margin = `0px 0px -${100 - start}% 0px`;
 
             if (!observers.has(margin)) {
@@ -190,9 +196,9 @@ export const Reveal = {
 
         fontsReady().then(() => {
             if (!alive) return;
-            if (now.length) {
+            if (now.length || shown.length) {
                 ctx.add(() => {
-                    const tl = intro(now, baunfire.Transitions?.ready ? LEAD.page : LEAD.first);
+                    const tl = intro(now, baunfire.Transitions?.ready ? LEAD.page : LEAD.first, shown.map((el) => groups.get(el)));
                     document.dispatchEvent(new CustomEvent('baunfire:intro', { detail: { tl, container } }));
                 });
             }

@@ -90,10 +90,6 @@ a {
 	}
 }
 
-html {
-	scrollbar-width: none;
-}
-
 body {
 	-ms-overflow-style: none;
 
