@@ -32,7 +32,10 @@ export default defineBlock('section.grid-insights-listing', (els, baunfire) => {
         }
 
         if (document.querySelector('script[data-finsweet-list]')) return;
-        document.head.insertAdjacentHTML('beforeend', `<script type="module" async src="${FINSWEET}" fs-list data-finsweet-list></script>`);
+        const tag = Object.assign(document.createElement('script'), { type: 'module', async: true, src: FINSWEET });
+        tag.setAttribute('fs-list', '');
+        tag.setAttribute('data-finsweet-list', '');
+        document.head.append(tag);
     };
 
     const handleLoaded = (items) => {
