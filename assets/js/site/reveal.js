@@ -13,6 +13,7 @@ const SPLIT = {
 const FADE = { duration: 1.5, stagger: 0.125 };
 const LEAD = { first: 0.15, page: 0.1 };
 const GROUP = { duration: 1.5, distance: '4em', stagger: 0.1, start: 70 };
+const SOLO = ['.home-logo-garden-inner', '.work-listing-inner', '.itc-wrap'];
 
 const seconds = (value, fallback) => {
     const ms = parseFloat(value);
@@ -91,6 +92,15 @@ export const Reveal = {
         const all = [...els, ...shared];
         const groups = new Map(all.filter((el) => el.hasAttribute('data-reveal-group')).map((el) => [el, groupItems(el)]));
         const texts = all.filter((el) => el.hasAttribute('data-reveal') && !el.closest('[data-reveal-group]'));
+        const solo = new Set();
+
+        [...groups].filter(([el]) => SOLO.some((selector) => el.matches(selector))).forEach(([el, items]) => {
+            groups.delete(el);
+            items.forEach((item) => {
+                groups.set(item.el, [{ ...item, time: 0 }]);
+                solo.add(item.el);
+            });
+        });
 
         groups.forEach((items) => items.forEach(({ el, distance }) => gsap.set(el, { y: distance, autoAlpha: 0 })));
         gsap.set(texts, { autoAlpha: 0 });
@@ -107,9 +117,9 @@ export const Reveal = {
         let ready = false;
         let queued = false;
 
-        const play = (el) => {
+        const play = (el, delay = 0) => {
             pending.delete(el);
-            ctx.add(() => (groups.has(el) ? group(groups.get(el)) : text(el)));
+            ctx.add(() => (groups.has(el) ? group(groups.get(el)) : text(el)).delay(delay));
         };
 
         const finish = (el) => {
@@ -145,10 +155,11 @@ export const Reveal = {
 
             if (!observers.has(margin)) {
                 observers.set(margin, new IntersectionObserver((entries, observer) => {
+                    let together = 0;
                     entries.forEach((entry) => {
                         if (!entry.isIntersecting || !alive) return;
                         observer.unobserve(entry.target);
-                        play(entry.target);
+                        play(entry.target, solo.has(entry.target) ? together++ * GROUP.stagger : 0);
                     });
                 }, { rootMargin: margin }));
             }
