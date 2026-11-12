@@ -1,0 +1,7 @@
+.hero-featured-insight {
+	@media (hover: hover) and (pointer: fine) {
+		.hfi-link {
+			@apply hidden;
+		}
+	}
+}

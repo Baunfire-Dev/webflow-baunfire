@@ -112,3 +112,5 @@ Why V2 keeps its approach (for the client):
 
 - Reveal trigger moved from 75% to 70% of the screen (Rich, Nov 2026), global `GROUP.start`. A per-item trigger was tried and rejected (felt too slow).
 - Work page listing (Rich, Nov 2026): a **Listing** variant of Work Listing Inner (no title, no button, no top padding) instead of a new component; the desktop peek into the hero reuses the Images Marquee pull-up.
+- Insights page (Rich, Nov 2026): two blocks, Hero Featured Insight (heading + featured post picked by selection) and Grid Insights Listing (all posts + Finsweet load more, Finsweet loaded by the block so Barba visits work). Grid cards reveal per card.
+- MCP limits found: it can't insert into component slots or bind CMS fields inside a component definition. Collection Lists are built and bound on the page, then cut and pasted into the component in the Designer.

@@ -1,0 +1,11 @@
+.grid-insights-listing {
+	.gil-list > :nth-child(even) .gil-media {
+		aspect-ratio: 4 / 5;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.gil-link {
+			@apply hidden;
+		}
+	}
+}

@@ -14,10 +14,10 @@ const SPLIT = {
 const FADE = { duration: 1.5, stagger: 0.125 };
 const LEAD = { first: 0.15, page: 0.1, groups: -0.56 };
 const GROUP = { duration: 1.5, distance: '4em', stagger: 0.1, start: 75 };
-const SOLO = ['.home-logo-garden-inner', '.work-listing-inner', '.itc-wrap'];
+const SOLO = ['.home-logo-garden-inner', '.work-listing-inner', '.itc-wrap', '.grid-insights-listing-inner'];
 const TOGETHER = ['.itc-content'];
 const FOLLOW = ['.wl-cta'];
-const START = { '.wl-list > *': 85 };
+const START = { '.wl-list > *': 85, '.gil-list > *': 85, '.gil-head': 85 };
 
 const seconds = (value, fallback) => {
     const ms = parseFloat(value);
