@@ -104,6 +104,7 @@ export const Reveal = {
 
         const observers = new Map();
         let alive = true;
+        let ready = false;
         let queued = false;
 
         const play = (el) => {
@@ -121,8 +122,16 @@ export const Reveal = {
             queued = false;
             if (!alive) return;
             pending.forEach((el) => passed(el) && finish(el));
+            if (ready && atEnd()) {
+                [...pending].filter((el) => el.getBoundingClientRect().top < window.innerHeight).forEach((el) => {
+                    observers.forEach((observer) => observer.unobserve(el));
+                    play(el);
+                });
+            }
             if (!pending.size) window.removeEventListener('scroll', onScroll);
         };
+
+        const atEnd = () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
 
         const onScroll = () => {
             if (queued) return;
@@ -159,6 +168,8 @@ export const Reveal = {
                 });
             }
             later.filter((el) => pending.has(el)).forEach(observe);
+            ready = true;
+            onScroll();
         });
 
         return () => {
