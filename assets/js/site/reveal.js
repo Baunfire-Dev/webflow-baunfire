@@ -15,8 +15,9 @@ const FADE = { duration: 1.5, stagger: 0.125 };
 const LEAD = { first: 0.15, page: 0.1 };
 const GROUP = { duration: 1.5, distance: '4em', stagger: 0.1, start: 75 };
 const SOLO = ['.home-logo-garden-inner', '.work-listing-inner', '.itc-wrap'];
+const TOGETHER = ['.itc-content'];
 const FOLLOW = ['.wl-cta'];
-const START = {};
+const START = { '.wl-list > *': 85 };
 
 const seconds = (value, fallback) => {
     const ms = parseFloat(value);
@@ -54,9 +55,11 @@ const intro = (els, lead) => {
     return tl;
 };
 
+const pixels = (node, value) => (/[^r]em$/.test(value) ? parseFloat(value) * parseFloat(getComputedStyle(node).fontSize) : value);
+
 const groupItems = (group) => {
     const stagger = seconds(group.dataset.stagger, GROUP.stagger);
-    const distance = group.dataset.distance || GROUP.distance;
+    const distance = pixels(group, group.dataset.distance || GROUP.distance);
     const children = [...group.children].filter((child) => child.dataset.ignore !== 'true');
 
     if (!children.length) return [{ el: group, time: 0, distance }];
@@ -65,14 +68,14 @@ const groupItems = (group) => {
         const time = i * stagger;
         const nested = child.matches('[data-reveal-group-nested]') ? child : child.querySelector('[data-reveal-group-nested]');
 
-        if (!nested) return [{ el: child, time, distance: child.dataset.distance || distance }];
+        if (!nested) return [{ el: child, time, distance: child.dataset.distance ? pixels(child, child.dataset.distance) : distance }];
 
         const nestedStagger = seconds(nested.dataset.stagger, stagger);
-        const nestedDistance = nested.dataset.distance || distance;
+        const nestedDistance = nested.dataset.distance ? pixels(nested, nested.dataset.distance) : distance;
 
         return [...nested.children]
             .filter((el) => el.dataset.ignore !== 'true')
-            .map((el, j) => ({ el, time: time + j * nestedStagger, distance: nestedDistance }));
+            .map((el, j) => ({ el, time: time + j * nestedStagger, distance: nestedDistance, nest: nested }));
     });
 };
 
@@ -102,11 +105,12 @@ export const Reveal = {
             let lead;
             items.forEach((item) => {
                 const unit = groups.get(lead);
-                if (unit && FOLLOW.some((selector) => item.el.matches(selector))) {
+                const set = item.nest && TOGETHER.some((selector) => item.nest.matches(selector)) ? item.nest : null;
+                if (unit && (FOLLOW.some((selector) => item.el.matches(selector)) || (set && set === lead))) {
                     unit.push({ ...item, time: unit.length * GROUP.stagger });
                     return;
                 }
-                lead = item.el;
+                lead = set || item.el;
                 groups.set(lead, [{ ...item, time: 0 }]);
                 solo.add(lead);
             });

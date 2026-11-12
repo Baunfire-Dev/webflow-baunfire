@@ -1,3 +1,9 @@
+@media (min-width: 992px) {
+	section.work-listing:has([data-wf--work-listing-inner--variant="listing"]) {
+		margin-top: calc(-1 * min(100svh, 60rem) * 0.1856);
+	}
+}
+
 .work-listing {
 	.wl-list > :nth-child(5n + 1) .wl-media,
 	.wl-list > :nth-child(5n) .wl-media {

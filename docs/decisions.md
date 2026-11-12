@@ -111,3 +111,4 @@ Why V2 keeps its approach (for the client):
 - Secondary hero line indent is measured, not set per page (Rich, Nov 2026): up to 3.6em, smaller when line 2 needs the room (`helpers/indent.js`). Chosen over right-aligning line 2 (CSS can't align one Shift+Enter line differently, and About / Work in Figma don't end at the right edge) and over per-page variants (one per new page, and Webflow only adds the variant class to elements with variant styles).
 
 - Reveal trigger moved from 75% to 70% of the screen (Rich, Nov 2026), global `GROUP.start`. A per-item trigger was tried and rejected (felt too slow).
+- Work page listing (Rich, Nov 2026): a **Listing** variant of Work Listing Inner (no title, no button, no top padding) instead of a new component; the desktop peek into the hero reuses the Images Marquee pull-up.
