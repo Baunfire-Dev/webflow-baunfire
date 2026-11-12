@@ -1,5 +1,6 @@
 import baunfire from '../app/baunfire.js';
 import { fontsReady } from '../helpers/fonts.js';
+import { createMarkers, markersOn } from '../helpers/markers.js';
 
 const EASE = 'expo.out';
 const HIDDEN = 'opacity,visibility,transform';
@@ -12,8 +13,10 @@ const SPLIT = {
 
 const FADE = { duration: 1.5, stagger: 0.125 };
 const LEAD = { first: 0.15, page: 0.1 };
-const GROUP = { duration: 1.5, distance: '4em', stagger: 0.1, start: 70 };
+const GROUP = { duration: 1.5, distance: '4em', stagger: 0.1, start: 75 };
 const SOLO = ['.home-logo-garden-inner', '.work-listing-inner', '.itc-wrap'];
+const FOLLOW = ['.wl-cta'];
+const START = {};
 
 const seconds = (value, fallback) => {
     const ms = parseFloat(value);
@@ -96,9 +99,16 @@ export const Reveal = {
 
         [...groups].filter(([el]) => SOLO.some((selector) => el.matches(selector))).forEach(([el, items]) => {
             groups.delete(el);
+            let lead;
             items.forEach((item) => {
-                groups.set(item.el, [{ ...item, time: 0 }]);
-                solo.add(item.el);
+                const unit = groups.get(lead);
+                if (unit && FOLLOW.some((selector) => item.el.matches(selector))) {
+                    unit.push({ ...item, time: unit.length * GROUP.stagger });
+                    return;
+                }
+                lead = item.el;
+                groups.set(lead, [{ ...item, time: 0 }]);
+                solo.add(lead);
             });
         });
 
@@ -113,12 +123,14 @@ export const Reveal = {
         const pending = new Set(later);
 
         const observers = new Map();
+        const markers = markersOn() ? createMarkers() : null;
         let alive = true;
         let ready = false;
         let queued = false;
 
         const play = (el, delay = 0) => {
             pending.delete(el);
+            markers?.played(el);
             ctx.add(() => (groups.has(el) ? group(groups.get(el)) : text(el)).delay(delay));
         };
 
@@ -150,7 +162,8 @@ export const Reveal = {
         };
 
         const observe = (el) => {
-            const start = parseFloat((el.dataset.start || '').split(' ').pop()) || GROUP.start;
+            const tuned = Object.entries(START).find(([selector]) => el.matches(selector))?.[1];
+            const start = parseFloat((el.dataset.start || '').split(' ').pop()) || tuned || GROUP.start;
             const margin = `0px 0px -${100 - start}% 0px`;
 
             if (!observers.has(margin)) {
@@ -165,6 +178,7 @@ export const Reveal = {
             }
 
             observers.get(margin).observe(el);
+            markers?.add(el, start);
         };
 
         past.forEach(finish);
@@ -185,6 +199,7 @@ export const Reveal = {
 
         return () => {
             alive = false;
+            markers?.destroy();
             window.removeEventListener('scroll', onScroll);
             observers.forEach((observer) => observer.disconnect());
         };
