@@ -8,7 +8,7 @@ const HIDDEN = 'opacity,visibility,transform';
 const SPLIT = {
     words: { type: 'words', mask: 'words', wordsClass: 'g-reveal-word', from: { yPercent: 100 }, duration: 0.8, stagger: 0.03375, keep: true },
     display: { type: 'words', mask: 'words', wordsClass: 'g-reveal-word', from: { yPercent: 100 }, duration: 0.8, stagger: 0.0675, ease: 'signature', keep: true },
-    lines: { type: 'lines', linesClass: 'g-reveal-line', from: { yPercent: 50, autoAlpha: 0 }, duration: 1.25, stagger: 0.0675 },
+    lines: { type: 'lines', linesClass: 'g-reveal-line', autoSplit: true, from: { yPercent: 50, autoAlpha: 0 }, duration: 1.25, stagger: 0.0675, keep: true },
 };
 
 const FADE = { duration: 1.5, stagger: 0.125 };
