@@ -1,12 +1,12 @@
 import { defineBlock } from '../app/baunfire.js';
 import { createCardSlider } from '../helpers/card-slider.js';
 
-const MODE = 'scroll';
+const MODE = 'drag';
 const QUERY = '(min-width: 768px)';
 const SCROLL_QUERY = '(min-width: 992px)';
 const SCROLL = { speed: 0.8, entry: 20, corner: 10, read: 26, drift: 0.4, bottom: 2, top: 5.5 };
-const DURATION = 1.5;
-const EASE = 'signature';
+const DURATION = 1.2;
+const EASE = 'respond';
 const KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
 
 let uid = 0;
@@ -128,6 +128,7 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             track,
             cards,
             jump: { duration: DURATION, ease: EASE },
+            overrun: true,
             onChange: (i) => tabs.forEach((tab, j) => tab.toggleAttribute('data-active', j === i)),
         });
 
