@@ -2,7 +2,7 @@
 	overflow-x: clip;
 
 	.cc-tab {
-		transition: background-color 0.7s var(--ease-neutral);
+		transition: background-color 0.4s var(--ease-neutral);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
