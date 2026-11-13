@@ -1,12 +1,11 @@
 const closestIndex = (snaps, x) => snaps.reduce((best, snap, i) => (Math.abs(snap - x) < Math.abs(snaps[best] - x) ? i : best), 0);
 
-export const createCardSlider = ({ viewport, track, cards, bound = viewport.parentElement, jump, zoom, onChange, overrun = false }) => {
+export const createCardSlider = ({ viewport, track, cards, bound = viewport.parentElement, jump, zoom, onChange }) => {
     const local = new AbortController();
     const state = { snaps: [], minX: 0, index: 0 };
 
     const measure = () => {
-        const end = Math.min(0, bound.clientWidth - track.offsetWidth);
-        state.minX = overrun && end < 0 ? -cards.at(-1).offsetLeft : end;
+        state.minX = Math.min(0, bound.clientWidth - track.offsetWidth);
         state.snaps = cards.map(card => Math.max(state.minX, -card.offsetLeft));
     };
 

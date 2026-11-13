@@ -128,7 +128,6 @@ export default defineBlock('section.carousel-image-cards', (els) => {
             track,
             cards,
             jump: { duration: DURATION, ease: EASE },
-            overrun: true,
             onChange: (i) => tabs.forEach((tab, j) => tab.toggleAttribute('data-active', j === i)),
         });
 

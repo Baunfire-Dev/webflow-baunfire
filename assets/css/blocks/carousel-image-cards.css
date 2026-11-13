@@ -1,6 +1,16 @@
 .carousel-image-cards {
 	overflow-x: clip;
 
+	.cc-tab {
+		transition: background-color 0.7s var(--ease-neutral);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.cc-tab:hover {
+			background-color: var(--_palette---brand--lavender);
+		}
+	}
+
 	.cc-card:nth-child(3n + 2) .cc-media {
 		aspect-ratio: 411 / 503;
 	}

@@ -10,6 +10,7 @@ const SPLIT = {
     display: { type: 'words', mask: 'words', wordsClass: 'g-reveal-word', from: { yPercent: 100 }, duration: 0.8, stagger: 0.0675, ease: 'signature', keep: true },
     lines: { type: 'lines', linesClass: 'g-reveal-line', autoSplit: true, from: { yPercent: 50, autoAlpha: 0 }, duration: 1.25, stagger: 0.0675, keep: true },
 };
+SPLIT['lines-before'] = SPLIT.lines;
 
 const FADE = { duration: 1.5, stagger: 0.125 };
 const LEAD = { first: 0.15, page: 0.1, groups: -0.56 };
@@ -49,6 +50,7 @@ const intro = (els, lead, units = []) => {
     const after = tl.duration() || lead;
     tl.addLabel('afterHeading', after);
 
+    of('lines-before').forEach((el) => tl.add(text(el), Math.max(0, after - 1.2)));
     of('lines').forEach((el) => tl.add(text(el), Math.max(0, after - 0.625)));
     if (of('fade').length) tl.add(fade(of('fade')), Math.max(0, after - 0.4325));
     units.forEach((items, i) => tl.add(group(items), Math.max(0, after + LEAD.groups) + i * GROUP.stagger));
