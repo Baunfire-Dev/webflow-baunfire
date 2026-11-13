@@ -1,0 +1,11 @@
+{
+    "name": "blog-images",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "start": "node run.js"
+    },
+    "dependencies": {
+        "sharp": "^0.33.5"
+    }
+}

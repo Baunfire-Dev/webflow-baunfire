@@ -2,6 +2,10 @@ import { defineBlock } from '../app/baunfire.js';
 
 const FINSWEET = 'https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js';
 const LOADED = { distance: '4rem', duration: 1.5, stagger: 0.1, ease: 'expo.out', start: 85 };
+const SIZES = {
+    wide: '(max-width: 767px) calc((100vw - 2.5rem) * 1.42), 43vw',
+    tall: '(max-width: 767px) calc((100vw - 2.5rem) * 2.22), 67vw',
+};
 
 export default defineBlock('section.grid-insights-listing', (els, baunfire) => {
     const ctx = baunfire.ctx;
@@ -20,7 +24,8 @@ export default defineBlock('section.grid-insights-listing', (els, baunfire) => {
         if (!list) return;
 
         [...list.children].forEach(item => seen.add(item));
-        if (window.__reduceMotion?.matches) return;
+        handleSizes(list);
+        const still = window.__reduceMotion?.matches;
 
         const reveal = new IntersectionObserver((entries) => {
             const hits = entries.filter(entry => entry.isIntersecting).map(entry => entry.target);
@@ -36,6 +41,8 @@ export default defineBlock('section.grid-insights-listing', (els, baunfire) => {
             const fresh = records.flatMap(record => [...record.addedNodes]).filter(node => node instanceof Element && !seen.has(node));
             fresh.forEach(el => {
                 seen.add(el);
+                handleSizes(el);
+                if (still) return;
                 gsap.set(el, { y: LOADED.distance, autoAlpha: 0 });
                 reveal.observe(el);
             });
@@ -45,6 +52,12 @@ export default defineBlock('section.grid-insights-listing', (els, baunfire) => {
         cleanups.push(() => {
             added.disconnect();
             reveal.disconnect();
+        });
+    };
+
+    const handleSizes = (root) => {
+        root.querySelectorAll('img.gil-image[srcset]').forEach(img => {
+            img.sizes = img.closest('.gil-list > :nth-child(even)') ? SIZES.tall : SIZES.wide;
         });
     };
 
