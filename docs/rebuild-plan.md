@@ -46,7 +46,7 @@ Figma section components live in the "Components" frames on the style guide page
 
 ## Current state (handoff)
 
-Last updated Nov 7, 2026. Pick up here.
+Last updated Nov 13, 2026. Pick up here.
 
 Built (details in `components.md`):
 - Section component now has Top / Bottom spacer props (group Spacings, Spacer variants None to 4xl, Base 7.5rem). Hero homepage: set its Bottom to None if not done yet (no bottom spacing in Figma).
@@ -57,6 +57,7 @@ Built (details in `components.md`):
 - Home 1, Hero homepage: Webflow component Hero Homepage Inner in a Section (Class `hero-homepage`, Theme light, Background lavender), block `hero-homepage.js`, reusable Reel (`helpers/reel.js`, `css/theme/reel.css`). Rich set `ELLIPSE.start` to -6.
 - The sand behind the nav and at the top of the hero is the top gradient (`.g-gradient.is-top`): solid sand behind the nav, fading to clear like Figma; shows on light pages until the first 50px of scroll (`gradients.css`).
 
+- About, Text items with media (Nov 13, 2026): Text Items With Media Inner + Text Items With Media Item rows in a Section (Class `text-items-with-media`, light, cream, Top and Bottom None), `blocks/text-items-with-media.css`, no block JS. Rows are one 2-column grid in a single Items slot. Shared `site/accordion.js` now disables the toggles outside `data-accordion-query`. Waiting on Harvey in the Designer: drag the section above Footer CTA on About (it landed last), format the Title (Heading 2, line break after "brands", "every" italic), upload the image (4:5, Figma's composite photo) and set Image + Image Alt.
 - Blog post page, Hero Insight Detail (Nov 2026): Hero Insight Detail Inner in a Section (Class `hero-insight-detail`, light, cream-reversed, Top and Bottom None) on the Blogs Template, props bound to Blogs fields; new reveal type `lines-before` in `site/reveal.js`. Rest of the post page (article, related articles) still to build.
 
 Uncommitted in the repo right now: `hero-homepage.js` (`ELLIPSE.start` -6) and `custom.min.js`.
@@ -88,6 +89,8 @@ Footer CTA (Home 11) built: in the Designer, format its Title (Heading 2, bold t
 - Testing: probe the live sites with scripts in the browser pane. For motion and edge cases without publishing, use a Playwright page in the cloud workspace that loads the staged bundles (Chromium there needs webm test videos, not MP4).
 - Webflow MCP: grouped variant props change the rendered attribute (`data-wf--<component>--<group>-<prop>`); `grid-row-gap`, not `row-gap`, with a variable value; the Designer bridge app is usually not running, so element snapshots are not available.
 - CSS build: `npx tailwindcss -i assets/css/theme/tailwind.css -o assets/css/bundles/styles.css --postcss --minify`.
+- Mac clone (Harvey) has no node_modules: copy the repo without `.git` to `$HOME/wb` in the device shell, `npm ci` there, `npm run build`, then copy `assets/css/bundles/styles.css` and `assets/js/bundles/custom.min.js` (and `core.min.js` if it changed) back. Keeps Linux binaries out of the Mac folder. A build of unchanged source there matches the committed bundles byte for byte.
+- Blank components from `create_blank_component` come with an unstyled root block: put the inner class on that root (`set_style`) and build inside it, don't nest another wrapper.
 - JS build from the Linux VM needs the Linux esbuild binary (node_modules were installed on Windows): `ESBUILD_BINARY_PATH=$HOME/esb/node_modules/@esbuild/linux-x64/bin/esbuild node build/compile-scripts.js` (install `@esbuild/linux-x64` into `$HOME/esb` first if missing).
 - Webflow MCP limits found so far: custom `clamp()`/`calc()` variable values fail (use the Baunfire Toolkit app), but `clamp()` works as a style property value; a `background-image` gradient containing `var()` gets collapsed into one variable binding, so write gradient colors as hex/rgba; tag selectors are not reachable; variant props can't be renamed; `transform_element_to_component` only works on page-level elements (build on a page, transform, insert instances, delete the page copy); "id" is a reserved attribute name; text set at build time inside new link blocks often doesn't stick, bind it to a prop instead.
 - Measuring live sites: prefer scripts over screenshots. The Chrome window may refuse to resize; load the page in a same-origin iframe of the target width (`document.documentElement.innerHTML = '<iframe src="/" style="width:991px;height:1200px">'`) and read computed styles from `iframe.contentDocument`. The old site needs the password session first.

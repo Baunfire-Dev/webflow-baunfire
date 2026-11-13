@@ -1,0 +1,16 @@
+.text-items-with-media {
+	@media (min-width: 768px) {
+		.tiwm-item[data-accordion-item] [data-accordion-panel] {
+			grid-template-rows: 1fr;
+		}
+
+		.tiwm-item[data-accordion-item] .g-accordion-body {
+			opacity: 1;
+			transform: none;
+		}
+
+		.tiwm-item[data-accordion-item] :is([data-accordion-panel], .g-accordion-body) {
+			transition: none;
+		}
+	}
+}

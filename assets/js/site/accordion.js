@@ -24,7 +24,7 @@ export const Accordion = {
 
             const update = () => {
                 stop?.();
-                stop = media.matches ? handleAccordion(self) : null;
+                stop = media.matches ? handleAccordion(self) : handleStatic(self);
             };
 
             update();
@@ -64,6 +64,21 @@ export const Accordion = {
                 self.removeAttribute('data-accordion-ready');
                 items.forEach(resetItem);
             };
+        };
+
+        const handleStatic = (self) => {
+            const toggles = [...self.querySelectorAll('[data-accordion-toggle]')]
+                .filter(toggle => toggle.closest('[data-accordion]') === self);
+
+            toggles.forEach(toggle => {
+                toggle.disabled = true;
+                toggle.setAttribute('role', 'none');
+            });
+
+            return () => toggles.forEach(toggle => {
+                toggle.disabled = false;
+                toggle.removeAttribute('role');
+            });
         };
 
         const setupItem = (el) => {

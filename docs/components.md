@@ -322,7 +322,7 @@ Structure: `div.g-accordion-item[data-accordion-item][data-accordion-open] > h3.
 - Desktop: chevron next to the title. 767px and below: full-width rows, chevron on the right, hairline dividers (none under the last row). Row spacing belongs to the section using the rows (Accordion with media: 32px).
 - The title renders as a `div` inside the button (Webflow's Text Block can't be a `span`); browsers handle it and the button still announces the title.
 
-Optional `data-accordion-query` on the `[data-accordion]` root (a media query, e.g. `(max-width: 767px)`): the accordion only runs while it matches. Outside it, the module removes its state and ARIA (`data-accordion-status`, `aria-expanded`, `inert`, ...) and the block CSS shows every panel. Used by Carousel cards.
+Optional `data-accordion-query` on the `[data-accordion]` root (a media query, e.g. `(max-width: 767px)`): the accordion only runs while it matches. Outside it, the module removes its state and ARIA (`data-accordion-status`, `aria-expanded`, `inert`, ...) and the block CSS shows every panel. The toggles also get `disabled` and `role="none"` there (Harvey, Nov 2026), so keyboard and screen reader users don't meet buttons that do nothing; the title is read as plain heading text. Both come off again when the query matches. Used by Carousel cards and Text items with media.
 
 ## Accordion with media
 
@@ -338,6 +338,21 @@ Rows: component **Accordion Media Item** (`d69470d0-4ff4-b400-814b-e84bd05b4016`
 - Rows fill the 408px column (`.awm-list` stretches them). Spacing sits on the rows (`.g-accordion-item.awm-item`: 32px, none on the first) because the slot can add a wrapper that swallows the list's gap; the list reveals as one block (Rich, Nov 2026: the slot's `data-reveal-group-nested` was removed, the row-by-row stagger felt cheap). Desktop: 64px between the head and the list (`.awm-list` margin-top 4rem). `.awm-content` has no row gap and rows `auto minmax(0, 1fr) auto`, so the frame's extra height (it spans rows 1 and 2) goes to row 2 instead of stretching the head row; without it the gap was about 135px. List-to-button space is `.awm-cta` margin-top, fluid 64 to 96px. 991px and below: the grid row gap (64 to 96px) as before.
 - Video: optional, loops muted over the image while the frame is on screen, not with reduced motion or data saver, fades in once playing (global `Media` module, `data-autoplay-video`). No block JS or CSS (`blocks/accordion-with-media.*` removed); the rows use the shared accordion (`site/accordion.js`).
 - Motion: one reveal group for the whole content: title then intro, the frame, the list of rows as one block, and the button.
+
+## Text items with media
+
+Section (Class `text-items-with-media`, Theme light, Background cream for the sand glow at the bottom, Top and Bottom None, named "Text Items With Media") > component **Text Items With Media Inner** (`1807724b-83aa-df83-5926-43c41dba27da`, group 4 - Section Partials). Its slot **Items** holds **Text Items With Media Item** rows (`9fc0e609-90ec-5671-e580-60e658519e3d`, a copy of Accordion Item). Figma `3590:81458` desktop, `3590:81493` mobile. About, "Elevating brands at every touchpoint", placed before the Footer CTA.
+
+Structure: `.text-items-with-media-inner > .tiwm-content[data-reveal-group] > (.tiwm-head > Title) + (.tiwm-media > .tiwm-frame > img.tiwm-image + video.tiwm-video[data-autoplay-video]) + (.tiwm-list[data-accordion="single"][data-accordion-query="(max-width: 767px)"] > slot.tiwm-grid Items) + (.tiwm-cta > Button (Black))`.
+
+Row: `.g-accordion-item.tiwm-item > h3 > button.g-accordion-toggle.tiwm-toggle > (.g-accordion-title.g-h3 + .g-accordion-icon.tiwm-icon)` + panel > clip > `.g-accordion-body.tiwm-body > p.g-accordion-text.g-p-sm`.
+
+- Inner props: Title (rich text, Heading 2, line break after "brands", "every" italic), Image + Image Alt + Video (optional direct MP4, loops muted over the image like Accordion with media), Button Text (default "View services"), Button Link (default /services). Row props: Title, Body, Open (Designer only).
+- One grid of 2 columns (Harvey, Nov 2026; was two column slots): rows fill left to right, so the order is Strategy, Messaging, Branding, SEO & AEO, Websites, Digital marketing, and mobile follows that order (Figma mobile lists the left column first; Harvey is fine with the change). Rows in the same grid row line up at the top. The slot itself carries the grid (`slot.tiwm-grid`), so the slot wrapper doesn't break it. Slot name set with `set_display_name` on the slot element (`update_prop` refuses slot props).
+- Layout 992 and up: grid `minmax(0, 41.5fr) minmax(0, 32.3fr)`, 6rem apart (664 / 517px at 1440 like Figma); the frame (4:5) spans the title and list rows and starts 10rem lower; rows `auto minmax(0, 1fr) auto` so the frame's height doesn't stretch the title row. Rows in a grid of two 18.75rem columns, 4rem apart. 991 and below: one column, title centered, frame 5:4, then the rows (still two columns, open) and the button. 767 and below: one column of accordion rows.
+- Fluid 393 to 1440: padding 120 to 160, title to rows 64 to 120 (`.tiwm-list` margin-top, desktop only), rows to button 64 to 96 (`.tiwm-cta` margin-top on desktop, the grid gap below 992).
+- Rows (Webflow combos, so the Designer matches): 768 and up always open, no chevron, `cursor: default`, heading to paragraph 1.5rem, 1rem padding under each row plus the 1.5rem grid row gap (40px like Figma), no dividers. 767 and below: the shared accordion look (chevron right, hairline dividers, none under the last row, 2rem padding, 2rem grid gap, closed at start, one open at a time). `blocks/text-items-with-media.css` only opens the panels on 768 and up (the accordion state CSS would collapse them).
+- Motion (same as Accordion with media, Harvey, Nov 2026): one reveal group for the whole content: title, frame, the rows as one block, then the button. No block JS.
 
 ## Globe
 
