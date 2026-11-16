@@ -46,7 +46,7 @@ Figma section components live in the "Components" frames on the style guide page
 
 ## Current state (handoff)
 
-Last updated Nov 13, 2026. Pick up here.
+Last updated Nov 16, 2026. Pick up here.
 
 Built (details in `components.md`):
 - Section component now has Top / Bottom spacer props (group Spacings, Spacer variants None to 4xl, Base 7.5rem). Hero homepage: set its Bottom to None if not done yet (no bottom spacing in Figma).
@@ -57,6 +57,7 @@ Built (details in `components.md`):
 - Home 1, Hero homepage: Webflow component Hero Homepage Inner in a Section (Class `hero-homepage`, Theme light, Background lavender), block `hero-homepage.js`, reusable Reel (`helpers/reel.js`, `css/theme/reel.css`). Rich set `ELLIPSE.start` to -6.
 - The sand behind the nav and at the top of the hero is the top gradient (`.g-gradient.is-top`): solid sand behind the nav, fading to clear like Figma; shows on light pages until the first 50px of scroll (`gradients.css`).
 
+- About, Content feature (Nov 16, 2026): Content Feature Inner + Content Feature Item rows (asset type is the row variant: Image, Video, Lottie) in a Section (Class `content-feature`, dark, lavender, Top and Bottom None), `blocks/content-feature.js` (Lottie loader and in-view play/reset), rows added to `SOLO` / `TOGETHER` in `site/reveal.js`. Placed at the end of About; Harvey positions it. Rows are on Image with no asset until the Lottie files exist.
 - About, Text items with media (Nov 13, 2026): Text Items With Media Inner + Text Items With Media Item rows in a Section (Class `text-items-with-media`, light, cream, Top and Bottom None), `blocks/text-items-with-media.css`, no block JS. Rows are one 2-column grid in a single Items slot. Shared `site/accordion.js` now disables the toggles outside `data-accordion-query`. Waiting on Harvey in the Designer: drag the section above Footer CTA on About (it landed last), format the Title (Heading 2, line break after "brands", "every" italic), upload the image (4:5, Figma's composite photo) and set Image + Image Alt.
 - Blog post page, Hero Insight Detail (Nov 2026): Hero Insight Detail Inner in a Section (Class `hero-insight-detail`, light, cream-reversed, Top and Bottom None) on the Blogs Template, props bound to Blogs fields; new reveal type `lines-before` in `site/reveal.js`. Rest of the post page (article, related articles) still to build.
 

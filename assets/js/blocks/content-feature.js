@@ -1,0 +1,97 @@
+import { defineBlock } from '../app/baunfire.js';
+
+export default defineBlock('section.content-feature', (els) => {
+    const LOTTIE = { src: 'https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js', play: 0.25 };
+    const cleanups = [];
+
+    const script = () => {
+        els.forEach(self => {
+            handleLotties(self);
+        });
+    };
+
+    const handleLotties = (self) => {
+        const targets = [...self.querySelectorAll('[data-lottie-src]')]
+            .filter(el => el.dataset.lottieSrc?.trim() && getComputedStyle(el).display !== 'none');
+        if (!targets.length) return;
+
+        let active = true;
+        cleanups.push(() => {
+            active = false;
+        });
+
+        loadLottie()
+            .then(lottie => {
+                if (active) targets.forEach(el => handleLottie(el, lottie));
+            })
+            .catch(() => {});
+    };
+
+    const loadLottie = () => {
+        if (window.lottie) return Promise.resolve(window.lottie);
+
+        window.__lottieLoader ||= new Promise((resolve, reject) => {
+            const tag = Object.assign(document.createElement('script'), { src: LOTTIE.src, async: true });
+            tag.addEventListener('load', () => resolve(window.lottie));
+            tag.addEventListener('error', () => {
+                window.__lottieLoader = null;
+                tag.remove();
+                reject(new Error('lottie'));
+            });
+            document.head.append(tag);
+        });
+
+        return window.__lottieLoader;
+    };
+
+    const handleLottie = (el, lottie) => {
+        const still = window.__reduceMotion?.matches;
+        const anim = lottie.loadAnimation({
+            container: el,
+            renderer: 'svg',
+            loop: false,
+            autoplay: false,
+            path: el.dataset.lottieSrc.trim(),
+            rendererSettings: { preserveAspectRatio: 'xMidYMid meet' },
+        });
+        const state = { ready: false, inView: false, played: false };
+
+        const play = () => {
+            if (!state.ready || state.played) return;
+            state.played = true;
+            anim.goToAndPlay(0, true);
+        };
+
+        const reset = () => {
+            state.played = false;
+            if (state.ready) anim.goToAndStop(0, true);
+        };
+
+        anim.addEventListener('DOMLoaded', () => {
+            state.ready = true;
+            if (still) return anim.goToAndStop(anim.totalFrames - 1, true);
+            if (state.inView) play();
+        });
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.intersectionRatio >= LOTTIE.play) {
+                state.inView = true;
+                play();
+            } else if (!entry.isIntersecting) {
+                state.inView = false;
+                reset();
+            }
+        }, { threshold: [0, LOTTIE.play] });
+
+        if (!still) observer.observe(el);
+
+        cleanups.push(() => {
+            observer.disconnect();
+            anim.destroy();
+        });
+    };
+
+    script();
+
+    return () => cleanups.forEach(cleanup => cleanup());
+});
