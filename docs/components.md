@@ -177,8 +177,9 @@ Component **Cursor** (group 1 - Page Setup), in every page's body outside `main`
 Usage: add `data-cursor-text="View case study"` (any label) to an element; the bubble shows that label while the mouse is over it. Text bubble only; the old site's image mode was dropped (no use case).
 
 Behavior (`assets/js/site/cursor.js`, `assets/css/theme/cursor.css`):
-- Follows the mouse with the old site's lag (0.6s, power3.out); snaps instantly with reduced motion.
-- Flips to the left of the pointer near the right edge.
+- Centered on the pointer (Rich, Nov 2026, designer request; was below and to the right): `.g-cursor` has no padding in Webflow and the bubble is shifted -50% / -50% in `theme/cursor.css`.
+- Follows the mouse with a longer lag (`FOLLOW` in `site/cursor.js`, 1s power3.out; was the old site's 0.6s); snaps instantly with reduced motion.
+- Sits fully left of the pointer when half of it would run past the right edge.
 - Fades and scales in/out with the old site's timing (0.7s respond ease, 0.4s fade).
 - Mouse only: hidden on touch screens, ignores touch and pen input.
 
@@ -563,6 +564,36 @@ Props (bound on the Blogs Template): Category (Category > Name), Title (Name), D
 
 - Layout: centered text, max 45rem wide, title `text-wrap: balance`, description `pretty`. Fluid 393 to 1440: top padding 178 to 210 (nav included, same as Hero Featured Insight), text gaps 32 to 48, text to image 64 to 96. Description 0.7 opacity at every size (Rich, Nov 2026; Figma mobile had none). Image: full container width, 2:1 Header Image, radius base; 767 and below the 4:5 Thumbnail instead (Webflow display swap, like Hero Featured Insight). Both images are lazy (so the hidden one never downloads) with `fetchpriority="high"`.
 - Motion (old site values, no block JS): title words rise (0.8s, stagger 0.034s); category lines start 1.2s before the title ends; description lines 0.625s before; the image fades up 1em at the fade slot (0.4325s before), as the page intro.
+
+## Rich Text Styles
+
+Component **Rich Text Styles** (`711bedd8-9d1e-688c-46e9-049082e9d4f6`, group 1 - Page Setup), placed inside **Global Styles** (its fifth child), so it loads on every page and the Designer shows styled rich text (Rich, Nov 2026: insight styles live in Webflow, not the repo). One embed with a `<style>` block, all values from the Figma "Insight wysiwyg styles" frames (`I3641:122955;3641:130203` desktop, `3641:122896` mobile), using the type and color variables:
+- `.g-rich-text` (add as a combo on any Rich Text element): paragraphs `p-base` in text/secondary, links text/primary with a matching underline, bold text text/primary (black) (Rich, Nov 2026); H2 the `h2` tokens (40 to 28), H3/H4 the `h3` tokens; lists 20px, line height 40 to 32px, 1.875rem indent; images full width, radius base, caption `p-sm` black 12px below; quotes a sand box (padding 72/64/64 to 64/32/56, `quote-1` 28 to 20, centered) with the logo mark drawn under the text by CSS (`::after` mask). Spacing between blocks: 32px by default, 64 around lists, 96 around images, 120 to 96 before H2s and around quotes, 32 after any heading. First block has no top margin. Bold inside headings (and FAQ questions) has no effect: `strong`/`b` there inherit the heading weight (Rich, Nov 2026; the global `strong` is 500, so bolding a heading made it lighter).
+- Bold is Graphik Medium (`b, strong { font-weight: 500 }`, first rule of the embed, sitewide; Rich, Nov 2026): only Regular (400) and Medium (500) Graphik are uploaded, so Webflow's default bold (700) made the browser fake a bold on top of Medium, which looked smeared in the Designer. The repo's `global.css` already set 500 for the live site; the embed makes the Designer match.
+- Designer-only content warnings (Rich, Nov 2026): on `html.wf-design-mode` only (never on the live site), bad structure gets a 2px dashed red outline (radius base, 0.5rem out) over a light red fill, with a label above it styled like the site's buttons: black pill, white Graphik 14px, red ring and a red dot (Rich, Nov 2026); labels start with SEO, Style or FAQs: H1 in the article (the post title is the page H1), an H3 before any H2, an H4 with no H3 above it or right after an H2, H5/H6, empty headings, images with no alt text; in the FAQs field: questions that aren't Heading 3, text before the first question, questions with no answer. CSS sibling rules, so a skipped level is caught in those common cases, not every possible order. 
+- FAQ accordion look for Insight Article (`.ia-faq*`, built by JS, see below) and the Final Thoughts default/custom swap (`[data-ift]`, see below).
+- To change these styles, edit the embed in the Rich Text Styles component (Designer), not the repo.
+
+## Insight Article
+
+Section (Class `insight-article`, Theme light, Background transparent, Top and Bottom None, named "Insight Article") > component **Insight Article Inner** (`45c56110-3a79-de64-7daf-9474c95e166a`, group 4 - Section Partials). Blogs Template, after Hero Insight Detail. Figma `3641:122955` desktop, `3641:122896` mobile. Old site: `article-rich`.
+
+Structure: `.insight-article-inner[data-reveal-group] > (Rich Text .ia-body.g-rich-text) + (.ia-faqs > h2.ia-faqs-title.g-h2 "FAQs" + Rich Text .ia-faqs-list.g-rich-text)`.
+
+- Props (bound on the template): Article (rich text, Blogs Article), FAQs (rich text, Blogs FAQs).
+- Layout: 840px column (`52.5rem`) centered, 96px below the hero image, 160 to 96px bottom padding; FAQs 120 to 96 below the article, title with a line-art rule 40px under it, 32px to the first question.
+- FAQs (Rich, Nov 2026: written per post, any number): editors write each question as a Heading 3 with the answer as paragraphs under it in the post's **FAQs** field. `blocks/insight-article.js` turns that into the shared accordion (`data-accordion="single"`, rows `.ia-faq.g-accordion-item` with the `g-accordion-*` panel classes): question 20px, plus that turns into a minus, 1px line-art rule per row and a 2px lavender rule under the open row, answer `p-base` with 160px right padding on desktop (none on phones). It also adds FAQPage structured data (JSON-LD) for the post. Headings with no answer are skipped. Empty field: the whole FAQs block hides (`.ia-faqs:has(.w-dyn-bind-empty)`). The Designer shows the raw headings and paragraphs.
+- Motion: V1 (Rich, Nov 2026): the article fades up as one block, then the FAQs (one reveal group).
+
+## Insight Final Thoughts
+
+Section (Class `insight-final-thoughts`, Theme light, Background transparent, Top and Bottom None, named "Insight Final Thoughts") > component **Insight Final Thoughts Inner** (`51ce5cb7-bde2-839e-aa93-367d3f59fad6`, group 4 - Section Partials). Blogs Template, after Insight Article. Figma `I3641:122955;3641:122094` desktop, `3641:122114` mobile (annotation "default statement Or custom message").
+
+Structure: `.insight-final-thoughts-inner > .ift-card[data-reveal-group] > (.ift-head > .ift-logo[aria-hidden] (embed, lavender mark) + h2.ift-title.g-h2[data-ift=custom] + h2.ift-title.g-h2[data-ift=default] ("Final" + span.ift-serif "thoughts")) + (.ift-text > p.ift-para.g-p-base[data-ift=custom] + p[data-ift=default]) + .ift-cta[data-ift=custom] > Button + .ift-cta[data-ift=default] > Button ("Have a project in mind?", /lets-talk)`.
+
+- Default content is the Figma copy (the paragraph is Figma's placeholder text for now). Each part can be overridden per post (Rich, Nov 2026): Blogs fields **Final Thoughts Title**, **Final Thoughts Paragraph**, **Final Thoughts CTA Text** and **Final Thoughts CTA Link** (group "Final Thoughts"), bound to the component props Title, Paragraph, CTA Text, CTA Link. When a field is filled, its custom element shows and the default after it hides; empty, the default shows (`[data-ift]` rules in Rich Text Styles, using Webflow's `w-dyn-bind-empty`). The custom button shows only when CTA Text is set; set the link with it. A custom title is plain (no serif word).
+- Layout: sand card, radius base, padding 96/64 to 64/32, items 40px apart (logo to title 32), logo tile 55.6px black with the lavender mark; title `h2` tokens with "thoughts" in the serif italic; section bottom 120 to 64px.
+- Motion: one reveal group (head, text, button).
 
 ## Grid Insights Listing
 
