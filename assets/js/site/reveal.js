@@ -83,13 +83,36 @@ const groupItems = (group) => {
 
         return [...nested.children]
             .filter((el) => el.dataset.ignore !== 'true')
-            .map((el, j) => ({ el, time: time + j * nestedStagger, distance: nestedDistance, nest: nested }));
+            .map((el, j) => ({ el, time: time + j * nestedStagger, distance: nestedDistance, nest: nested, order: nested.dataset.revealOrder, stagger: nestedStagger }));
     });
+};
+
+const arrange = (items) => {
+    const spots = items.filter((item) => item.order === 'center').map((item) => {
+        const frame = (item.nest.closest('[data-carousel-viewport]') || document.documentElement).getBoundingClientRect();
+        const box = (item.el.firstElementChild || item.el).getBoundingClientRect();
+        return { item, gap: Math.abs(box.left + box.width / 2 - (frame.left + frame.width / 2)), half: box.width / 2 };
+    }).sort((a, b) => a.gap - b.gap);
+
+    if (!spots.length) return items;
+
+    const start = Math.min(...spots.map(({ item }) => item.time));
+    let rank = 0;
+    let anchor = spots[0].gap;
+    const times = new Map(spots.map(({ item, gap, half }) => {
+        if (gap - anchor > half) {
+            rank += 1;
+            anchor = gap;
+        }
+        return [item, start + rank * item.stagger];
+    }));
+
+    return items.map((item) => (times.has(item) ? { ...item, time: times.get(item) } : item));
 };
 
 const group = (items) => {
     const tl = gsap.timeline();
-    items.forEach(({ el, time }) => {
+    arrange(items).forEach(({ el, time }) => {
         tl.to(el, { y: 0, autoAlpha: 1, duration: GROUP.duration, ease: EASE, clearProps: HIDDEN }, time);
     });
     return tl;

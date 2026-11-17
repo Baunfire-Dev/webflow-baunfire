@@ -2,7 +2,7 @@ import { defineBlock } from '../app/baunfire.js';
 import { createLoopSlider } from '../helpers/loop-slider.js';
 
 export default defineBlock('section.team-carousel', (els) => {
-    const JUMP = { duration: 0.4, ease: 'signature' };
+    const JUMP = { duration: 1.2, ease: 'respond' };
     const cleanups = [];
 
     const script = () => {
@@ -26,39 +26,24 @@ export default defineBlock('section.team-carousel', (els) => {
         const dotsWrap = self.querySelector('[data-carousel-dots]');
         const local = new AbortController();
         const opts = { signal: local.signal };
-        const state = { index: 0, perView: 1, pages: 0, dots: [] };
+        const state = { dots: [] };
         let slider = null;
 
         const buildDots = () => {
             if (!dotsWrap) return;
 
-            dotsWrap.innerHTML = Array.from({ length: state.pages }, (_, i) => dotHTML(i)).join('');
-            dotsWrap.hidden = state.pages < 2;
+            dotsWrap.innerHTML = cards.map((_, i) => dotHTML(i)).join('');
             state.dots = [...dotsWrap.children];
-            state.dots.forEach((dot, i) => dot.addEventListener('click', () => slider?.goTo(i * state.perView), opts));
+            state.dots.forEach((dot, i) => dot.addEventListener('click', () => slider?.goTo(i), opts));
         };
 
         const render = (index) => {
-            state.index = index;
-
-            if (slider) {
-                state.perView = Math.max(1, Math.floor(viewport.clientWidth / slider.step));
-                const pages = Math.ceil(cards.length / state.perView);
-                if (pages !== state.pages) {
-                    state.pages = pages;
-                    buildDots();
-                }
-            }
-
-            const page = Math.min(state.pages - 1, Math.floor(index / state.perView));
-            state.dots.forEach((dot, i) => dot.setAttribute('aria-current', i === page ? 'true' : 'false'));
+            state.dots.forEach((dot, i) => dot.setAttribute('aria-current', i === index ? 'true' : 'false'));
         };
 
+        buildDots();
         slider = createLoopSlider({ viewport, track, cards, jump: JUMP, onChange: render });
         render(0);
-
-        const observer = new ResizeObserver(() => render(state.index));
-        observer.observe(viewport);
 
         self.toggleAttribute('data-carousel-scrollable', true);
         prev?.addEventListener('click', () => slider.prev(), opts);
@@ -66,7 +51,6 @@ export default defineBlock('section.team-carousel', (els) => {
 
         cleanups.push(() => {
             local.abort();
-            observer.disconnect();
             slider.destroy();
             self.removeAttribute('data-carousel-scrollable');
         });
