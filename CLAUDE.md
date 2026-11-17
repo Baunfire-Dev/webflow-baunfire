@@ -8,6 +8,7 @@
 | Old site (reference for motion and behavior) | https://baunfire.webflow.io (password protected: Rich types the password in the browser pane, Claude never does) |
 | Figma (reference for layout and spacing) | file `NztXxlg0nfuJ3PM5Y8OE0F` (Baunfire - Development), Home page `2928:83847` |
 | Repo on Rich's machine | `C:\Users\shini\Documents\Baunfire\webflow-baunfire` (Cowork mounts it at `$HOME/mnt/webflow-baunfire`) |
+| Repo on Harvey's machine | `Desktop\Projects\webflow-baunfire` (Windows `C:\Users\jimen\Desktop\Projects\webflow-baunfire`, Mac `/Users/harvey/Desktop/Projects/webflow-baunfire`; also mounted at `$HOME/mnt/webflow-baunfire`) |
 
 Then read `docs/README.md` and `docs/rebuild-plan.md` > Current state. Everything needed to pick the work back up is in `docs/`; don't ask Rich for links or context that is written there.
 

@@ -1,0 +1,13 @@
+.content-careers {
+	@apply overflow-x-clip overflow-y-visible contain-none;
+
+	.ccr-role {
+		transition: color 0.4s var(--ease-neutral);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.ccr-role:hover {
+			color: var(--_palette---brand--lavender);
+		}
+	}
+}

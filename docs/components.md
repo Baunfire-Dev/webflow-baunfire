@@ -390,6 +390,20 @@ Structure: `.team-carousel-inner > (.tc-head[data-reveal-group] > Globe + Title)
 - Designer: the cards show as a grid (3 columns, 2 at 991, 1 at 767) from the Designer-only embed "Designer layouts (Team Carousel grid)" in Global Styles (third embed, after embed 2), so editors see every person.
 - Motion: head reveals as one group, then the cards stagger in, then the controls.
 
+## Content careers
+
+Section (Class `content-careers`, Theme light, Background lavender for the bottom glow, Top and Bottom None, named "Content Careers") > component **Content Careers Inner** (`3cbf4688-1c9a-f41f-1e0e-b237e295b92c`, group 4 - Section Partials), its **Roles** slot holds **Content Careers Role** instances (`721ca3e0-33f6-db26-8f25-481b9acbcdf5`). Figma `3590:80207` desktop, `3590:80240` mobile. About, "Careers", before the Footer CTA.
+
+Structure: `.content-careers-inner > .ccr-content[data-reveal-group] > (.ccr-ellipse[aria-hidden][data-ignore] > embed svg path.ccr-ellipse-path) + (.ccr-head[data-reveal-group-nested] > Title + p.ccr-intro.g-p-base) + (.ccr-media > .ccr-frame > img.ccr-image + video.ccr-video[data-autoplay-video]) + slot.ccr-list[role=list] Roles > a.ccr-role.g-h3[role=listitem]`. Prefix `ccr-` because `cc-` is Carousel image cards.
+
+- Inner props: Title (rich text, Heading 2, "Careers"), Paragraph, Image, Image Alt, Video (optional MP4, loops muted over the image). Role props: Title, Link (default `#`). The five roles are static for now (Harvey, Nov 2026): Designer, Freelance Senior Project Manager, Junior Visual Designer, Senior Project Manager, SEO Specialist, all linking to `#`.
+- No roles: the list hides (`.ccr-list:empty` display none), the rest of the section stays.
+- Layout like Accordion with media: two columns (416 and 488px, space between, max 1062px), the frame (4:5) starts 120px down and spans both rows, the roles sit 88px under the head. 991px and below: one column, head centered, frame 5:4, 56px head to image, 60px image to roles, the role list centered as a block with its rows left aligned (Figma mobile).
+- Role spacing: Figma's 40 / 32px is cap to cap with trimmed text, so the CSS gap is fluid 22 to 26.4px (`g-h3` line height 1.2), which gives Figma's 60 / 46px pitch. Hover (mouse only): lavender, 0.4s neutral (`blocks/content-careers.css`).
+- Ellipse: desktop only, a 940 x 588.56 ellipse turned -30 degrees (box 1108 x 980, `69.25rem`), centered on the content and 55px lower, `text/secondary` at 30% like Icon text centered. Draws in once at 66% of the viewport (`blocks/content-careers.js`, same `drawOnView` values as Footer CTA, `ELLIPSE.start` -6). Reduced motion: drawn.
+- Fluid 393 to 1440: padding 120 to 160, role gap 22 to 26.4.
+- Motion: head lines reveal, then the frame, then the roles as one block (no nested stagger, like Accordion with media).
+
 ## Globe
 
 Component **Globe** (`4329dbdc-0574-aea0-8472-ccd7cfdebbce`, group 3 - Layout Partials): `div.g-globe[data-globe] > embed > svg`, 88×60 (5.5rem), lavender. The old site's icon, unchanged: five meridians morph left edge to center to right edge with SVG `<animate>` (6.25s loop, 1.25s apart) so the globe spins. No props, fixed icon (Rich, Nov 2026).
