@@ -12,7 +12,7 @@ export default defineBlock('section.carousel-icon-cards', (els) => {
         });
     };
 
-    const dotHTML = (i) => `<button type="button" class="cic-dot" aria-label="Go to slide ${i + 1}"></button>`;
+    const dotHTML = (i) => `<button type="button" class="g-carousel-dot" aria-label="Go to slide ${i + 1}"></button>`;
 
     const handleCarousel = (self) => {
         const viewport = self.querySelector('[data-carousel-viewport]');

@@ -1,0 +1,35 @@
+.team-carousel {
+	overflow-x: clip;
+
+	[data-carousel-track] {
+		user-select: none;
+	}
+
+	.tc-photo {
+		-webkit-user-drag: none;
+	}
+
+	.tc-linkedin {
+		transition: color 0.4s var(--ease-neutral);
+
+		&:not([href]),
+		&[href="#"],
+		&[href=""] {
+			display: none;
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		[data-carousel-track] {
+			cursor: grab;
+		}
+
+		[data-carousel-track]:active {
+			cursor: grabbing;
+		}
+
+		.tc-linkedin:hover {
+			color: var(--_palette---brand--lavender);
+		}
+	}
+}

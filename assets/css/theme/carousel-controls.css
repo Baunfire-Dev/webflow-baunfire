@@ -1,0 +1,82 @@
+.g-carousel-arrow {
+	transition: background-color 0.5s var(--ease-neutral), border-color 0.5s var(--ease-neutral), color 0.5s var(--ease-neutral);
+
+	&:disabled {
+		background-color: var(--_palette---neutral--white);
+		border-color: var(--_palette---neutral--line-art);
+		color: var(--_palette---neutral--line-art);
+		cursor: default;
+	}
+
+	svg {
+		transition: transform 0.7s var(--ease-signature), opacity 0.7s var(--ease-signature);
+		transform: translateX(0) rotate(0.001deg);
+	}
+
+	svg + svg {
+		opacity: 0;
+		transform: translateX(-2.5rem) rotate(0.001deg);
+	}
+
+	&:not(:disabled):focus-visible {
+		svg {
+			opacity: 0;
+			transform: translateX(2.5rem) rotate(0.001deg);
+		}
+
+		svg + svg {
+			opacity: 1;
+			transform: translateX(0) rotate(0.001deg);
+		}
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.g-carousel-arrow:not(:disabled):hover {
+		svg {
+			opacity: 0;
+			transform: translateX(2.5rem) rotate(0.001deg);
+		}
+
+		svg + svg {
+			opacity: 1;
+			transform: translateX(0) rotate(0.001deg);
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.g-carousel-arrow svg {
+		transition: opacity 0.3s var(--ease-neutral);
+	}
+}
+
+.g-carousel-dot {
+	transition: background-color 0.3s var(--ease-neutral);
+
+	&[aria-current="true"] {
+		background-color: var(--_palette---neutral--black);
+	}
+}
+
+[data-carousel-scrollable] .g-carousel-controls {
+	display: flex;
+}
+
+[data-theme-section="dark"] {
+	.g-carousel-arrow {
+		background-color: transparent;
+		border-color: var(--_palette---brand--lavender);
+		color: var(--_palette---neutral--white);
+
+		&:disabled {
+			background-color: rgba(255, 255, 255, 0.1);
+			border-color: transparent;
+			color: rgba(255, 255, 255, 0.3);
+		}
+	}
+
+	.g-carousel-dot[aria-current="true"] {
+		background-color: var(--_palette---brand--lavender);
+	}
+}
