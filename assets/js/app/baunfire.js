@@ -1,9 +1,6 @@
 const baunfire = {
     initialized: false,
     modules: [],
-    anim: {
-        start: "top 60%"
-    },
     lenis: null,
     container: null,
     ctx: null,
