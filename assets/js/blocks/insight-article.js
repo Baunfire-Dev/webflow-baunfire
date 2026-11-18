@@ -23,6 +23,7 @@ export default defineBlock('section.insight-article', (els) => {
                     <div class="ia-faq-body g-accordion-body">${answer.join('')}</div>
                 </div>
             </div>
+            <span class="ia-faq-line" aria-hidden="true"><span class="ia-faq-fill"></span></span>
         </div>`;
 
     const readFaqs = (list) => {

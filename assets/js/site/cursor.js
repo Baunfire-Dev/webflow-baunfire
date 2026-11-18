@@ -1,7 +1,6 @@
 import baunfire from '../app/baunfire.js';
 
 const TARGET = '[data-cursor-text]';
-const FOLLOW = { duration: 1, ease: 'power3.out' };
 
 export const Cursor = {
     init() {
@@ -12,8 +11,8 @@ export const Cursor = {
         const media = window.matchMedia('(hover: hover) and (pointer: fine)');
         const state = { x: 0, y: 0, known: false, target: null, text: '', width: 0, mode: '', fadeUntil: 0, queued: false, hasTargets: false };
 
-        const xTo = gsap.quickTo(cursor, 'x', FOLLOW);
-        const yTo = gsap.quickTo(cursor, 'y', FOLLOW);
+        const xTo = gsap.quickTo(cursor, 'x', { duration: 0.6, ease: 'power3.out' });
+        const yTo = gsap.quickTo(cursor, 'y', { duration: 0.6, ease: 'power3.out' });
 
         const setMode = (mode) => {
             if (mode === state.mode) return;
