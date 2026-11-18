@@ -559,6 +559,7 @@ Structure: `.hero-featured-insight-inner > h1.hfi-title.g-display[data-reveal=di
 Section (Class `hero-insight-detail`, Theme light, Background cream-reversed, Top and Bottom None, named "Hero Insight Detail") > component **Hero Insight Detail Inner** (`8822356e-cdfa-ecf2-62ff-b2fedb015f92`, group 4 - Section Partials). Figma `3628:102424` + top of `3641:122955` desktop, `3628:102485` + top of `3641:122896` mobile. Blogs Template (blog post page), first section. Old site: `article-header` + `article-big-image`.
 
 Structure: `.hero-insight-detail-inner > .hid-text > (p.hid-category.g-p-sm[data-reveal=lines-before] + h1.hid-title.g-h1[data-reveal=words] + p.hid-desc.g-p-base[data-reveal=lines])` + `figure.hid-media[data-reveal=fade] > img.hid-image + img.hid-thumb`.
+- The image sits flush with the section bottom and fades up 1em, so the section turns off the global `contain: paint` (`blocks/hero-insight-detail.css`: `overflow-x: clip; overflow-y: visible; contain: none`, Rich, Nov 2026); before, the section clipped the bottom of the image while it rose into place.
 
 Props (bound on the Blogs Template): Category (Category > Name), Title (Name), Description (Short Description), Image (Header Image), Thumbnail (Thumbnail), Alt (Name, used by both images; Rich, Nov 2026).
 
