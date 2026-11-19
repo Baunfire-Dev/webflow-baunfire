@@ -2,12 +2,20 @@ import { defineBlock } from '../app/baunfire.js';
 
 export default defineBlock('section.work-hero-full-bleed', (els) => {
     const PARALLAX = { y: 50, dark: 0.5, ease: 'parallax', start: 'clamp(top top)', end: 'clamp(bottom top)' };
+    const SIZES = '100vw';
 
     const mm = gsap.matchMedia();
 
     const script = () => {
         els.forEach(self => {
+            handleSizes(self);
             handleParallax(self);
+        });
+    };
+
+    const handleSizes = (self) => {
+        self.querySelectorAll('.whfb-media img[srcset]').forEach(img => {
+            img.sizes = SIZES;
         });
     };
 
