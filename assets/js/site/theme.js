@@ -4,13 +4,12 @@ export const Theme = {
     theme: null,
     bg: null,
     nav: null,
+    surface: null,
 
     init() {
         this.header = document.querySelector('header.g-header');
         this.targets = [document.body, ...(this.header ? [this.header] : [])];
-        const start = { dataset: { themeSection: this.header?.dataset.themeNav } };
-        this.apply(start);
-        this.applyNav(start);
+        this.apply({ dataset: { themeSection: this.header?.dataset.themeNav } });
     },
 
     mount() {
@@ -21,9 +20,12 @@ export const Theme = {
         }
 
         const sections = [...document.querySelectorAll('[data-theme-section]')];
-        if (!sections.length) return;
-
-        const navLine = () => (this.header ? this.header.querySelector('.g-header-inner')?.offsetHeight || this.header.offsetHeight : 0) / 2;
+        const surfaces = [...document.querySelectorAll('[data-theme-surface]')];
+        const navLine = () => (this.header?.querySelector('.g-header-inner')?.offsetHeight || this.header?.offsetHeight || 0) / 2;
+        const isAt = (el, line) => {
+            const r = el.getBoundingClientRect();
+            return r.top <= line && r.bottom >= line;
+        };
 
         sections.forEach((section) => {
             ScrollTrigger.create({
@@ -32,30 +34,29 @@ export const Theme = {
                 end: 'bottom center',
                 onToggle: (self) => self.isActive && this.apply(section),
             });
+        });
 
-            if (!this.header) return;
-
+        surfaces.forEach((surface) => {
             ScrollTrigger.create({
-                trigger: section,
+                trigger: surface,
                 start: () => `top ${navLine()}`,
                 end: () => `bottom ${navLine()}`,
-                onToggle: (self) => self.isActive && this.applyNav(section),
+                onToggle: (self) => {
+                    if (self.isActive) this.surface = surface;
+                    else if (this.surface === surface) this.surface = null;
+                    this.syncNav();
+                },
             });
         });
 
-        const pick = (line) => sections.find((section) => {
-            const r = section.getBoundingClientRect();
-            return r.top <= line && r.bottom >= line;
-        }) || sections[0];
-
-        this.apply(pick(window.innerHeight / 2));
-        this.applyNav(pick(navLine()));
+        this.surface = surfaces.find((surface) => isAt(surface, navLine())) || null;
+        if (sections.length) this.apply(sections.find((section) => isAt(section, window.innerHeight / 2)) || sections[0]);
+        this.syncNav();
     },
 
     preview(container) {
-        const section = container.querySelector('[data-theme-section]');
-        this.apply(section);
-        this.applyNav(section);
+        this.surface = null;
+        this.apply(container.querySelector('[data-theme-section]'));
     },
 
     apply(section) {
@@ -72,10 +73,12 @@ export const Theme = {
             this.bg = bgSection;
             this.targets.forEach((el) => { el.dataset.bgNav = bgSection; });
         }
+
+        this.syncNav();
     },
 
-    applyNav(section) {
-        const theme = section?.dataset.themeSection;
+    syncNav() {
+        const theme = this.surface?.dataset.themeSurface || this.theme;
         if (!this.header || !theme || theme === this.nav) return;
 
         this.nav = theme;

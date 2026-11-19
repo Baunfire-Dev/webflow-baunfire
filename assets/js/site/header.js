@@ -4,7 +4,7 @@ const setupHeader = (header, baunfire) => {
     const links = header.querySelectorAll('a[href]');
     const desktopMq = window.matchMedia('(min-width: 992px)');
     const scroll = { last: 0, threshold: 10, top: 50, direction: '', started: '' };
-    const CLOSE_FALLBACK = 1500;
+    const CLOSE_FALLBACK = 8000;
     let closeTimer = null;
 
     const script = () => {

@@ -1,5 +1,5 @@
 @media (min-width: 992px) {
-	section.secondary-hero + section.simple-centered-text {
+	section.secondary-hero + section.content-feature {
 		margin-top: calc(-1 * min(100svh, 60rem) * 0.1856 - clamp(4rem, 2.6863rem + 5.3486vw, 7.5rem));
 	}
 }
