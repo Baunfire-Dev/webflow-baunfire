@@ -39,27 +39,24 @@ export default defineBlock('section.home-logo-garden', (els, baunfire) => {
         if (window.__reduceMotion?.matches) return;
 
         const rows = getRows(items);
-        const fold = window.innerHeight;
-        const now = rows.filter(row => row[0].getBoundingClientRect().top < fold);
-        const later = rows.filter(row => !now.includes(row));
+        const playRows = (tl, at = 0) => rows.forEach((row, i) => tl.add(reveal(row), at + i * ROW.stagger));
 
         baunfire.ctx.add(() => gsap.set(items, { y: ROW.y, autoAlpha: 0 }));
 
-        if (now.length) {
+        if (logos.getBoundingClientRect().top < window.innerHeight) {
             cleanups.push(onIntro(self, {
-                add: (tl) => now.forEach((row, i) => tl.add(reveal(row), introAt(tl, ROW.offset) + i * ROW.stagger)),
-                show: () => baunfire.ctx.add(() => now.forEach((row, i) => reveal(row).delay(i * ROW.stagger))),
+                add: (tl) => playRows(tl, introAt(tl, ROW.offset)),
+                show: () => baunfire.ctx.add(() => playRows(gsap.timeline())),
             }));
+            return;
         }
 
-        later.forEach(row => {
-            baunfire.ctx.add(() => ScrollTrigger.create({
-                trigger: row[0],
-                start: ROW.start,
-                once: true,
-                onEnter: () => baunfire.ctx.add(() => reveal(row)),
-            }));
-        });
+        baunfire.ctx.add(() => ScrollTrigger.create({
+            trigger: logos,
+            start: ROW.start,
+            once: true,
+            onEnter: () => baunfire.ctx.add(() => playRows(gsap.timeline())),
+        }));
     };
 
     script();
