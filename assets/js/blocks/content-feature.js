@@ -49,44 +49,58 @@ export default defineBlock('section.content-feature', (els) => {
         const anim = lottie.loadAnimation({
             container: el,
             renderer: 'svg',
-            loop: false,
+            loop: !still,
             autoplay: false,
             path: el.dataset.lottieSrc.trim(),
             rendererSettings: { preserveAspectRatio: 'xMidYMid meet' },
         });
-        const state = { ready: false, inView: false, played: false };
+        const state = { ready: false, inView: false, playing: false };
 
         const play = () => {
-            if (!state.ready || state.played) return;
-            state.played = true;
+            if (!state.ready || state.playing) return;
+            state.playing = true;
             anim.goToAndPlay(0, true);
         };
 
-        const reset = () => {
-            state.played = false;
-            if (state.ready) anim.goToAndStop(0, true);
+        const pause = () => {
+            state.playing = false;
+            if (state.ready) anim.pause();
+        };
+
+        const update = () => {
+            if (state.inView && !document.hidden) play();
+            else pause();
         };
 
         anim.addEventListener('DOMLoaded', () => {
             state.ready = true;
             if (still) return anim.goToAndStop(anim.totalFrames - 1, true);
-            if (state.inView) play();
+            update();
         });
 
         const observer = new IntersectionObserver(([entry]) => {
-            if (entry.intersectionRatio >= LOTTIE.play) {
-                state.inView = true;
-                play();
-            } else if (!entry.isIntersecting) {
-                state.inView = false;
-                reset();
-            }
+            if (entry.intersectionRatio >= LOTTIE.play) state.inView = true;
+            else if (!entry.isIntersecting) state.inView = false;
+            else return;
+            update();
         }, { threshold: [0, LOTTIE.play] });
 
-        if (!still) observer.observe(el);
+        const onVisibility = () => {
+            if (document.hidden) return pause();
+            if (state.ready && state.inView) {
+                state.playing = true;
+                anim.play();
+            }
+        };
+
+        if (!still) {
+            observer.observe(el);
+            document.addEventListener('visibilitychange', onVisibility);
+        }
 
         cleanups.push(() => {
             observer.disconnect();
+            document.removeEventListener('visibilitychange', onVisibility);
             anim.destroy();
         });
     };

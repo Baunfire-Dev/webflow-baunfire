@@ -1,6 +1,10 @@
 .content-careers {
 	@apply overflow-x-clip overflow-y-visible contain-none;
 
+	.ccr-list:not(:has(.w-dyn-item)) {
+		display: none;
+	}
+
 	.ccr-role {
 		transition: color 0.4s var(--ease-neutral);
 	}
