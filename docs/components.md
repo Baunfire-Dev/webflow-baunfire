@@ -308,13 +308,8 @@ Structure: `.work-listing-inner[data-reveal-group] > .wl-head > Title` + collect
 - Layout: 2 columns, 40px apart; one column at 767px and below. Card shapes by position, repeating every 5: 5:4, 16:9, 3:2 (full width), 16:9, 5:4 (`assets/css/blocks/work-listing.css`, Webflow classes can't target nth items). Default 16:9 on `.wl-media`.
 - Fluid 393 to 1440: top padding 64 to 160, title to cards 64 to 160, rows 96 to 120, image to text 24 to 32, name to description 16 to 24, cards to button 120 to 160, bottom padding 120 to 160. Name uses the H2 size (28 to 40), description body text in text/secondary, text max 32.4375rem.
 - Mouse: whole card is the link, cursor bubble "View case study", image edges inset 0.375em when the card is hovered (`.g-card-media` in `hovers.css`, shared with future cards), hover video plays only while the thumbnail itself is hovered. Touch: the underlined "View case study" line shows (hidden for mouse users), hover videos autoplay while on screen (old site behaviour), not with data saver.
-<<<<<<< HEAD
-- Motion: the title reveals at 75% and each card on its own at 85% of the screen (`START` in `site/reveal.js`), the button comes in 0.1s after the last card (`SOLO` in `site/reveal.js`, Rich, Nov 2026; was one group like the old site, so lower cards finished before they were seen).
-- The button is the White variant. When the page theme turns light (the next light section passes the middle of the screen), White buttons switch to the Black look (black background, white text, lime arrow) over 0.7s so they don't vanish on the white page, and switch back on dark (`hovers.css`, `body[data-theme-nav="light"]`). Applies to every White button on the site. The reverse too (Rich, Nov 2026): Black buttons (base variant, `.g-btn` without a variant class) switch to the White look (white background, black text, lavender arrow) when the theme turns dark, and back on light. The Nav button is untouched. **Lavender** variant (`42cb6872-5616-d177-c41a-040a4f77878c`, Harvey, Nov 18 2026, Figma career page Apply button): brand/lavender background, black text and black arrows, same hover as the others; it keeps its look on light and dark sections (the theme swaps above only touch White and the base Black).
-=======
 - Motion: the title reveals at 75% and each card on its own at 85% of the screen (`TRIGGER.overrides` in `site/reveal.js`), the button comes in 0.1s after the last card (`SOLO` in `site/reveal.js`, Rich, Nov 2026; was one group like the old site, so lower cards finished before they were seen).
-- The button is the White variant. When the page theme turns light (the next light section passes the middle of the screen), White buttons switch to the Black look (black background, white text, lime arrow) over 0.7s so they don't vanish on the white page, and switch back on dark (`hovers.css`, `body[data-theme-nav="light"]`). Applies to every White button on the site. The reverse too (Rich, Nov 2026): Black buttons (base variant, `.g-btn` without a variant class) switch to the White look (white background, black text, lavender arrow) when the theme turns dark, and back on light. The Nav button is untouched.
->>>>>>> c77cd0bd3025a666246fa9e4271845f5e0bca800
+- The button is the White variant. When the page theme turns light (the next light section passes the middle of the screen), White buttons switch to the Black look (black background, white text, lime arrow) over 0.7s so they don't vanish on the white page, and switch back on dark (`hovers.css`, `body[data-theme-nav="light"]`). Applies to every White button on the site. The reverse too (Rich, Nov 2026): Black buttons (base variant, `.g-btn` without a variant class) switch to the White look (white background, black text, lavender arrow) when the theme turns dark, and back on light. The Nav button is untouched. **Lavender** variant (`42cb6872-5616-d177-c41a-040a4f77878c`, Harvey, Nov 18 2026, Figma career page Apply button): brand/lavender background, black text and black arrows, same hover as the others; it keeps its look on light and dark sections (the theme swaps above only touch White and the base Black).
 
 ## Accordion
 
@@ -618,23 +613,19 @@ Code embed named **Rich Text Styles** (element `c13da5c5-973e-7fa3-17dc-0431f77b
 - Bold is Graphik Medium (`b, strong { font-weight: 500 }`, first rule of the embed, sitewide; Rich, Nov 2026): only Regular (400) and Medium (500) Graphik are uploaded, so Webflow's default bold (700) made the browser fake a bold on top of Medium, which looked smeared in the Designer. The repo's `global.css` already set 500 for the live site; the embed makes the Designer match.
 - Content warnings (Rich, Nov 2026): in the Designer (`html.wf-design-mode`) and, for the blog article body (`.ia-body`), on the live site too (Rich, Nov 2026: visible to every visitor; the FAQs warnings stay Designer only because the live page rebuilds the FAQs and drops bad rows), bad structure gets a 4px red bar in the left margin over a light red wash (a little wider than the element) and a solid red pill with a white dot at the end of the heading (top left corner on images) with a short label (Rich, Nov 2026, replaced the dashed outline and black pill): Use H2, not H1 (the post title is the page H1); Add an H2 above this (H3 before any H2); Add an H3 above this (H4 with no H3 above it or right after an H2); Use H2, H3 or H4 (H5/H6); Empty heading; Add alt text (images). In the FAQs field: Make this an H3, Hidden, add a question above (text before the first question), Add an answer. CSS sibling rules, so a skipped level is caught in those common cases, not every possible order.
 - FAQ accordion look for Insight Article (`.ia-faq*`, built by JS, see below) and the Final Thoughts default/custom swap (`[data-ift]`, see below).
-<<<<<<< HEAD
-- To change these styles, edit the embed in the Rich Text Styles component (Designer), not the repo.
-- Careers overrides (`.crc-body.g-rich-text`) live in their own Global Styles embed, "Careers rich text" (see Careers content).
-=======
 - To change these styles, edit the Rich Text Styles embed inside Global Styles (Designer), not the repo.
->>>>>>> c77cd0bd3025a666246fa9e4271845f5e0bca800
+- Careers overrides (`.crc-body.g-rich-text`) live in their own Global Styles embed, "Careers rich text" (see Careers content).
 
 ## Insight Article
 
 Section (Class `insight-article`, Theme light, Background transparent, Top and Bottom None, named "Insight Article") > component **Insight Article Inner** (`45c56110-3a79-de64-7daf-9474c95e166a`, group 4 - Section Partials). Blogs Template, after Hero Insight Detail. Figma `3641:122955` desktop, `3641:122896` mobile. Old site: `article-rich`.
 
-Structure: `.insight-article-inner[data-reveal-group] > (Rich Text .ia-body.g-rich-text) + (.ia-faqs > h2.ia-faqs-title.g-h2 "FAQs" + Rich Text .ia-faqs-list.g-rich-text)`.
+Structure: `.insight-article-inner[data-reveal-group] > (Rich Text .ia-body.g-rich-text) + (.ia-faqs[data-ignore][data-reveal-group] > h2.ia-faqs-title.g-h2 "FAQs" + Rich Text .ia-faqs-list.g-rich-text[data-reveal-group-nested])`.
 
 - Props (bound on the template): Article (rich text, Blogs Article), FAQs (rich text, Blogs FAQs).
 - Layout: 840px column (`52.5rem`) centered, 96px below the hero image (a margin, not padding, so the reveal trigger is where the article starts), 160 to 96px bottom padding; FAQs 120 to 96 below the article, title with a line-art rule 40px under it, 32px to the first question.
 - FAQs (Rich, Nov 2026: written per post, any number): editors write each question as a Heading 3 with the answer as paragraphs under it in the post's **FAQs** field. `blocks/insight-article.js` turns that into the shared accordion (`data-accordion="single"`, rows `.ia-faq.g-accordion-item` with the `g-accordion-*` panel classes): question 20px, answer `p-base` full column width (the shared `.g-accordion-body` 25.5rem max width and top padding are overridden) with 160px right padding on desktop per Figma (none on phones). Motion matches the home FAQ block (Rich, Nov 2026): each row ends in a 1px line-art rule (`.ia-faq-line`, added by the JS) whose 2px lavender fill (`.ia-faq-fill`) draws left to right when the row opens, hovering a question moves the fill to that row (mouse only), the plus rotates into a minus, and the answer doesn't fade or move: the panel clips and the rule uncovers it. 0.7s signature; none with reduced motion. It also adds FAQPage structured data (JSON-LD) for the post. Headings with no answer are skipped. Empty field: the whole FAQs block hides (`.ia-faqs:has(.w-dyn-bind-empty)`). The Designer shows the raw headings and paragraphs.
-- Motion: V1 (Rich, Nov 2026): the article fades up as one block, then the FAQs (one reveal group).
+- Motion: V1 (Rich, Nov 2026): the article fades up as one block. The FAQs are their own reveal group like the home FAQ (Rich, Nov 2026): `.ia-faqs` has `data-ignore="true"` (skipped by the article group) and `data-reveal-group`, the list has `data-reveal-group-nested`, so the FAQs title and then each question row fade up one by one (0.1s apart) when the block reaches the trigger. Works because blocks mount before Reveal, so the rows already exist.
 
 ## Insight Final Thoughts
 
@@ -655,6 +646,18 @@ Structure: `.grid-insights-listing-inner[data-reveal-group] > .gil-head > p.gil-
 - Layout: head with a 1px line (border/default) 64px above the cards; 3 columns 24px apart, rows 64 to 120 apart; one column at 767 and below. Shapes by position (Figma note): 5:4, 4:5, 5:4, 4:5... (`.gil-list > :nth-child(even) .gil-media` in `blocks/grid-insights-listing.css`). Load more: grey pill (10% black, 16 / 32 padding; lavender on hover, 0.4s neutral, mouse only), centered, 64 to 120 below the last row; section bottom padding 64 on phones, 0 on desktop.
 - Load more (Rich, Nov 2026): Finsweet Attributes v2 list (`fs-list-load="more"` on the list, Webflow's pagination Next button is the trigger). The script is loaded by `blocks/grid-insights-listing.js` only when this block is on the page (so only on Insights), not in page settings: with Barba, page-settings scripts don't run when you arrive from another page. The script tag is created with `document.createElement` (a `<script>` added as HTML text never runs). On later visits the block calls `FinsweetAttributes.modules.list.restart()`; leaving destroys it. The Load more link has `data-barba-prevent="self"` in Webflow, otherwise Barba takes the click and navigates to `?page=2` (Rich, Nov 2026). Tested on the live page: 9 posts, click, 18 posts, URL stays /insights.
 - Motion: solo group (`SOLO` in `site/reveal.js`): "Latest" and each card reveal at 85%, like the work cards (`TRIGGER.overrides`) (Rich chose per card over V1's one fade). Cards added by Load more reveal like the rest, each when it reaches 85% (Rich, Nov 2026: they used to all play at once). A MutationObserver on `.gil-list` hides each new card before it's painted (fixes the flash of cards showing, vanishing and then animating) and an IntersectionObserver plays it (fade up 4rem, 1.5s expo.out; cards arriving together stagger 0.1s). Images have `decoding="async"`. Card images with a srcset get a `sizes` from the block JS (`SIZES`, also on Load more cards), since Webflow writes `100vw` for CMS images and rejects a `sizes` attribute (Image Width and a custom `img` element were tried, Nov 2026). It is per card shape and assumes 16:9 thumbnails (the V1 ones are 1920 x 1080): `object-fit: cover` crops a wide image into the card, so the file must be wider than the card. 5:4 cards: `(max-width: 767px) calc((100vw - 2.5rem) * 1.42), 43vw`; 4:5 cards (even items): `... * 2.22), 67vw` (Rich, Nov 2026: the 4:5 cards looked pixelated when sized by card width). Measured: 1115 wide 500w / 800w, 1440 800w / 1080w, retina 1600 to 2160w. With 16:9 sources the 4:5 cards on phones and very large retina screens stay slightly soft even at the original; square 1500 x 1500 thumbnails fix that. The first two rows start loading before the JS runs, so they keep Webflow's pick on first load. Images get a srcset only when uploaded in the CMS (API imports reuse the existing file and don't); all posts were re-uploaded by Rich, Nov 2026. The blog images are 1920 to 4800px wide with no responsive versions (imported from V1), which is the main remaining cost when cards load; smaller uploads fix it. Touch: underlined "Read more"; mouse: cursor bubble and image inset.
+
+## Simple Centered Text
+
+Section (Class `simple-centered-text`, Top and Bottom None, named "Simple Centered Text") > component **Simple Centered Text Inner** (`6d772de5-5e80-f37f-c382-27d1a305c86b`, group 4 - Section Partials). Figma Services `3396:63373` (top of Services listing, `I3620:89066;3396:63933`), mobile `3641:130094` ("Before scroll"). Reusable on any page.
+
+Structure: `.simple-centered-text-inner > .sct-content[data-reveal-group] > Title (H2 variant)`.
+
+- Props: Title (rich text, Content). Set the block to Heading 2, Shift + Enter after the first sentence, italic = serif italic ("ends with results"), bold = lavender.
+- Layout: centered, max 46.875rem (750px). 767 and below: left aligned, max 18.5rem (Figma wraps it to 4 lines). Title 32 to 56px (Title H2 variant).
+- Spacing: top 64 to 120 (fluid), bottom 7.5rem.
+- Color change (Rich, Nov 2026: black by default, cream on scroll): no block code. On Services the Section is Theme dark, Background lavender (black with the lavender glow at the bottom, like the hero above); the next section (Content Feature) is light / cream, so the page turns cream as it crosses the middle of the screen (`theme.js`).
+- Motion: reveal group fades the heading up. No block JS.
 
 ## Work Hero Full Bleed
 
@@ -688,6 +691,27 @@ Structure: `.work-stats-bars-inner[data-reveal-group] > p.wsb-eyebrow.g-eyebrow 
 - Layout 768 and up: bars in one row, each `flex: 1 1 0` so 1 to n fill the width, gap 4rem. 767 and below: stacked (gap 2rem), bars max 12.5625rem wide, 1px `border/default` line on top.
 - Bars: 1.5rem tall, 0.25rem apart, right corners 0.375rem, Before `neutral/line-art`, After `brand/lavender`.
 - Fluid 393 to 1440: top and bottom padding 64 to 120, number to label 8 to 16, text to bars 8 to 32, number 32 to 56 (`g-h1`). Eyebrow to bars 2.5rem.
-- Motion: the reveal group fades the eyebrow only (the slot has `data-ignore`). `assets/js/blocks/work-stats-bars.js` owns the items: each fades up 4rem (1.5s `expo.out`) when it reaches 75% of the screen, items entering together stagger 0.15s, and each item's bars grow in width from 0 at the same time (1.4s `signature`, 0.1s after the fade starts, After 0.15s after Before). Width, not clip-path, so the rounded end shows the whole way. Reduced motion or already scrolled past: everything shows at once.
+- Motion: the reveal group fades the eyebrow only (the slot has `data-ignore`). `assets/js/blocks/work-stats-bars.js` owns the items: each fades up 4rem (1.5s `expo.out`) when it reaches 90% of the screen, items entering together stagger 0.15s, and each item's bars grow in width from 0 at the same time (1.4s `signature`, starting with the fade, After 0.15s after Before). Width, not clip-path, so the rounded end shows the whole way. Reduced motion or already scrolled past: everything shows at once.
 - Designer: the Designer layouts embed in Global Styles sizes the bars from `data-wsb-size` (`attr()`), so the Designer shows real lengths, and lays the items out in a row even if the Designer drops the slot wrapper.
+
+## Work Image Full Bleed
+
+Section (No container, Class `work-image-full-bleed`, Theme light, Background transparent, Top and Bottom None, named "Work Image Full Bleed") > component **Work Image Full Bleed Inner** (`be4d2119-6eaf-8239-7a8e-c303e33ed22d`, group 4 - Section Partials). Figma `5054:24209` desktop (the site screens collage, one exported image), `2928:83215` mobile (annotation: full width + flexible height).
+
+Structure: `figure.work-image-full-bleed-inner[data-reveal="fade"] > img.wifb-image + img.wifb-image-mobile`.
+
+- Props (group Media): Image, Mobile Image, Alt. Variant **Mobile Image** swaps to the mobile image at 767 and below; Base uses Image everywhere.
+- Edge to edge, `width: 100%; height: auto`, so the block is as tall as the image (no fixed height or crop). Corners 0.25rem at 767 and below (Figma mobile).
+- Motion: fade reveal (V1 `case-media`). No block JS.
+
+## Work Text Half
+
+Section (Class `work-text-half`, Theme light, Background transparent, Top and Bottom None, named "Work Text Half") > component **Work Text Half Inner** (`b6a55b67-e08d-3d77-b079-7fa491da6972`, group 4 - Section Partials). Figma `2928:83122` desktop, `2928:83217` mobile.
+
+Structure: `.work-text-half-inner > .wth-content[data-reveal-group] > p.wth-eyebrow.g-eyebrow + h2.wth-title.g-h1 + p.wth-body.g-p-base`.
+
+- Props: Eyebrow, Title, Body (plain multiline text for now).
+- Text column max 39.25rem (628px), left aligned; eyebrow and body `text/secondary`. 2rem between the three on all screens.
+- Fluid 393 to 1440: top padding 64 to 120, bottom 64 to 80, title 32 to 56 (`g-h1`).
+- Motion: one reveal group (eyebrow, title, body). No block JS.
 
