@@ -1,8 +1,8 @@
 import { defineBlock } from '../app/baunfire.js';
 
 export default defineBlock('section.work-stats-bars', (els, baunfire) => {
-    const ITEM = { y: '4rem', duration: 1.5, ease: 'expo.out', stagger: 0.15, start: 'top 75%' };
-    const BAR = { duration: 1.4, ease: 'signature', delay: 0.1, offset: 0.15 };
+    const ITEM = { y: '4rem', duration: 1.5, ease: 'expo.out', stagger: 0.15, start: 'top 90%' };
+    const BAR = { duration: 1.4, ease: 'signature', delay: 0, offset: 0.15 };
     const triggers = [];
 
     const script = () => {
