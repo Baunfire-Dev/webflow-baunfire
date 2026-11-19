@@ -70,11 +70,13 @@ const SOLO = [
     '.itc-wrap',
     '.grid-insights-listing-inner',
     '.cf-list',
+    '.cli-list',
 ];
 
 const TOGETHER = [
     '.itc-content',
     '.cf-item',
+    '.cli-item',
 ];
 
 const FOLLOW = [
