@@ -1,8 +1,9 @@
 import { defineBlock } from '../app/baunfire.js';
 import { onIntro, introAt } from '../helpers/intro.js';
+import { isUnderHero } from '../helpers/under-hero.js';
 
 export default defineBlock('section.home-logo-garden', (els, baunfire) => {
-    const ROW = { y: '1em', duration: 1.5, ease: 'expo.out', stagger: 0.1, offset: 0.4325, start: 'top 75%' };
+    const ROW = { y: '4em', introY: '1em', duration: 1.5, ease: 'expo.out', stagger: 0.1, offset: 0.4325, start: 'top 75%' };
     const cleanups = [];
 
     const script = () => {
@@ -50,9 +51,10 @@ export default defineBlock('section.home-logo-garden', (els, baunfire) => {
         const rows = getRows(items);
         const playRows = (tl, at = 0) => rows.forEach((row, i) => tl.add(reveal(row), at + i * ROW.stagger));
 
-        baunfire.ctx.add(() => gsap.set(items, { y: ROW.y, autoAlpha: 0 }));
+        const intro = isUnderHero(self) && logos.getBoundingClientRect().top < window.innerHeight;
+        baunfire.ctx.add(() => gsap.set(items, { y: intro ? ROW.introY : ROW.y, autoAlpha: 0 }));
 
-        if (logos.getBoundingClientRect().top < window.innerHeight) {
+        if (intro) {
             cleanups.push(onIntro(self, {
                 add: (tl) => playRows(tl, introAt(tl, ROW.offset)),
                 show: () => baunfire.ctx.add(() => playRows(gsap.timeline())),
