@@ -171,3 +171,25 @@
 		}
 	}
 }
+
+.g-header[data-theme-nav="light"] {
+	--_theme---surface--page: var(--_palette---neutral--white);
+	--_theme---text--primary: var(--_palette---neutral--black);
+	--_theme---text--secondary: var(--_palette---neutral--sub-copy);
+	--_theme---border--default: var(--_palette---neutral--hairline);
+}
+
+.g-header[data-theme-nav="dark"] {
+	--_theme---surface--page: var(--_palette---neutral--black);
+	--_theme---text--primary: var(--_palette---neutral--white);
+	--_theme---text--secondary: var(--_palette---neutral--line-art);
+	--_theme---border--default: var(--_palette---neutral--dark-gray);
+}
+
+body[data-theme-ready] .g-header {
+	transition:
+		--_theme---surface--page 0.7s var(--ease-neutral),
+		--_theme---text--primary 0.7s var(--ease-neutral),
+		--_theme---text--secondary 0.7s var(--ease-neutral),
+		--_theme---border--default 0.7s var(--ease-neutral);
+}

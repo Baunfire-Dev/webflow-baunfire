@@ -1,0 +1,3 @@
+section.work-hero-full-bleed {
+	@apply overflow-x-clip overflow-y-visible contain-none;
+}

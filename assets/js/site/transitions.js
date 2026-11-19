@@ -2,6 +2,8 @@ import baunfire from '../app/baunfire.js';
 import { fontsReady } from '../helpers/fonts.js';
 
 const LOCK_TIMEOUT = 10000;
+const SCROLL_KEY = 'baunfire:scroll';
+const RESTORE_ON = ['reload', 'back_forward'];
 
 export const Transitions = {
     ready: false,
@@ -22,6 +24,8 @@ export const Transitions = {
 
         baunfire.transitions = true;
         history.scrollRestoration = 'manual';
+        ScrollTrigger.clearScrollMemory('manual');
+        window.addEventListener('pagehide', () => this.saveScroll());
         document.body.setAttribute('data-barba', 'wrapper');
 
         barba.hooks.beforeEnter((data) => {
@@ -134,6 +138,7 @@ export const Transitions = {
 
     async once(container) {
         this.resetPage(container);
+        this.restoreScroll();
         await baunfire.mount(container);
         await fontsReady();
         this.hidePanel();
@@ -168,6 +173,33 @@ export const Transitions = {
         tl.call(() => this.resetPage(next), null, 0.4);
 
         return new Promise((resolve) => tl.call(resolve, null, 0.4));
+    },
+
+    saveScroll() {
+        try {
+            sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ path: this.path(), y: window.scrollY }));
+        } catch (e) {}
+    },
+
+    savedScroll() {
+        const nav = performance.getEntriesByType?.('navigation')[0];
+        if (!nav || !RESTORE_ON.includes(nav.type)) return 0;
+
+        try {
+            const saved = JSON.parse(sessionStorage.getItem(SCROLL_KEY));
+            return saved?.path === this.path() ? Number(saved.y) || 0 : 0;
+        } catch (e) {
+            return 0;
+        }
+    },
+
+    restoreScroll() {
+        const y = this.savedScroll();
+        if (!y) return;
+
+        const top = Math.min(y, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo(0, top);
+        baunfire.lenis?.scrollTo(top, { immediate: true, force: true });
     },
 
     resetPage(container) {
