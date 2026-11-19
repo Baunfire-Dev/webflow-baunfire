@@ -1,0 +1,17 @@
+.content-testimonials {
+	overflow-x: clip;
+
+	[data-carousel-track] {
+		user-select: none;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		[data-carousel-track] {
+			cursor: grab;
+		}
+
+		[data-carousel-track]:active {
+			cursor: grabbing;
+		}
+	}
+}
