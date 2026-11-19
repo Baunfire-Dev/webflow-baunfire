@@ -624,7 +624,7 @@ Structure: `.careers-content-inner[data-reveal-group] > Rich Text .crc-body.g-ri
 
 - Prop: Content (rich text), bound on the template to the Careers **Content** field (rich text: paragraphs, Heading 2, numbered and bullet lists, links). The 5 roles have the Figma sample text.
 - Layout: 672px column (`42rem`) centered, no top padding (the hero's 96px sits above), bottom 64 to 120.
-- Styles: the shared `g-rich-text` (Rich Text Styles) plus careers overrides in a page embed "Careers rich text" on the Careers Template only, after Global Styles (moved out of Global Styles Nov 19 2026; Harvey, Nov 18 2026: follow the careers Figma, which differs from the insight frames): lists 16 to 20px, line height 28.8 to 40px, indent 24 to 30px, tracking -0.16 to -0.4px (insight lists stay 20px); space before an H2 120px on mobile to 96px on desktop (insight is 96 to 120). Everything else (16px gray paragraphs, black underlined links, H2 40 to 28, 64px around lists, 32px after headings) comes from `g-rich-text`. Checked in the browser at 1440 and 393.
+- Styles: the shared `g-rich-text` (Rich Text Styles), the same as Insight Article (Harvey, Nov 19 2026). The careers-only overrides (lists 16 to 20px, space before an H2 120 to 96px, from the careers Figma) were removed with their page embed, so lists are 20px and the space before an H2 is 96 to 120px like the blog.
 - Motion: the text fades up as one block, like Insight Article.
 
 ## Careers form
@@ -648,15 +648,8 @@ Code embed named **Rich Text Styles** (element `c13da5c5-973e-7fa3-17dc-0431f77b
 - Bold is Graphik Medium (`b, strong { font-weight: 500 }`, first rule of the embed, sitewide; Rich, Nov 2026): only Regular (400) and Medium (500) Graphik are uploaded, so Webflow's default bold (700) made the browser fake a bold on top of Medium, which looked smeared in the Designer. The repo's `global.css` already set 500 for the live site; the embed makes the Designer match.
 - Content warnings (Rich, Nov 2026): in the Designer (`html.wf-design-mode`) and, for the blog article body (`.ia-body`), on the live site too (Rich, Nov 2026: visible to every visitor; the FAQs warnings stay Designer only because the live page rebuilds the FAQs and drops bad rows), bad structure gets a 4px red bar in the left margin over a light red wash (a little wider than the element) and a solid red pill with a white dot at the end of the heading (top left corner on images) with a short label (Rich, Nov 2026, replaced the dashed outline and black pill): Use H2, not H1 (the post title is the page H1); Add an H2 above this (H3 before any H2); Add an H3 above this (H4 with no H3 above it or right after an H2); Use H2, H3 or H4 (H5/H6); Empty heading; Add alt text (images). In the FAQs field: Make this an H3, Hidden, add a question above (text before the first question), Add an answer. CSS sibling rules, so a skipped level is caught in those common cases, not every possible order.
 - FAQ accordion look for Insight Article (`.ia-faq*`, built by JS, see below) and the Final Thoughts default/custom swap (`[data-ift]`, see below).
-<<<<<<< HEAD
-<<<<<<< HEAD
-- To change these styles, edit the embed in the Rich Text Styles component (Designer), not the repo.
-- Careers overrides (`.crc-body.g-rich-text`) live in the "Careers rich text" embed on the Careers Template page, not in Global Styles (see Careers content).
-=======
-=======
->>>>>>> 62a10f24a72a62f586bea6f957c218d2f9cf4251
 - To change these styles, edit the Rich Text Styles embed inside Global Styles (Designer), not the repo.
-- Careers overrides (`.crc-body.g-rich-text`) live in their own Global Styles embed, "Careers rich text" (see Careers content).
+- Careers Content uses plain `g-rich-text`, same as Insight Article (Harvey, Nov 19 2026; its own overrides embed was removed).
 
 ## Insight Article
 
@@ -721,13 +714,8 @@ Structure: `.work-stats-bars-inner[data-reveal-group] > p.wsb-eyebrow.g-eyebrow 
 - Layout 768 and up: bars in one row, each `flex: 1 1 0` so 1 to n fill the width, gap 4rem. 767 and below: stacked (gap 2rem), bars max 12.5625rem wide, 1px `border/default` line on top.
 - Bars: 1.5rem tall, 0.25rem apart, right corners 0.375rem, Before `neutral/line-art`, After `brand/lavender`.
 - Fluid 393 to 1440: top and bottom padding 64 to 120, number to label 8 to 16, text to bars 8 to 32, number 32 to 56 (`g-h1`). Eyebrow to bars 2.5rem.
-<<<<<<< HEAD
-- Motion: the reveal group fades the eyebrow only (the slot has `data-ignore`). `assets/js/blocks/work-stats-bars.js` owns the items: each fades up 4rem (1.5s `expo.out`) when it reaches 75% of the screen, items entering together stagger 0.15s, and each item's bars grow in width from 0 at the same time (1.4s `signature`, 0.1s after the fade starts, After 0.15s after Before). Width, not clip-path, so the rounded end shows the whole way. Reduced motion or already scrolled past: everything shows at once.
-- Designer: the "Designer styles" embed in Global Styles sizes the bars from `data-wsb-size` (`attr()`), so the Designer shows real lengths, and lays the items out in a row even if the Designer drops the slot wrapper.
-=======
 - Motion: the reveal group fades the eyebrow only (the slot has `data-ignore`). `assets/js/blocks/work-stats-bars.js` owns the items: each fades up 4rem (1.5s `expo.out`) when it reaches 90% of the screen, items entering together stagger 0.15s, and each item's bars grow in width from 0 at the same time (1.4s `signature`, starting with the fade, After 0.15s after Before). Width, not clip-path, so the rounded end shows the whole way. Reduced motion or already scrolled past: everything shows at once.
-- Designer: the Designer layouts embed in Global Styles sizes the bars from `data-wsb-size` (`attr()`), so the Designer shows real lengths, and lays the items out in a row even if the Designer drops the slot wrapper.
->>>>>>> 62a10f24a72a62f586bea6f957c218d2f9cf4251
+- Designer: the "Designer styles" embed in Global Styles sizes the bars from `data-wsb-size` (`attr()`), so the Designer shows real lengths, and lays the items out in a row even if the Designer drops the slot wrapper.
 
 ## Work Image Full Bleed
 
