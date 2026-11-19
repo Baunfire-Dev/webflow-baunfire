@@ -9,7 +9,6 @@ export const Global = {
     mount(els, baunfire, container) {
         this.handleCurrentYear();
         this.handleAnchorLinks(container);
-        this.handleBgColors(container);
         return this.observeCollectionLists(container);
     },
 
@@ -47,14 +46,6 @@ export const Global = {
             height = next;
             refresh.restart(true);
         }).observe(document.body);
-    },
-
-    handleBgColors(root = document) {
-        root.querySelectorAll('[data-bg-color]').forEach((el) => {
-            const value = el.dataset.bgColor.trim();
-            const color = value && !value.startsWith('#') ? `#${value}` : value;
-            if (/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(color)) el.style.backgroundColor = color;
-        });
     },
 
     handleAnchorLinks(root = document) {

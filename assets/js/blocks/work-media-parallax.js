@@ -8,9 +8,9 @@ export default defineBlock('section.work-media-parallax', (els) => {
         scrub: true,
         ease: 'none',
         items: {
-            first: { from: 4, to: -4 },
-            second: { from: 14, to: -14 },
-            third: { from: 8, to: -8 },
+            first: { from: -10, to: 14 },
+            second: { from: 0, to: -100 },
+            third: { from: 20, to: -10 },
         },
     };
 
