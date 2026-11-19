@@ -171,3 +171,17 @@
 		}
 	}
 }
+
+.g-header[data-theme-nav="light"] {
+	--_theme---surface--page: var(--_palette---neutral--white);
+	--_theme---text--primary: var(--_palette---neutral--black);
+	--_theme---text--secondary: var(--_palette---neutral--sub-copy);
+	--_theme---border--default: var(--_palette---neutral--hairline);
+}
+
+.g-header[data-theme-nav="dark"] {
+	--_theme---surface--page: var(--_palette---neutral--black);
+	--_theme---text--primary: var(--_palette---neutral--white);
+	--_theme---text--secondary: var(--_palette---neutral--line-art);
+	--_theme---border--default: var(--_palette---neutral--dark-gray);
+}

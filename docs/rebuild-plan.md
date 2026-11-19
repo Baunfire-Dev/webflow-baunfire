@@ -65,6 +65,8 @@ Built (details in `components.md`):
 
 - Blog post page body (Nov 2026): Insight Article (article rich text + per-post FAQs, `blocks/insight-article.js`) and Insight Final Thoughts (defaults with CMS overrides) on the Blogs Template, styles in the Rich Text Styles embed inside Global Styles. New Blogs fields: FAQs, Final Thoughts Title / Paragraph / CTA Text / CTA Link. Waiting on Rich in the Designer: drag both sections between Hero Insight Detail and Related articles (they landed at the end), real Final Thoughts copy.
 
+- Work detail pages (Nov 2026): static pages in the work folder, Case Studies is storage (see `decisions.md`). Built on `/work/soundhound`: Work Hero Full Bleed (`blocks/work-hero-full-bleed.js`, parallax and image sizes), Work Overview Two Column (Services list still to drag into its slot), Work Stats Bars (`blocks/work-stats-bars.js`, bars grow on view). Next: Work Image Full Bleed, Work Text Half, Work Carousel Centered, Work Text Media Split, Work Media Wide Caption, Work Media Two Column, Work Quote Centered, Work Cards Three Column.
+
 Uncommitted in the repo right now: `hero-homepage.js` (`ELLIPSE.start` -6) and `custom.min.js`.
 
 - Client Logos CMS has the 12 logos from Figma (Ambi Robotics, Camunda, Google, Human, Lumana, Matson, Netgear, Omron, Rent, SoundHound AI, SymphonyAI, Uber), set to publish with the site.
