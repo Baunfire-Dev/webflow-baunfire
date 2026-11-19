@@ -1,0 +1,112 @@
+.careers-form {
+	.crf-embed {
+		--hsf-global__font-family: var(--_typography---font--body);
+		--hsf-global__font-size: 1rem;
+		--hsf-global__color: var(--_theme---text--primary);
+		--hsf-global-error__color: var(--_theme---text--secondary);
+		--hsf-background__background-color: transparent;
+		--hsf-background__padding: 0;
+		--hsf-row__horizontal-spacing: 1rem;
+		--hsf-row__vertical-spacing: 1rem;
+		--hsf-module__vertical-spacing: 0.5rem;
+		--hsf-richtext__font-family: var(--_typography---font--body);
+		--hsf-richtext__font-size: 1rem;
+		--hsf-richtext__color: var(--_theme---text--primary);
+		--hsf-heading__font-family: var(--_typography---font--heading);
+		--hsf-heading__color: var(--_theme---text--primary);
+		--hsf-field-label__font-family: var(--_typography---font--body);
+		--hsf-field-label__font-size: 0.875rem;
+		--hsf-field-label__color: var(--_theme---text--primary);
+		--hsf-field-label-requiredindicator__color: var(--_theme---text--primary);
+		--hsf-field-description__font-family: var(--_typography---font--body);
+		--hsf-field-description__font-size: 0.875rem;
+		--hsf-field-description__color: var(--_theme---text--secondary);
+		--hsf-field-footer__font-family: var(--_typography---font--body);
+		--hsf-field-footer__color: var(--_theme---text--secondary);
+		--hsf-field-input__font-family: var(--_typography---font--body);
+		--hsf-field-input__font-size: 1rem;
+		--hsf-field-input__color: var(--_theme---text--primary);
+		--hsf-field-input__background-color: var(--_palette---neutral--white);
+		--hsf-field-input__placeholder-color: var(--_theme---text--primary);
+		--hsf-field-input__border-color: var(--_palette---neutral--line-art);
+		--hsf-field-input__border-width: 1px;
+		--hsf-field-input__border-style: solid;
+		--hsf-field-input__border-radius: var(--_spacing---radius--base);
+		--hsf-field-input__padding: 0.9375rem 1rem;
+		--hsf-field-textarea__font-family: var(--_typography---font--body);
+		--hsf-field-textarea__font-size: 1rem;
+		--hsf-field-textarea__color: var(--_theme---text--primary);
+		--hsf-field-textarea__background-color: var(--_palette---neutral--white);
+		--hsf-field-textarea__placeholder-color: var(--_theme---text--primary);
+		--hsf-field-textarea__border-color: var(--_palette---neutral--line-art);
+		--hsf-field-textarea__border-width: 1px;
+		--hsf-field-textarea__border-style: solid;
+		--hsf-field-textarea__border-radius: var(--_spacing---radius--base);
+		--hsf-field-textarea__padding: 1.4375rem 1.5rem;
+		--hsf-erroralert__font-family: var(--_typography---font--body);
+		--hsf-erroralert__font-size: 0.875rem;
+		--hsf-erroralert__color: var(--_theme---text--secondary);
+		--hsf-infoalert__font-family: var(--_typography---font--body);
+		--hsf-infoalert__color: var(--_theme---text--primary);
+
+		.hsfc-TextInput,
+		.hsfc-TextareaInput {
+			line-height: 1.8;
+			letter-spacing: -0.01rem;
+			outline: none;
+			box-shadow: none;
+			transition: border-color 0.4s var(--ease-neutral);
+
+			&:focus,
+			&[aria-invalid="true"] {
+				border-color: var(--_palette---brand--lavender);
+			}
+
+			&::placeholder {
+				opacity: 1;
+			}
+		}
+
+		.hsfc-TextareaInput {
+			display: block;
+			min-height: 14.5625rem;
+			resize: vertical;
+		}
+
+		.hsfc-Row:has(+ .hsfc-NavigationRow) {
+			margin-bottom: 0;
+		}
+
+		.hsfc-FieldLabel:has(> span:empty) {
+			display: none;
+		}
+
+		.hsfc-ErrorAlert {
+			margin-top: 0.5rem;
+			line-height: 1.6;
+		}
+
+		.hsfc-NavigationRow__Buttons {
+			display: none;
+		}
+
+		.hsfc-NavigationRow:has(.hsfc-NavigationRow__Alerts:empty) {
+			display: none;
+		}
+	}
+
+	.crf-submit {
+		width: 15rem;
+		border: 0;
+		font: inherit;
+
+		&[disabled] {
+			cursor: wait;
+			opacity: 0.6;
+		}
+	}
+}
+
+html:not(.wf-design-mode) .careers-form .crf-form:not([data-hubspot-ready]) :is(.crf-note, .crf-actions) {
+	display: none;
+}
