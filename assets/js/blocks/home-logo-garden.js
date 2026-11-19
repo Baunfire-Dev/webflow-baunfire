@@ -30,12 +30,21 @@ export default defineBlock('section.home-logo-garden', (els, baunfire) => {
         clearProps: 'opacity,visibility,transform',
     });
 
+    const handleGroup = (logos) => {
+        const group = logos.closest('[data-reveal-group]');
+        if (!group) return;
+
+        const others = [...group.children].filter(child => child !== logos && child.getClientRects().length);
+        if (!others.length) group.removeAttribute('data-reveal-group');
+    };
+
     const handleRows = (self) => {
         const logos = self.querySelector('.hlg-logos');
         const items = [...self.querySelectorAll('.hlg-item')];
         if (!logos || !items.length) return;
 
         logos.dataset.ignore = 'true';
+        handleGroup(logos);
         if (window.__reduceMotion?.matches) return;
 
         const rows = getRows(items);
