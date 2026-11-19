@@ -5,3 +5,9 @@
 body[data-theme-nav="dark"] .hlg-logo {
 	filter: saturate(0%) invert(100%);
 }
+
+@media (min-width: 992px) {
+	section.secondary-hero + section.home-logo-garden {
+		margin-top: calc(-1 * min(100svh, 60rem) * 0.1856 - clamp(0rem, -0.7507rem + 3.0564vw, 2rem));
+	}
+}

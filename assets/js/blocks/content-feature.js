@@ -1,23 +1,15 @@
 import { defineBlock } from '../app/baunfire.js';
+import { fadeUnderHero } from '../helpers/under-hero.js';
 
 export default defineBlock('section.content-feature', (els) => {
     const LOTTIE = { src: 'https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js', play: 0.25 };
-    const HERO = 'section.secondary-hero';
     const cleanups = [];
 
     const script = () => {
         els.forEach(self => {
-            handleHead(self);
+            fadeUnderHero(self, '.cf-head');
             handleLotties(self);
         });
-    };
-
-    const handleHead = (self) => {
-        const head = self.querySelector('.cf-head');
-        if (!head || !self.previousElementSibling?.matches(HERO)) return;
-
-        head.removeAttribute('data-reveal-group');
-        head.dataset.reveal = 'fade';
     };
 
     const handleLotties = (self) => {
