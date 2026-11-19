@@ -651,13 +651,13 @@ Structure: `.grid-insights-listing-inner[data-reveal-group] > .gil-head > p.gil-
 
 Section (Class `simple-centered-text`, Top and Bottom None, named "Simple Centered Text") > component **Simple Centered Text Inner** (`6d772de5-5e80-f37f-c382-27d1a305c86b`, group 4 - Section Partials). Figma Services `3396:63373` (top of Services listing, `I3620:89066;3396:63933`), mobile `3641:130094` ("Before scroll"). Reusable on any page.
 
-Structure: `.simple-centered-text-inner > .sct-content[data-reveal-group] > Title (H2 variant)`.
+Structure: `.simple-centered-text-inner > .sct-content[data-reveal="fade"] > Title (H2 variant)`.
 
 - Props: Title (rich text, Content). Set the block to Heading 2, Shift + Enter after the first sentence, italic = serif italic ("ends with results"), bold = lavender.
 - Layout: centered, max 46.875rem (750px). 767 and below: left aligned, max 18.5rem (Figma wraps it to 4 lines). Title 32 to 56px (Title H2 variant).
-- Spacing: top 64 to 120 (fluid), bottom 7.5rem.
+- Spacing: top 64 to 120 (fluid), bottom 7.5rem. Right under a Secondary Hero (Rich, Nov 2026, same as About's Images Marquee and the Work page listing), 992 and up the section is pulled up into the hero so the heading starts at about 75% of the screen: `section.secondary-hero + section.simple-centered-text`, `margin-top: calc(-1 * min(100svh, 60rem) * 0.1856 - its top padding)` in `blocks/simple-centered-text.css`. 991 and below it sits right under the hero (Figma mobile).
 - Color change (Rich, Nov 2026: black by default, cream on scroll): no block code. On Services the Section is Theme dark, Background lavender (black with the lavender glow at the bottom, like the hero above); the next section (Content Feature) is light / cream, so the page turns cream as it crosses the middle of the screen (`theme.js`).
-- Motion: reveal group fades the heading up. No block JS.
+- Motion (Rich, Nov 2026, same as About's Images Marquee): `data-reveal="fade"`, so when it's on screen at load it fades up 1em with the page intro, 0.4325s before the hero heading finishes (`INTRO.fade`, 1.5s `expo.out`); further down the page it fades up when it reaches the trigger. No block JS.
 
 ## Work Hero Full Bleed
 
