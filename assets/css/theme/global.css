@@ -131,6 +131,10 @@ body[data-theme-ready] {
 		--_theme---border--default 0.7s var(--ease-neutral);
 }
 
+html {
+	-webkit-tap-highlight-color: transparent;
+}
+
 button, [type="button"], [type="reset"] {
     @apply !outline-none;
 }

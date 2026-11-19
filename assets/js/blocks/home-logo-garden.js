@@ -1,8 +1,9 @@
 import { defineBlock } from '../app/baunfire.js';
 import { onIntro, introAt } from '../helpers/intro.js';
+import { isUnderHero } from '../helpers/under-hero.js';
 
 export default defineBlock('section.home-logo-garden', (els, baunfire) => {
-    const ROW = { y: '1em', duration: 1.5, ease: 'expo.out', stagger: 0.1, offset: 0.4325, start: 'top 75%' };
+    const ROW = { y: '4em', introY: '1em', duration: 1.5, ease: 'expo.out', stagger: 0.1, offset: 0.4325, start: 'top 75%' };
     const cleanups = [];
 
     const script = () => {
@@ -30,36 +31,43 @@ export default defineBlock('section.home-logo-garden', (els, baunfire) => {
         clearProps: 'opacity,visibility,transform',
     });
 
+    const handleGroup = (logos) => {
+        const group = logos.closest('[data-reveal-group]');
+        if (!group) return;
+
+        const others = [...group.children].filter(child => child !== logos && child.getClientRects().length);
+        if (!others.length) group.removeAttribute('data-reveal-group');
+    };
+
     const handleRows = (self) => {
         const logos = self.querySelector('.hlg-logos');
         const items = [...self.querySelectorAll('.hlg-item')];
         if (!logos || !items.length) return;
 
         logos.dataset.ignore = 'true';
+        handleGroup(logos);
         if (window.__reduceMotion?.matches) return;
 
         const rows = getRows(items);
-        const fold = window.innerHeight;
-        const now = rows.filter(row => row[0].getBoundingClientRect().top < fold);
-        const later = rows.filter(row => !now.includes(row));
+        const playRows = (tl, at = 0) => rows.forEach((row, i) => tl.add(reveal(row), at + i * ROW.stagger));
 
-        baunfire.ctx.add(() => gsap.set(items, { y: ROW.y, autoAlpha: 0 }));
+        const intro = isUnderHero(self) && logos.getBoundingClientRect().top < window.innerHeight;
+        baunfire.ctx.add(() => gsap.set(items, { y: intro ? ROW.introY : ROW.y, autoAlpha: 0 }));
 
-        if (now.length) {
+        if (intro) {
             cleanups.push(onIntro(self, {
-                add: (tl) => now.forEach((row, i) => tl.add(reveal(row), introAt(tl, ROW.offset) + i * ROW.stagger)),
-                show: () => baunfire.ctx.add(() => now.forEach((row, i) => reveal(row).delay(i * ROW.stagger))),
+                add: (tl) => playRows(tl, introAt(tl, ROW.offset)),
+                show: () => baunfire.ctx.add(() => playRows(gsap.timeline())),
             }));
+            return;
         }
 
-        later.forEach(row => {
-            baunfire.ctx.add(() => ScrollTrigger.create({
-                trigger: row[0],
-                start: ROW.start,
-                once: true,
-                onEnter: () => baunfire.ctx.add(() => reveal(row)),
-            }));
-        });
+        baunfire.ctx.add(() => ScrollTrigger.create({
+            trigger: logos,
+            start: ROW.start,
+            once: true,
+            onEnter: () => baunfire.ctx.add(() => playRows(gsap.timeline())),
+        }));
     };
 
     script();
