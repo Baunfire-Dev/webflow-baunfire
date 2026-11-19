@@ -4,6 +4,8 @@ const setupHeader = (header, baunfire) => {
     const links = header.querySelectorAll('a[href]');
     const desktopMq = window.matchMedia('(min-width: 992px)');
     const scroll = { last: 0, threshold: 10, top: 50, direction: '', started: '' };
+    const CLOSE_FALLBACK = 1500;
+    let closeTimer = null;
 
     const script = () => {
         handleMenu();
@@ -21,7 +23,8 @@ const setupHeader = (header, baunfire) => {
 
     const handleMenu = () => {
         toggles.forEach(toggle => toggle.addEventListener('click', () => setOpen(!isOpen())));
-        links.forEach(link => link.addEventListener('click', () => setOpen(false)));
+        links.forEach(link => link.addEventListener('click', (e) => handleLinkClick(e, link)));
+        document.addEventListener('baunfire:enter', closeAfterNavigate);
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && isOpen()) setOpen(false);
@@ -30,6 +33,25 @@ const setupHeader = (header, baunfire) => {
         desktopMq.addEventListener('change', (e) => {
             if (e.matches && isOpen()) setOpen(false);
         });
+    };
+
+    const willNavigate = (e, link) => {
+        if (!baunfire.Transitions?.ready || typeof barba === 'undefined') return false;
+        const href = barba.dom.getHref(link);
+        return Boolean(href) && !barba.prevent.checkLink(link, e, href);
+    };
+
+    const handleLinkClick = (e, link) => {
+        if (!isOpen()) return;
+        if (!willNavigate(e, link)) return setOpen(false);
+
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => setOpen(false), CLOSE_FALLBACK);
+    };
+
+    const closeAfterNavigate = () => {
+        clearTimeout(closeTimer);
+        if (isOpen()) setOpen(false);
     };
 
     const handleScroll = () => {

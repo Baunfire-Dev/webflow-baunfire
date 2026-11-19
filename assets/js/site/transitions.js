@@ -30,6 +30,7 @@ export const Transitions = {
 
         barba.hooks.beforeEnter((data) => {
             if (!this.ready) return;
+            document.dispatchEvent(new CustomEvent('baunfire:enter'));
             gsap.set(data.next.container, { position: 'fixed', top: 0, left: 0, right: 0 });
             baunfire.lenis?.stop();
             baunfire.Theme?.preview(data.next.container);

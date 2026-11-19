@@ -159,7 +159,7 @@
 		}
 
 		&-link .g-header-dot {
-			transform: translate(-3em, -50%) rotate(0.001deg);
+			transform: translate(calc(-1rem - 0.25em), -50%) rotate(0.001deg);
 		}
 
 		&-link:is(.w--current, [aria-current="page"]) .g-header-dot {
@@ -191,5 +191,6 @@ body[data-theme-ready] .g-header {
 		--_theme---surface--page 0.7s var(--ease-neutral),
 		--_theme---text--primary 0.7s var(--ease-neutral),
 		--_theme---text--secondary 0.7s var(--ease-neutral),
-		--_theme---border--default 0.7s var(--ease-neutral);
+		--_theme---border--default 0.7s var(--ease-neutral),
+		--g-header-open var(--g-header-fade);
 }
