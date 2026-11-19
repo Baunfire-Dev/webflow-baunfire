@@ -1,0 +1,38 @@
+import { defineBlock } from '../app/baunfire.js';
+
+export default defineBlock('section.work-hero-full-bleed', (els) => {
+    const PARALLAX = { y: 50, dark: 0.5, ease: 'parallax', start: 'clamp(top top)', end: 'clamp(bottom top)' };
+
+    const mm = gsap.matchMedia();
+
+    const script = () => {
+        els.forEach(self => {
+            handleParallax(self);
+        });
+    };
+
+    const handleParallax = (self) => {
+        const media = self.querySelector('.whfb-media');
+        const inner = self.querySelector('.whfb-media-inner');
+        const dark = self.querySelector('.whfb-dark');
+        if (!media || !inner) return;
+
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: media,
+                    start: PARALLAX.start,
+                    end: PARALLAX.end,
+                    scrub: true
+                }
+            });
+
+            tl.to(inner, { yPercent: PARALLAX.y, ease: PARALLAX.ease });
+            if (dark) tl.to(dark, { opacity: PARALLAX.dark, ease: PARALLAX.ease }, '<');
+        });
+    };
+
+    script();
+
+    return () => mm.revert();
+});

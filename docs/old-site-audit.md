@@ -175,3 +175,17 @@ Every behavior in the old build, where it's used, and how we rebuild it. The old
 
 Build order suggestion: shared pieces first as each section needs them (Media with section 1, card hover with section 3), so later sections only add their own block.
 
+### Work detail page map (V1 reference: /work/sapphire)
+
+The V2 design is different, so this is motion reference only.
+
+| V1 section | What it does | Motion |
+| --- | --- | --- |
+| case-header (dark) | H1, intro, full-width media at the bottom | H1 `h-split` (words, our `words`), intro `split` (lines), media `fade`. Media parallax (`initCaseParallax`, index.js ~1277): scrubbed from media top at screen top to media bottom at screen top, inner moves `yPercent: 50` inside a clipped frame, black overlay goes 0 to 0.5 opacity, ease `0.2, 0, 0.5, 0.5` (our `--ease-parallax`) |
+| case-intro | Eyebrow, large text, live site link, Services (CMS list) | one `data-reveal-group` |
+| case-media | Image or video rows (2:1, 4:5 + 5:4) | `data-reveal-group` with a nested list, items stagger |
+| case-quote (skyblue background) | Quote card: text, author photo, name, role | card is one `data-reveal-group` |
+| work-grid is--case (lavender, dark) | "Recent work" cards with hover video, cursor "View case study", Explore all work | reveal group; it does not hide the current project |
+| prefooter | Large CTA | same as Home |
+
+All V1 media slots take an image or an autoplay video (`initMediaSetup`, loads when in view).
