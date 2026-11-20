@@ -71,9 +71,8 @@
 }
 
 .consent_prefs_form-block {
-	opacity: 0;
 	transform: translateY(2rem);
-	transition: opacity 0.7s var(--ease-neutral), transform 0.7s var(--ease-signature);
+	transition: transform 0.5s var(--ease-signature);
 }
 
 [fs-consent-active] > .consent_prefs_popup > :is(.consent_prefs_overlay, .consent_prefs_form-block) {
@@ -87,7 +86,6 @@
 	}
 
 	[fs-consent-active] > .consent_prefs_popup > .consent_prefs_form-block {
-		opacity: 0;
 		transform: translateY(2rem);
 	}
 }
