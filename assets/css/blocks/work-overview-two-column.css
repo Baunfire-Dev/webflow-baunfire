@@ -5,4 +5,5 @@ section.work-overview-two-column {
 	--_theme---border--default: var(--_palette---neutral--hairline);
 	background-color: var(--_palette---neutral--white);
 	color: var(--_theme---text--primary);
+	margin-bottom: 0;
 }
