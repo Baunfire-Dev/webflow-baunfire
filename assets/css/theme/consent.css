@@ -22,12 +22,16 @@
 	height: auto;
 }
 
-:is(.consent_button_reject, .consent_button_prefs-submit, .consent_prefs_close, .consent_prefs_open-button, .consent_prefs_checkbox-field) {
-	transition: background-color 0.7s var(--ease-neutral), color 0.7s var(--ease-neutral);
+:is(.consent_button_reject, .consent_button_prefs-submit, .consent_prefs_close, .consent_prefs_open-button) {
+	transition: background-color 0.3s var(--ease-neutral), color 0.3s var(--ease-neutral);
+}
+
+.consent_prefs_checkbox-field {
+	transition: background-color 0.7s var(--ease-neutral);
 }
 
 .consent_button_prefs {
-	transition: color 0.7s var(--ease-neutral);
+	transition: color 0.3s var(--ease-neutral);
 }
 
 .consent_prefs_checkbox-toggle {
