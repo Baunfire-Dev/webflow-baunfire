@@ -734,7 +734,7 @@ Structure: `.work-overview-two-column-inner > .wotc-content[data-reveal-group] >
 - Fluid 393 to 1440: top padding 48 to 120, bottom (above the divider) 64 to 120, stats gap 64 to 96 (rows 32), stats to button 32 to 96, number 48 to 56 (`g-h1` combo override).
 - Spacing update (Figma `NztXxlg0nfuJ3PM5Y8OE0F` node `5491:30486`, Rich, Nov 20 2026): lead max 46rem (736px, four lines like Figma; was 870px), eyebrow to lead 1rem, lead to stats 52 to 76px, number to label 0.5rem, Services eyebrow to list 1.75rem. Figma trims the eyebrow, lead and numbers to their cap height and baseline, so these margins are smaller than Figma's gaps; at 1440 the visible gaps measure 32, 96, 16 and 32 like Figma.
 - Motion (V1 `case-intro`): one reveal group, the main column then Services. No block JS.
-- Bottom line (`.wotc-content` border) uses the theme color `border/default` (Rich, Nov 21 2026): hairline on light, dark gray on dark, fading with the page. A fixed `neutral/hairline` showed as a bright white line while the page was still dark from the hero.
+- Always white (Rich, Nov 21 2026): only the hero above it is dark, so this section never fades from black. `blocks/work-overview-two-column.css` gives the section a white background and pins the four theme variables to their light values (white, black, sub-copy, hairline) on the section itself, so its text, secondary text and bottom line (`.wotc-content` border, `border/default`) are light-theme from the first pixel while the page behind is still dark. The nav still switches at the section's top as before.
 
 ## Work Stats Bars
 

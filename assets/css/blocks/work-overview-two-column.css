@@ -1,0 +1,8 @@
+section.work-overview-two-column {
+	--_theme---surface--page: var(--_palette---neutral--white);
+	--_theme---text--primary: var(--_palette---neutral--black);
+	--_theme---text--secondary: var(--_palette---neutral--sub-copy);
+	--_theme---border--default: var(--_palette---neutral--hairline);
+	background-color: var(--_palette---neutral--white);
+	color: var(--_theme---text--primary);
+}
