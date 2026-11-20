@@ -62,22 +62,27 @@
 
 .consent_opt-in_prefs[fs-consent-element="preferences"] {
 	opacity: 1;
-	transition: display 0.7s allow-discrete;
+	transition: none;
 }
 
 .consent_prefs_overlay {
 	opacity: 0;
-	transition: opacity 0.7s var(--ease-neutral);
 }
 
 .consent_prefs_form-block {
-	transform: translateY(2rem);
-	transition: transform 0.5s var(--ease-signature);
+	opacity: 0;
+	transform: translateY(4rem);
 }
 
-[fs-consent-active] > .consent_prefs_popup > :is(.consent_prefs_overlay, .consent_prefs_form-block) {
+[fs-consent-active] > .consent_prefs_popup > .consent_prefs_overlay {
+	opacity: 1;
+	transition: opacity 0.7s var(--ease-neutral);
+}
+
+[fs-consent-active] > .consent_prefs_popup > .consent_prefs_form-block {
 	opacity: 1;
 	transform: translateY(0);
+	transition: opacity 0.7s var(--ease-neutral), transform 0.7s var(--ease-signature);
 }
 
 @starting-style {
@@ -86,6 +91,7 @@
 	}
 
 	[fs-consent-active] > .consent_prefs_popup > .consent_prefs_form-block {
+		opacity: 0;
 		transform: translateY(2rem);
 	}
 }
