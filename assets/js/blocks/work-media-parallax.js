@@ -10,7 +10,7 @@ export default defineBlock('section.work-media-parallax', (els) => {
         items: {
             first: { from: -10, to: 14 },
             second: { from: 0, to: -100 },
-            third: { from: 20, to: -10 },
+            third: { from: -40, to: 20 },
         },
     };
 
