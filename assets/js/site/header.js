@@ -10,6 +10,7 @@ const setupHeader = (header, baunfire) => {
     const script = () => {
         handleMenu();
         handleScroll();
+        handleButtonSpot();
     };
 
     const isOpen = () => header.dataset.navigationStatus === 'active';
@@ -77,6 +78,25 @@ const setupHeader = (header, baunfire) => {
         scroll.last = window.scrollY;
         setState('up', String(scroll.last > scroll.top));
         window.addEventListener('scroll', update, { passive: true });
+    };
+
+    const handleButtonSpot = () => {
+        const button = header.querySelector('.g-header-button .g-btn');
+        const shifted = button?.closest('.g-header-inner > *');
+        const root = document.documentElement;
+        if (!button || !shifted) return;
+
+        const measure = () => {
+            const box = button.getBoundingClientRect();
+            const { m41, m42 } = new DOMMatrix(getComputedStyle(shifted).transform);
+
+            root.style.setProperty('--g-header-button-top', `${box.top - m42}px`);
+            root.style.setProperty('--g-header-button-right', `${root.clientWidth - box.right + m41}px`);
+            root.style.setProperty('--g-header-button-height', `${box.height}px`);
+        };
+
+        new ResizeObserver(measure).observe(header);
+        measure();
     };
 
     script();

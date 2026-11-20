@@ -22,7 +22,7 @@
 	height: auto;
 }
 
-:is(.consent_button_reject, .consent_button_prefs-submit, .consent_prefs_close, .consent_prefs_open-button) {
+:is(.consent_button_reject, .consent_button_prefs-submit, .consent_prefs_close) {
 	transition: background-color 0.4s var(--ease-neutral), color 0.4s var(--ease-neutral);
 }
 
@@ -89,5 +89,30 @@
 	[fs-consent-active] > .consent_prefs_popup > .consent_prefs_form-block {
 		opacity: 0;
 		transform: translateY(2rem);
+	}
+}
+
+.consent_opt-in_open-prefs[fs-consent-element="fixed-preferences"] {
+	opacity: 1;
+	padding-right: var(--g-header-button-right, 1.25rem);
+	padding-bottom: var(--g-header-button-top, 1.25rem);
+	transition: display 0.7s allow-discrete;
+}
+
+.consent_opt-in_open-prefs .consent_prefs_open-button {
+	height: var(--g-header-button-height, auto);
+	padding: 0 clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem);
+	gap: clamp(0.25rem, 0.1562rem + 0.382vw, 0.5rem);
+	opacity: 0;
+	transition: opacity 0.7s var(--ease-neutral), background-color 0.4s var(--ease-neutral), color 0.4s var(--ease-neutral);
+}
+
+.consent_opt-in_open-prefs[fs-consent-active] .consent_prefs_open-button {
+	opacity: 1;
+}
+
+@starting-style {
+	.consent_opt-in_open-prefs[fs-consent-active] .consent_prefs_open-button {
+		opacity: 0;
 	}
 }
