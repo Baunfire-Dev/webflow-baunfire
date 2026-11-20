@@ -1,13 +1,12 @@
 import { defineBlock } from '../app/baunfire.js';
 
 export default defineBlock('section.work-stats-bars', (els, baunfire) => {
-    const ITEM = { y: '4rem', duration: 1.5, ease: 'expo.out', stagger: 0.15, start: 'top 90%' };
-    const BAR = { duration: 1.4, ease: 'signature', delay: 0, offset: 0.15 };
+    const BAR = { start: 'top 75%', duration: 1.4, ease: 'signature', delay: 0.2, stagger: 0.2, offset: 0.15 };
     const triggers = [];
 
     const script = () => {
         els.forEach(self => {
-            handleItems(self);
+            handleBars(self);
         });
     };
 
@@ -27,38 +26,34 @@ export default defineBlock('section.work-stats-bars', (els, baunfire) => {
             .filter(({ size }) => size > 0);
     };
 
-    const handleEnter = (batch) => {
-        batch.forEach((item, i) => {
-            const delay = i * ITEM.stagger;
-
-            gsap.to(item, { y: 0, autoAlpha: 1, duration: ITEM.duration, ease: ITEM.ease, delay });
-
-            item.wsbBars.forEach(({ bar, size }, j) => {
+    const handleEnter = (items) => {
+        items.forEach((bars, i) => {
+            bars.forEach(({ bar, size }, j) => {
                 gsap.fromTo(bar, { width: '0%' }, {
                     width: `${size}%`,
                     duration: BAR.duration,
                     ease: BAR.ease,
-                    delay: delay + BAR.delay + j * BAR.offset
+                    delay: BAR.delay + i * BAR.stagger + j * BAR.offset
                 });
             });
         });
     };
 
-    const handleItems = (self) => {
-        const items = [...self.querySelectorAll('.wsb-item')];
+    const handleBars = (self) => {
+        const content = self.querySelector('.wsb-content') || self;
+        const items = [...self.querySelectorAll('.wsb-item')].map(handleSizes);
         const still = window.__reduceMotion?.matches || self.getBoundingClientRect().bottom <= 0;
 
-        items.forEach(item => { item.wsbBars = handleSizes(item); });
         if (still || !items.length) return;
 
         baunfire.ctx.add(() => {
-            gsap.set(items, { y: ITEM.y, autoAlpha: 0 });
-            items.forEach(item => gsap.set(item.wsbBars.map(({ bar }) => bar), { width: '0%' }));
+            items.forEach(bars => gsap.set(bars.map(({ bar }) => bar), { width: '0%' }));
 
-            triggers.push(...ScrollTrigger.batch(items, {
-                start: ITEM.start,
+            triggers.push(ScrollTrigger.create({
+                trigger: content,
+                start: BAR.start,
                 once: true,
-                onEnter: (batch) => baunfire.ctx.add(() => handleEnter(batch))
+                onEnter: () => baunfire.ctx.add(() => handleEnter(items))
             }));
         });
     };

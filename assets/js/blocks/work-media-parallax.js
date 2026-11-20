@@ -5,12 +5,12 @@ export default defineBlock('section.work-media-parallax', (els) => {
         query: '(min-width: 992px) and (prefers-reduced-motion: no-preference)',
         start: 'top bottom',
         end: 'bottom top',
-        scrub: 1,
+        scrub: 1.4,
         ease: 'none',
         items: {
-            first: { from: -20, to: 10 },
-            second: { from: 0, to: -100 },
-            third: { from: -30, to: 10 },
+            first: { from: -10, to: 10 },
+            second: { from: 0, to: -50 },
+            third: { from: -20, to: 10 },
         },
     };
 

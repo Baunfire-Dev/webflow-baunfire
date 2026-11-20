@@ -735,14 +735,14 @@ Structure: `.work-overview-two-column-inner > .wotc-content[data-reveal-group] >
 
 Section (Class `work-stats-bars`, Theme light, Background transparent, Top and Bottom None, named "Work Stats Bars") > component **Work Stats Bars Inner** (`1653523f-85b9-64a6-ab0b-de37c3b27bbd`, group 4 - Section Partials), its **Bars** slot holds **Work Stats Bar** (`1a414bd4-79f4-37a7-e22a-6de0ab90d28e`). Figma `5032:12389` desktop, `5032:12455` mobile ("Business impact").
 
-Structure: `.work-stats-bars-inner[data-reveal-group] > p.wsb-eyebrow.g-eyebrow + slot.wsb-list[data-ignore] Bars`. Bar: `.wsb-item > (.wsb-text > p.wsb-value.g-h1 + p.wsb-label.g-p-base) + .wsb-bars[aria-hidden] > .wsb-bar-before[data-wsb-size] + .wsb-bar-after[data-wsb-size]`.
+Structure: `.work-stats-bars-inner > .wsb-content[data-reveal-group] > p.wsb-eyebrow.g-eyebrow + slot.wsb-list Bars`. The group sits on `.wsb-content`, not on the padded inner, so it doesn't start early (Rich, Nov 21 2026). Bar: `.wsb-item > (.wsb-text > p.wsb-value.g-h1 + p.wsb-label.g-p-base) + .wsb-bars[aria-hidden] > .wsb-bar-before[data-wsb-size] + .wsb-bar-after[data-wsb-size]`.
 
 - Inner props: Eyebrow (default "Business impact"). Bar props: Value, Label, Before and After (numbers, 0 to 100 percent of the bar width; Before 0 hides the grey bar).
 - Layout 768 and up: bars in one row, each `flex: 1 1 0` so 1 to n fill the width, gap 4rem. 767 and below: stacked (gap 2rem), bars max 12.5625rem wide, 1px `border/default` line on top.
 - Bars: 1.5rem tall, 0.25rem apart, right corners 0.375rem, Before `neutral/line-art`, After `brand/lavender`.
 - Fluid 393 to 1440: top and bottom padding 64 to 120, number to label 8 to 16, text to bars 8 to 32, number 32 to 56 (`g-h1`). Eyebrow to bars 2.5rem.
-- Motion: the reveal group fades the eyebrow only (the slot has `data-ignore`). `assets/js/blocks/work-stats-bars.js` owns the items: each fades up 4rem (1.5s `expo.out`) when it reaches 90% of the screen, items entering together stagger 0.15s, and each item's bars grow in width from 0 at the same time (1.4s `signature`, starting with the fade, After 0.15s after Before). Width, not clip-path, so the rounded end shows the whole way. Reduced motion or already scrolled past: everything shows at once.
-- Designer: the "Designer styles" embed in Global Styles sizes the bars from `data-wsb-size` (`attr()`), so the Designer shows real lengths, and lays the items out in a row even if the Designer drops the slot wrapper.
+- Motion (Rich, Nov 21 2026): the reveal group fades the eyebrow, then the whole list 0.1s later (items no longer move on their own). `assets/js/blocks/work-stats-bars.js` only grows the bars: when `.wsb-content` reaches 75% of the screen (same as the reveal), item 1's bars start 0.2s in, item 2's 0.2s later, then item 3 (`BAR.stagger`), each 1.4s `signature`, After 0.15s after Before. Width, not clip-path, so the rounded end shows the whole way. Reduced motion or already scrolled past: everything shows at once.
+- Designer: the "Designer styles" embed in Global Styles sizes the bars from `data-wsb-size` (`attr()`), so the Designer shows real lengths, and lays the items out in a row even if the Designer drops the slot wrapper (rules now key on `.wsb-content`).
 
 ## Work Full Bleed Media
 
