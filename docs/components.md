@@ -305,7 +305,7 @@ Section (Class `work-listing`, Theme dark, Background lavender for the purple/bl
 Structure: `.work-listing-inner[data-reveal-group] > .wl-head > Title` + collection list `.wl-list[data-reveal-group-nested] > item > a.wl-card.g-card[data-cursor-text="View case study"] > (.wl-media.g-card-media > img.wl-image + video.wl-video[data-hover-video]) + .wl-text > (h3.wl-name.g-h2 + p.wl-desc.g-p-base) + .wl-link` + `.wl-cta > Button (White)`.
 
 - Props: Title (rich text), Button Text, Button Link (default /work), Items (Featured Works, selected items).
-- Variants: **Base** (Home: title, 5 cards, button) and **Listing** (`4c48ca1f-7221-d325-fa9d-a16182d72034`, Work page, Figma `2928:82934` desktop / `2928:82999` mobile, Rich, Nov 2026): hides `.wl-head` and `.wl-cta` and drops the inner's top padding; same grid, card shapes, row gaps and bottom padding. 992 and up the section is pulled up into the Secondary Hero exactly like the About page's Images Marquee, so the first card row starts at about 75% of the screen (`section.work-listing:has([data-wf--work-listing-inner--variant="listing"])`, `margin-top: calc(-1 * min(100svh, 60rem) * 0.1856)` in `blocks/work-listing.css`; measured 76% at 1024 to 1920 wide). 991 and below the cards start right under the hero (Figma mobile). The first cards are past the reveal trigger on load, so they join the page intro and come in after the hero heading.
+- Variants: **Base** (Home: title, 5 cards, button) and **Listing** (`4c48ca1f-7221-d325-fa9d-a16182d72034`, Work page, Figma `2928:82934` desktop / `2928:82999` mobile, Rich, Nov 2026): hides `.wl-head` and `.wl-cta` and drops the inner's top padding; same grid, card shapes, row gaps and bottom padding. 992 and up the section is pulled up into the Secondary Hero exactly like the About page's Images Marquee, so the first card row starts at about 75% of the screen (`section.work-listing:has([data-wf--work-listing-inner--variant="listing-show-all"])`, `margin-top: calc(-1 * min(100svh, 60rem) * 0.1856)` in `blocks/work-listing.css`; measured 76% at 1024 to 1920 wide). 991 and below the cards start right under the hero (Figma mobile). The first cards are past the reveal trigger on load, so they join the page intro and come in after the hero heading.
 - **Work** CMS collection (`6aee6769fdb817d44cf6a784`, item pages at /work/slug): Name, Thumbnail (image + alt), Date Published (own date field, sets the order), Short Description, Hover Video (optional direct MP4 link). Home shows the 5 newest (Sort Date Published newest first, Limit 5). 5 placeholder items for now; the first has a test hover video.
 - Layout: 2 columns, 40px apart; one column at 767px and below. Card shapes by position, repeating every 5: 5:4, 16:9, 3:2 (full width), 16:9, 5:4 (`assets/css/blocks/work-listing.css`, Webflow classes can't target nth items). Default 16:9 on `.wl-media`.
 - Fluid 393 to 1440: top padding 64 to 160, title to cards 64 to 160, rows 96 to 120, image to text 24 to 32, name to description 16 to 24, cards to button 120 to 160, bottom padding 120 to 160. Name uses the H2 size (28 to 40), description body text in text/secondary, text max 32.4375rem.
@@ -794,6 +794,31 @@ Structure: `.work-media-contained-inner > Background Layer + .g-container > .wmc
 - Props: Background (hex, default `#f8f7f2`, passed to Background Layer), Image (cover), Alt, Video (optional direct MP4, loops muted over the image, global Media module).
 - Layout: the frame fills the global container (1280 at 1440) and is locked to 16:9 (`aspect-ratio: 16/9`, image and video cover-cropped), so it scales down with the width on mobile. Corners 2 to 6px. Vertical spacing comes from the Section's Top and Bottom (Figma has 120). Background fills the whole section as in Work Media Showcase; the frame has `z-index: 1`. Differs from Work Media Showcase in width (container vs 1065 centered) and the fixed 16:9 crop.
 - Motion: the frame fades up (`data-reveal="fade"`). No block JS or CSS.
+
+## Work Quote Centered
+
+Section (default container, Class `work-quote-centered`, Theme light, Background lavender, Top and Bottom 3xl / 120, named "Work Quote Centered") > component **Work Quote Centered Inner** (`e13670f2-834e-7074-60f9-605c9b96b2d6`, group 4 - Section Partials). Figma `NztXxlg0nfuJ3PM5Y8OE0F` nodes `2928:83164` desktop, `2928:83268` mobile (annotation: "Option to have 1 testimonial"). Added to Karat (Nov 21 2026; drag it into place).
+
+Structure: `.work-quote-centered-inner > figure.wqc-figure[data-reveal-group] > blockquote.wqc-quote > p.wqc-text.g-quote-1` + `figcaption.wqc-person > img.wqc-avatar + p.wqc-name.g-h4 + .wqc-role.g-eyebrow > p.wqc-role-text (Role) + p.wqc-sep[aria-hidden] "|" + p.wqc-role-text (Company)`.
+
+- Props: Quote (multiline), Photo (64px round, decorative alt since the name follows), Name, Role, Company. One testimonial per page; for several use Content testimonials.
+- Layout: centered, quote 846px wide (`.wqc-figure` max 55.375rem with 1.25rem side padding, which gives the 40px mobile inset in Figma on top of the 20px container padding). Quote 1 type (28 to 20px, Toolkit). Role row is `text/primary` (eyebrow is secondary by default), bar at 0.2 opacity, 8px each side.
+- Spacing, measured with live Graphik metrics (ascent 1em, descent about 0.27em) because Figma trims text to cap height and baseline: quote to photo 56 desktop / 64 mobile visible, `margin-top: clamp(2.7375rem, 3.7263rem - 1.0984vw, 3.4563rem)` on `.wqc-person`; photo to name 24; name to role 24 visible, `margin-top: 1.225rem`.
+- Height: Figma desktop is 810 tall at 1440 (16:9) with the content centered, mobile is 120 top and bottom. The inner has `min-height: calc(56.25vw - 15rem)` (the 16:9 height minus the Section's 120 + 120) and centers the figure; below about 1000px the content is taller and the min-height does nothing. If Top or Bottom change, adjust that 15rem.
+- Background lavender on the Section gives the white-to-lavender bottom fade (page gradients), as in Content testimonials.
+- Motion: one reveal group (quote, then person). No block JS or CSS.
+
+## Work Cards Three Column
+
+Section (default container, Class `work-cards-three-column`, Theme dark, Background lavender, Top and Bottom 4xl / 160, named "Work Cards Three Column") > component **Work Cards Three Column Inner** (`e98db051-4d6b-9482-bb95-92fc9c6856b9`, group 4 - Section Partials), a copy of Work Listing Inner. Figma `NztXxlg0nfuJ3PM5Y8OE0F` nodes `3628:102327` desktop, `3628:102358` mobile ("See our work", end of a work detail page). Added to Karat (Nov 21 2026; drag it into place) with Camunda, Arkestro and Soundhound.
+
+Structure: `.work-cards-three-column-inner[data-reveal-group] > .wctc-head > Title` + collection list (Case Studies) `.wctc-list[data-reveal-group-nested] > item > a.wl-card.g-card` (same card as Work Listing: media, hover video, name, description, touch-only "View case study") + `.wctc-cta > Button (White)`.
+
+- Props: Title (rich text, default "See our work"; italicize "work" in the Designer, the API can't), Button Text ("View all work"), Button Link (/work), Items (Case Studies, selected items: pick 3, not the current project).
+- Layout: one row of three, `minmax(0, 409fr) minmax(0, 409fr) minmax(0, 385fr)` (Figma 409 / 409 / 385 at 1440), 40px apart, top aligned; one column at 767 and below, 96px apart. Shapes by position in `blocks/work-cards-three-column.css`: 5:4, 16:9 (Work Listing default), 3:2, same on mobile. Card spacing, type and hover come from the shared `wl-` card classes.
+- Fluid 393 to 1440: title to cards 64 to 96 (`.wctc-head`), cards to button 120 (`.wctc-cta`). Figma section padding is 160 desktop / 120 mobile; Top and Bottom are set to 4xl (160) since there is no 160 → 120 spacer yet.
+- Background lavender on a dark section gives the black to purple bottom fade (page gradients), like Work Listing.
+- Motion: one reveal group (title, cards staggered, button). No block JS; `blocks/work-cards-three-column.css` also hides the touch-only link for mouse users like Work Listing.
 
 ## Work Carousel Centered
 

@@ -1,5 +1,5 @@
 @media (min-width: 992px) {
-	section.work-listing:has([data-wf--work-listing-inner--variant="listing"]) {
+	section.work-listing:has([data-wf--work-listing-inner--variant="listing-show-all"]) {
 		margin-top: calc(-1 * min(100svh, 60rem) * 0.1856);
 	}
 }
