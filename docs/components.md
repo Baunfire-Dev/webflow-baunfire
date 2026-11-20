@@ -849,5 +849,5 @@ Structure: `.work-text-half-inner > .wth-content[data-reveal-group] > p.wth-eyeb
 - Props: Eyebrow, Title, Body (plain multiline text for now).
 - Text column max 39.25rem (628px), left aligned; eyebrow and body `text/secondary`. 2rem between the three on all screens.
 - Fluid 393 to 1440: top padding 64 to 120, bottom 64 to 80, title 32 to 56 (`g-h1`).
-- Motion: one reveal group (eyebrow, title, body). No block JS.
+- Motion: one reveal group (eyebrow, title, body). No block JS. `blocks/work-text-half.css` turns off the section's `contain: paint` and vertical clipping (Rich, Nov 21 2026) so the rising text isn't cut off at the section edge.
 
