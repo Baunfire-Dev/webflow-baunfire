@@ -59,3 +59,35 @@
 		}
 	}
 }
+
+.consent_opt-in_prefs[fs-consent-element="preferences"] {
+	opacity: 1;
+	transition: display 0.7s allow-discrete;
+}
+
+.consent_prefs_overlay {
+	opacity: 0;
+	transition: opacity 0.7s var(--ease-neutral);
+}
+
+.consent_prefs_form-block {
+	opacity: 0;
+	transform: translateY(2rem);
+	transition: opacity 0.7s var(--ease-neutral), transform 0.7s var(--ease-signature);
+}
+
+[fs-consent-active] > .consent_prefs_popup > :is(.consent_prefs_overlay, .consent_prefs_form-block) {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+@starting-style {
+	[fs-consent-active] > .consent_prefs_popup > .consent_prefs_overlay {
+		opacity: 0;
+	}
+
+	[fs-consent-active] > .consent_prefs_popup > .consent_prefs_form-block {
+		opacity: 0;
+		transform: translateY(2rem);
+	}
+}
