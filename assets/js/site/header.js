@@ -88,10 +88,11 @@ const setupHeader = (header, baunfire) => {
 
         const measure = () => {
             const box = button.getBoundingClientRect();
+            const edge = shifted.getBoundingClientRect().right;
             const { m41, m42 } = new DOMMatrix(getComputedStyle(shifted).transform);
 
             root.style.setProperty('--g-header-button-top', `${box.top - m42}px`);
-            root.style.setProperty('--g-header-button-right', `${root.clientWidth - box.right + m41}px`);
+            root.style.setProperty('--g-header-button-right', `${root.clientWidth - edge + m41}px`);
             root.style.setProperty('--g-header-button-height', `${box.height}px`);
         };
 
