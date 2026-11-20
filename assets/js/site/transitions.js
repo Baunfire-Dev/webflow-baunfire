@@ -3,7 +3,7 @@ import { fontsReady } from '../helpers/fonts.js';
 
 const LOCK_TIMEOUT = 10000;
 const SCROLL_KEY = 'baunfire:scroll';
-const RESTORE_ON = ['reload', 'back_forward'];
+const RESTORE_ON = ['back_forward'];
 
 export const Transitions = {
     ready: false,
