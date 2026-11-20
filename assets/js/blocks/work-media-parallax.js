@@ -5,7 +5,7 @@ export default defineBlock('section.work-media-parallax', (els) => {
         query: '(min-width: 992px) and (prefers-reduced-motion: no-preference)',
         start: 'top bottom',
         end: 'bottom top',
-        scrub: true,
+        scrub: 1,
         ease: 'none',
         items: {
             first: { from: -10, to: 14 },
