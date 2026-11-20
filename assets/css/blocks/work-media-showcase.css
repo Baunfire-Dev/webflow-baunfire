@@ -1,0 +1,3 @@
+section.work-media-showcase {
+	@apply overflow-x-clip overflow-y-visible contain-none;
+}

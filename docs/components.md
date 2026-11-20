@@ -777,7 +777,7 @@ Structure: `.work-media-showcase-inner > Background Layer + .wms-frame[data-reve
 
 - Props: Background (hex, default `#f8f7f2` like Work Media Parallax, passed to Background Layer), Image, Alt, Video (optional direct MP4, loops muted over the image, global Media module).
 - Layout: the frame is 73.9583% of the width, max 66.5625rem (1065px), centered, as tall as the image (no crop), corners 2 to 6px fluid. Vertical spacing comes from the Section's Top and Bottom props (Figma has 120). The inner is not positioned, so the Background Layer fills the whole section, spacers included (see Work Media Parallax); the frame has `z-index: 1`.
-- Motion: the frame fades up (`data-reveal="fade"`). No block JS or CSS.
+- Motion: the frame fades up (`data-reveal="fade"`). No block JS. `blocks/work-media-showcase.css` turns off the section's `contain: paint` and vertical clipping and the inner no longer clips (Rich, Nov 21 2026), so the rising frame isn't cut off at the section edge, same as Work Media Two Column.
 
 ## Work Media Two Column
 
@@ -797,7 +797,7 @@ Structure: `.work-media-contained-inner > Background Layer + .g-container > .wmc
 
 - Props: Background (hex, default `#f8f7f2`, passed to Background Layer), Image (cover), Alt, Video (optional direct MP4, loops muted over the image, global Media module).
 - Layout: the frame fills the global container (1280 at 1440) and is locked to 16:9 (`aspect-ratio: 16/9`, image and video cover-cropped), so it scales down with the width on mobile. Corners 2 to 6px. Vertical spacing comes from the Section's Top and Bottom (Figma has 120). Background fills the whole section as in Work Media Showcase; the frame has `z-index: 1`. Differs from Work Media Showcase in width (container vs 1065 centered) and the fixed 16:9 crop.
-- Motion: the frame fades up (`data-reveal="fade"`). No block JS or CSS.
+- Motion: the frame fades up (`data-reveal="fade"`). No block JS. `blocks/work-media-contained.css` turns off the section's `contain: paint` and vertical clipping and the inner no longer clips (Rich, Nov 21 2026), so the rising frame isn't cut off, same as Work Media Showcase and Two Column.
 
 ## Work Quote Centered
 

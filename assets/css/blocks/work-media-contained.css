@@ -1,0 +1,3 @@
+section.work-media-contained {
+	@apply overflow-x-clip overflow-y-visible contain-none;
+}
