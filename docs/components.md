@@ -177,7 +177,7 @@ Component **Cursor** (group 1 - Page Setup), in every page's body outside `main`
 Usage: add `data-cursor-text="View case study"` (any label) to an element; the bubble shows that label while the mouse is over it. Text bubble only; the old site's image mode was dropped (no use case).
 
 Behavior (`assets/js/site/cursor.js`, `assets/css/theme/cursor.css`):
-- Centered on the pointer (Rich, Nov 2026, designer request; was below and to the right): `.g-cursor` has no padding in Webflow and the bubble is shifted -50% / -50% in `theme/cursor.css`.
+- Centered on the pointer (Rich, Nov 2026, designer request; was below and to the right): `.g-cursor` has no padding in Webflow and the bubble is shifted -50% / -50% in `theme/cursor.css`, then lifted 0.625rem (`--g-cursor-lift`, Rich, Nov 21 2026) so the pointer's tip sits just under the label instead of over it.
 - Follows the mouse with the old site's lag (0.6s power3.out; a 1s lag was tried and reverted, Rich, Nov 2026); snaps instantly with reduced motion.
 - Sits fully left of the pointer when half of it would run past the right edge.
 - Fades and scales in/out with the old site's timing (0.7s respond ease, 0.4s fade).
@@ -592,6 +592,7 @@ Structure: `.hero-featured-insight-inner > h1.hfi-title.g-display[data-reveal=di
 - Fluid 393 to 1440: padding top 178 to 210 (Figma spacing plus the nav, which overlays the page), bottom 96 to 80; title (Display, 36 to 80) to featured 64 to 120; text to image 24 to 64; label to title 16.
 - Desktop: text above a 2:1 image (Header Image, 2160 x 1080), cursor bubble "Read insight" (Figma note: same cursor as the work thumbnails), image edges inset on hover (`g-card-media`). 767 and below: image first (`flex-direction: column-reverse`), 4:5 Thumbnail instead of the Header Image, underlined "Read more" (hidden for mouse users, `blocks/hero-featured-insight.css`).
 - Motion (V1 blog page): heading rises in words (display reveal); the featured text and image are past the trigger on load, so they join the page intro after the heading. No block JS.
+- Featured item title (`.hfi-name`) max 46rem (736px) (Rich, Nov 21 2026).
 
 ## Hero Insight Detail
 

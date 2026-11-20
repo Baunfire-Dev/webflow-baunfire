@@ -1,19 +1,20 @@
 .g-cursor {
+	--g-cursor-lift: 0.625rem;
 	will-change: transform;
 
 	&-bubble {
-		transform: translate(-50%, -50%) scale(0.9) rotate(0.001deg);
+		transform: translate(-50%, calc(-50% - var(--g-cursor-lift))) scale(0.9) rotate(0.001deg);
 		transition: transform 0.7s var(--ease-respond), opacity 0.4s var(--ease-neutral);
 	}
 
 	&[data-cursor="active"] .g-cursor-bubble {
 		@apply opacity-100;
-		transform: translate(-50%, -50%) scale(1) rotate(0.001deg);
+		transform: translate(-50%, calc(-50% - var(--g-cursor-lift))) scale(1) rotate(0.001deg);
 	}
 
 	&[data-cursor="active-edge"] .g-cursor-bubble {
 		@apply opacity-100;
-		transform: translate(-100%, -50%) scale(1) rotate(0.001deg);
+		transform: translate(-100%, calc(-50% - var(--g-cursor-lift))) scale(1) rotate(0.001deg);
 	}
 }
 
