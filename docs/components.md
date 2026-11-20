@@ -748,6 +748,7 @@ Structure: `.work-stats-bars-inner > .wsb-content[data-reveal-group] > p.wsb-eye
 - Fluid 393 to 1440: top and bottom padding 64 to 120, number to label 8 to 16, text to bars 8 to 32, number 32 to 56 (`g-h1`). Eyebrow to bars 2.5rem.
 - Motion (Rich, Nov 21 2026): the reveal group fades the eyebrow, then the whole list 0.1s later (items no longer move on their own). `assets/js/blocks/work-stats-bars.js` only grows the bars: when `.wsb-content` reaches 75% of the screen (same as the reveal), item 1's bars start 0.2s in, item 2's 0.2s later, then item 3 (`BAR.stagger`), each 1.4s `signature`, After 0.15s after Before. Width, not clip-path, so the rounded end shows the whole way. Reduced motion or already scrolled past: everything shows at once.
 - Designer: the "Designer styles" embed in Global Styles sizes the bars from `data-wsb-size` (`attr()`), so the Designer shows real lengths, and lays the items out in a row even if the Designer drops the slot wrapper (rules now key on `.wsb-content`).
+- Always white (Rich, Nov 21 2026), like Work Overview Two Column: `blocks/work-stats-bars.css` gives the section a white background and pins the theme variables to their light values, so it never fades from the hero's black.
 
 ## Work Full Bleed Media
 
