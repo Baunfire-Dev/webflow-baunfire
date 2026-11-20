@@ -23,7 +23,7 @@
 }
 
 :is(.consent_button_reject, .consent_button_prefs-submit, .consent_prefs_close, .consent_prefs_open-button) {
-	transition: background-color 0.3s var(--ease-neutral), color 0.3s var(--ease-neutral);
+	transition: background-color 0.4s var(--ease-neutral), color 0.4s var(--ease-neutral);
 }
 
 .consent_prefs_checkbox-field {
@@ -31,7 +31,7 @@
 }
 
 .consent_button_prefs {
-	transition: color 0.3s var(--ease-neutral);
+	transition: color 0.4s var(--ease-neutral);
 }
 
 .consent_prefs_checkbox-toggle {
