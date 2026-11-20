@@ -855,6 +855,7 @@ Structure: `.work-text-half-inner > .wth-content[data-reveal-group] > p.wth-eyeb
 
 Lives in `.consent_components` on the Home page (hidden; `fs-consent` clones it site wide). Styled with Webflow classes only, using palette variables. Visible on the published site only.
 
-- Popup `.consent_banner`: white card, hairline border, base radius, max 26rem, bottom right. Accept is a black pill (lavender on hover), Reject is a hairline pill, Preferences is an underlined text link. "Powered by" link `.consent_banner_link` is hidden.
+- Popup `.consent_banner`: white card, hairline border, base radius, max 26rem, bottom right. Accept is a lavender pill with black text and the global button arrows (`.consent_button-icon` x2 around `.consent_button-text`, lead one `is-lead`), Reject is a hairline pill, Preferences is an underlined text link (lavender underline, stays lavender on hover). "Powered by" link `.consent_banner_link` is hidden.
 - Panel `.consent_prefs_form`: white, hairline border, max 36rem, blurred dark overlay. Toggles go black when on, lavender focus ring. Chevrons and close use the site thin stroke icons (1.5 stroke, currentColor).
 - Floating bar `.consent_opt-in_open-prefs`: bottom right, frosted pill like the cursor bubble (`rgba(234,233,232,.8)`, blur 0.625rem), lavender on hover.
+- Motion lives in `assets/css/theme/consent.css`: Accept hover copies the Button arrow slide (`--consent-shift` = arrow 1rem + gap 0.5rem, 0.7s signature); every other consent button fades its colors over 0.7s neutral like the global buttons; toggles and chevrons use 0.7s signature. Webflow classes hold no transitions. "Always active" pill padding 6 / 16.
