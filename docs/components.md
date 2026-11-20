@@ -779,11 +779,11 @@ Structure: `.work-media-showcase-inner > Background Layer + .wms-frame[data-reve
 
 Section (No container, Class `work-media-two-column`, Theme light, Background transparent, named "Work Media Two Column") > component **Work Media Two Column Inner** (`73fd5b2b-3d24-c95f-6ef7-3a19dbf37ce6`, group 4 - Section Partials). Figma `Fo86MQBEKrSDxzkz08UdlS` node `11287:6446` (Module 6, two panels side by side). Added to Karat (Nov 20 2026; drag it into place).
 
-Structure: `.work-media-two-column-inner > Background Layer + .g-container > .wmtc-grid > 2 x .wmtc-frame[data-reveal="fade"] > img.wmtc-image + video.wmtc-video[data-autoplay-video]`.
+Structure: `.work-media-two-column-inner > Background Layer + .g-container > .wmtc-grid[data-reveal-group] > 2 x .wmtc-frame > img.wmtc-image + video.wmtc-video[data-autoplay-video]`.
 
 - Props: Background (hex, default `#f8f7f2`, passed to Background Layer); Media 1 and Media 2, each Image (cover crop), Alt, Video (optional direct MP4, loops muted over the image, global Media module).
 - Layout: two equal columns in the global container, 628 x 720 at 1440 (`aspect-ratio: 628/720`), gap 12 to 24px fluid, corners 2 to 6px. At 767 and below they stack (Figma: "VERTICAL STACK"). Vertical spacing comes from the Section's Top and Bottom (Figma has 120). The inner is not positioned and `.g-container` is a sibling of the Background Layer, so the colour fills the whole section; `.wmtc-grid` has `z-index: 1`.
-- Motion: each panel fades up (`data-reveal="fade"`). No block JS or CSS.
+- Motion: one reveal group on `.wmtc-grid` (no padding), so the panels come up staggered, left then right 0.1s later (Rich, Nov 21 2026; was a fade on each panel). No block JS. `blocks/work-media-two-column.css` turns off the section's `contain: paint` and vertical clipping (like Work Hero Full Bleed), and the inner no longer clips, so panels rising from 4em below aren't cut off at the section edge; the Background Layer still fills only the section (the section stays `position: relative`).
 
 ## Work Media Contained
 
