@@ -1,0 +1,57 @@
+.consent_button_accept {
+	--consent-shift: 1.5rem;
+	--consent-ease: 0.7s var(--ease-signature);
+
+	transition: background-color 0.7s var(--ease-neutral), color 0.7s var(--ease-neutral);
+}
+
+.consent_button-text,
+.consent_button-icon {
+	transition: transform var(--consent-ease), opacity var(--consent-ease);
+	transform: translateX(0) rotate(0.001deg);
+	will-change: transform;
+}
+
+.consent_button-icon.is-lead {
+	@apply opacity-0;
+	transform: translateX(-3em) rotate(0.001deg);
+}
+
+.consent_button-icon svg {
+	width: 100%;
+	height: auto;
+}
+
+:is(.consent_button_reject, .consent_button_prefs-submit, .consent_prefs_close, .consent_prefs_open-button, .consent_prefs_checkbox-field) {
+	transition: background-color 0.7s var(--ease-neutral), color 0.7s var(--ease-neutral);
+}
+
+.consent_button_prefs {
+	transition: color 0.7s var(--ease-neutral);
+}
+
+.consent_prefs_checkbox-toggle {
+	transition: margin-left 0.7s var(--ease-signature);
+}
+
+:is(.consent_prefs_icon, .consent_prefs_caret) {
+	transition: transform 0.7s var(--ease-signature);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.consent_button_accept:hover {
+		.consent_button-icon.is-lead {
+			@apply opacity-100;
+			transform: translateX(var(--consent-shift)) rotate(0.001deg);
+		}
+
+		.consent_button-text {
+			transform: translateX(var(--consent-shift)) rotate(0.001deg);
+		}
+
+		.consent_button-icon:not(.is-lead) {
+			@apply opacity-0;
+			transform: translateX(3em) rotate(0.001deg);
+		}
+	}
+}

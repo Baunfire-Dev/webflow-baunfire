@@ -851,3 +851,10 @@ Structure: `.work-text-half-inner > .wth-content[data-reveal-group] > p.wth-eyeb
 - Fluid 393 to 1440: top padding 64 to 120, bottom 64 to 80, title 32 to 56 (`g-h1`).
 - Motion: one reveal group (eyebrow, title, body). No block JS. `blocks/work-text-half.css` turns off the section's `contain: paint` and vertical clipping (Rich, Nov 21 2026) so the rising text isn't cut off at the section edge.
 
+## Consent (Finsweet Consent Pro)
+
+Lives in `.consent_components` on the Home page (hidden; `fs-consent` clones it site wide). Styled with Webflow classes only, using palette variables. Visible on the published site only.
+
+- Popup `.consent_banner`: white card, hairline border, base radius, max 26rem, bottom right. Accept is a black pill (lavender on hover), Reject is a hairline pill, Preferences is an underlined text link. "Powered by" link `.consent_banner_link` is hidden.
+- Panel `.consent_prefs_form`: white, hairline border, max 36rem, blurred dark overlay. Toggles go black when on, lavender focus ring. Chevrons and close use the site thin stroke icons (1.5 stroke, currentColor).
+- Floating bar `.consent_opt-in_open-prefs`: bottom right, frosted pill like the cursor bubble (`rgba(234,233,232,.8)`, blur 0.625rem), lavender on hover.

@@ -15,6 +15,7 @@
 @import "accordion";
 @import "carousel-controls";
 @import "forms";
+@import "consent";
 @import "templates";
 
 @import-glob "../blocks/*.css";
