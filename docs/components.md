@@ -733,6 +733,8 @@ Structure: `.work-overview-two-column-inner > .wotc-content[data-reveal-group] >
 - Fluid 393 to 1440: top padding 48 to 120, bottom (above the divider) 64 to 120, stats gap 64 to 96 (rows 32), stats to button 32 to 96, number 48 to 56 (`g-h1` combo override).
 - Spacing update (Figma `NztXxlg0nfuJ3PM5Y8OE0F` node `5491:30486`, Rich, Nov 20 2026): lead max 46rem (736px, four lines like Figma; was 870px), eyebrow to lead 1rem, lead to stats 52 to 76px, number to label 0.5rem, Services eyebrow to list 1.75rem. Figma trims the eyebrow, lead and numbers to their cap height and baseline, so these margins are smaller than Figma's gaps; at 1440 the visible gaps measure 32, 96, 16 and 32 like Figma.
 - Motion (V1 `case-intro`): one reveal group, the main column then Services. No block JS.
+- Bottom line (`.wotc-content` border) uses the theme color `border/default` (Rich, Nov 21 2026): hairline on light, dark gray on dark, fading with the page. A fixed `neutral/hairline` showed as a bright white line while the page was still dark from the hero.
+
 ## Work Stats Bars
 
 Section (Class `work-stats-bars`, Theme light, Background transparent, Top and Bottom None, named "Work Stats Bars") > component **Work Stats Bars Inner** (`1653523f-85b9-64a6-ab0b-de37c3b27bbd`, group 4 - Section Partials), its **Bars** slot holds **Work Stats Bar** (`1a414bd4-79f4-37a7-e22a-6de0ab90d28e`). Figma `5032:12389` desktop, `5032:12455` mobile ("Business impact").
