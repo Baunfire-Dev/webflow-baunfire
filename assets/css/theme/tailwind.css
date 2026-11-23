@@ -16,6 +16,7 @@
 @import "carousel-controls";
 @import "forms";
 @import "consent";
+@import "copy";
 @import "templates";
 
 @import-glob "../blocks/*.css";

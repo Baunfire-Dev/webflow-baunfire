@@ -1,0 +1,39 @@
+[data-copy] {
+	> .g-btn {
+		z-index: 1;
+	}
+
+	.g-copy-tip {
+		transform: translateY(-100%) rotate(0.001deg);
+		transition: transform 0.7s var(--ease-signature);
+	}
+
+	&[data-copy-status="true"] {
+		.g-copy-tip-idle {
+			display: none;
+		}
+
+		.g-copy-tip-done {
+			display: block;
+		}
+	}
+
+	&:has(> .g-btn:focus-visible) .g-copy-tip {
+		transform: translateY(0) rotate(0.001deg);
+		transition: transform 0.7s var(--ease-respond);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	[data-copy]:has(> .g-btn:hover) .g-copy-tip {
+		transform: translateY(0) rotate(0.001deg);
+		transition: transform 0.7s var(--ease-respond);
+	}
+}
+
+@media not ((hover: hover) and (pointer: fine)) {
+	[data-copy][data-copy-status="true"] .g-copy-tip {
+		transform: translateY(0) rotate(0.001deg);
+		transition: transform 0.7s var(--ease-respond);
+	}
+}

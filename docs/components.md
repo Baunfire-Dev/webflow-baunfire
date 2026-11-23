@@ -666,12 +666,17 @@ Structure: `.g-hs-form > div.g-hs-embed.hs-form-html[data-region][data-portal-id
 
 Was "Lets Talk Form" (renamed by Rich, Nov 2026, with its classes: `lets-talk-form-inner` to `hero-contact-form-inner`, `ltf-*` to `hcf-*`). Section (Class `hero-contact-form`, Theme light, Background cream-reversed, Top and Bottom None, named "Hero Contact Form") > component **Hero Contact Form Inner** (`127b7f0c-42bc-0866-b279-0d260c91f1da`, group 4 - Section Partials). Figma `3628:99007` desktop, `3628:99045` mobile. Let's Talk page (`6aef46d6facfed70b85a149d`), first section.
 
-Structure: `.hero-contact-form-inner > (.hcf-head > .hcf-heading[data-reveal=display] > Title (Display variant)) + .hcf-body > (p.hcf-para.g-p-base[data-reveal=lines] + .hcf-cta[data-reveal=fade] > Button (Lavender))) + .hcf-form[data-reveal=fade] > HubSpot Form`.
+Structure: `.hero-contact-form-inner > (.hcf-head > .hcf-heading[data-reveal=display] > Title (Display variant)) + .hcf-body > (p.hcf-para.g-p-base[data-reveal=lines] + .hcf-cta[data-reveal=fade][data-copy] > Button (Lavender) + .g-copy-tip[aria-live=polite] > (p.g-copy-tip-idle.g-p-sm + p.g-copy-tip-done.g-p-sm))) + .hcf-form[data-reveal=fade] > HubSpot Form`.
 
-- Props: Title (rich text; set the block to Heading 1 in the toolbar, shift + enter after "something"), Paragraph, Button Text (`business@baunfire.com`), Button Link (mailto), Required Note, HubSpot group: Region, Portal ID, Form ID (same temporary form as Careers until the Let's Talk form exists).
+- Props: Title (rich text; set the block to Heading 1 in the toolbar, shift + enter after "something"), Paragraph, Button Text (`business@baunfire.com`), Button Link (mailto), Required Note, HubSpot group: Region, Portal ID, Form ID (same temporary form as Careers until the Let's Talk form exists), Copy group: Copy Hint ("Copy e-mail"), Copied Text ("Copied to clipboard!").
 - Layout: top padding 201 to 209 (nav included: Figma's 120 under an 81 to 89px nav, since our header is fixed over the page; was 120, too close to the header, Rich, Nov 2026), bottom 160, header to form 96 (all sizes). Header centered: title to text 24, text to button 64 to 32, text 544px max with balanced wrapping (two even lines on mobile, like Figma's break). Form box 628px (`39.25rem`) with 24 to 0 padding, so the form is 580px on desktop and full width on mobile.
 - Motion: same as the Secondary Hero. Title words rise (`.hcf-heading[data-reveal=display]`), then the paragraph lines (`.hcf-para[data-reveal=lines]`), the button (`.hcf-cta[data-reveal=fade]`) and the form (`.hcf-form[data-reveal=fade]`) in that order. No `data-reveal-group` on the root.
-- No block JS or CSS: the form is the shared HubSpot Form.
+- Copy email (old site's `data-copy-text` button, Rich Nov 2026): clicking the button copies its email instead of opening the mail app (see Copy below). The hint sits under the button, hidden behind it, and slides down on hover (0.7s respond in, 0.7s signature out). After a click it reads Copied Text for 2s. On touch screens it slides down for those 2s. The Designer shows the hint under the button (Designer styles embed, `/* copy tip */`).
+- No block JS or CSS: the form is the shared HubSpot Form, the copy is the shared Copy module.
+
+## Copy
+
+`site/copy.js` (module `Copy`, selector `[data-copy]`) and `theme/copy.css` (Rich, Nov 2026). Put `data-copy` on a wrapper around a link (`a[href]`). Clicking the link copies `data-copy`'s value, or the link's `mailto:`/`tel:` address, and sets `data-copy-status="true"` on the wrapper for 2s. If the clipboard isn't available the link works as normal (opens the mail app). Webflow classes: `.g-copy-tip` (absolute under the button, behind it with `translateY(-100%)`, gray, centered), `.g-copy-tip-idle` and `.g-copy-tip-done` (`display: none` until copied). Used by Hero Contact Form Inner.
 
 ## Locations
 
