@@ -245,17 +245,20 @@ export const Reveal = {
         const tl = gsap.timeline();
         const ofType = (type) => els.filter((el) => el.dataset.reveal === type);
 
-        [...ofType('display'), ...ofType('words')].forEach((el) => {
+        const headings = [...ofType('display'), ...ofType('words')];
+        const hold = Math.max(0, ...headings.map((el) => parseFloat(el.dataset.revealHold) || 0));
+
+        headings.forEach((el) => {
             tl.add(this.playText(el), delay);
         });
 
-        const firsts = ofType('fade-first');
-        if (firsts.length) tl.add(this.playFade(firsts), delay);
-
-        const after = tl.duration() || delay;
+        const after = Math.max(tl.duration() || delay, delay + hold);
         const at = (offset) => Math.max(0, after + offset);
 
         tl.addLabel('afterHeading', after);
+
+        const firsts = ofType('fade-first');
+        if (firsts.length) tl.add(this.playFade(firsts), delay);
 
         ofType('lines-before').forEach((el) => tl.add(this.playText(el), at(INTRO.linesBefore)));
         ofType('lines').forEach((el) => tl.add(this.playText(el), at(INTRO.lines)));
