@@ -670,7 +670,7 @@ Structure: `.hero-contact-form-inner[data-reveal-group] > (.hcf-head > Title (Di
 
 - Props: Title (rich text; set the block to Heading 1 in the toolbar, shift + enter after "something"), Paragraph, Button Text (`business@baunfire.com`), Button Link (mailto), Required Note, HubSpot group: Region, Portal ID, Form ID (same temporary form as Careers until the Let's Talk form exists).
 - Layout: top padding 201 to 209 (nav included: Figma's 120 under an 81 to 89px nav, since our header is fixed over the page; was 120, too close to the header, Rich, Nov 2026), bottom 160, header to form 96 (all sizes). Header centered: title to text 24, text to button 64 to 32, text 544px max with balanced wrapping (two even lines on mobile, like Figma's break). Form box 628px (`39.25rem`) with 24 to 0 padding, so the form is 580px on desktop and full width on mobile.
-- Motion: the header and the form reveal as one group.
+- Motion: same as the Secondary Hero. Title words rise (`.hcf-heading[data-reveal=display]`), then the paragraph lines (`.hcf-para[data-reveal=lines]`), the button (`.hcf-cta[data-reveal=fade]`) and the form (`.hcf-form[data-reveal=fade]`) in that order. No `data-reveal-group` on the root.
 - No block JS or CSS: the form is the shared HubSpot Form.
 
 ## Locations

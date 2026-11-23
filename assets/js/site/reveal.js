@@ -272,17 +272,34 @@ export const Reveal = {
         if (!config) return this.playFade(el);
 
         const { from, duration, stagger, ease = EASE, ...options } = config;
+        let tween;
 
         gsap.set(el, { clearProps: HIDDEN });
-        const split = SplitText.create(el, options);
 
-        return gsap.from(split[options.type], {
-            ...from,
-            duration,
-            stagger,
-            ease,
-            clearProps: 'transform',
+        SplitText.create(el, {
+            ...options,
+            onSplit: (split) => {
+                const next = gsap.from(split[options.type], {
+                    ...from,
+                    duration,
+                    stagger,
+                    ease,
+                    clearProps: 'transform',
+                });
+
+                if (tween) this.swapTween(tween, next);
+                tween = next;
+            },
         });
+
+        return tween;
+    },
+
+    swapTween(prev, next) {
+        if (prev.progress() === 1) next.progress(1);
+        else prev.parent?.add(next, prev.startTime());
+
+        prev.kill();
     },
 
     playFade(els) {
