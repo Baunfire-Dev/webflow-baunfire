@@ -62,6 +62,8 @@ export const HubspotForm = {
                 const form = embed.querySelector('form.hsfc-Form');
                 const next = form?.querySelector('.hsfc-Button[type="submit"]') || null;
 
+                if (form) floatLabels(form);
+
                 self.toggleAttribute('data-hubspot-ready', Boolean(next));
                 if (submitted && !form && embed.childElementCount) succeed();
                 if (next?.textContent.trim()) label.textContent = next.textContent.trim();
@@ -94,6 +96,15 @@ export const HubspotForm = {
                 embed.removeEventListener('submit', onSubmit, true);
                 window.removeEventListener(SUCCESS_EVENT, onSuccess);
                 button.remove();
+            });
+        };
+
+        const floatLabels = (form) => {
+            form.querySelectorAll('.hsfc-FieldLabel').forEach(label => {
+                const control = label.htmlFor ? form.querySelector(`#${CSS.escape(label.htmlFor)}`) : null;
+                const text = control?.getAttribute('placeholder')?.trim();
+                if (!text || label.textContent.trim() || label.dataset.gLabel === text) return;
+                label.dataset.gLabel = text;
             });
         };
 

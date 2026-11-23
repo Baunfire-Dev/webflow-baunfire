@@ -176,3 +176,92 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		will-change: transform;
 	}
 }
+
+.g-hs-form .g-hs-embed {
+	--g-form-error: #ff4c24;
+
+	[data-hsfc-id$="Field"]:has(> .hsfc-FieldLabel[data-g-label]) {
+		position: relative;
+	}
+
+	.hsfc-FieldLabel[data-g-label] {
+		position: absolute;
+		top: 1rem;
+		left: 1.0625rem;
+		right: 1.0625rem;
+		z-index: 1;
+		display: block;
+		margin: 0;
+		overflow: hidden;
+		color: var(--_theme---text--primary);
+		font-family: var(--_typography---font--body);
+		font-size: 1rem;
+		font-weight: 400;
+		line-height: 1.8;
+		letter-spacing: -0.01rem;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		pointer-events: none;
+		transform-origin: 0 0;
+		transform: translateY(0) scale(1) rotate(0.001deg);
+		transition: transform 0.7s var(--ease-signature);
+
+		> span {
+			display: none;
+		}
+
+		&::after {
+			content: attr(data-g-label);
+		}
+	}
+
+	[data-hsfc-id$="Field"]:has(:is(input, textarea):is(:focus, :not(:placeholder-shown))) > .hsfc-FieldLabel[data-g-label] {
+		transform: translateY(-0.5625rem) scale(0.7) rotate(0.001deg);
+	}
+
+	[data-hsfc-id="TextareaField"] > .hsfc-FieldLabel[data-g-label] {
+		top: 1.5rem;
+		left: 1.5625rem;
+		right: 1.5625rem;
+	}
+
+	[data-hsfc-id="TextareaField"]:has(textarea:is(:focus, :not(:placeholder-shown))) > .hsfc-FieldLabel[data-g-label] {
+		transform: translateY(-0.875rem) scale(0.7) rotate(0.001deg);
+	}
+
+	:has(> .hsfc-FieldLabel[data-g-label]) {
+		:is(.hsfc-TextInput, .hsfc-TextareaInput)::placeholder {
+			color: transparent;
+		}
+
+		.hsfc-TextInput {
+			padding: 1.4375rem 1rem 0.4375rem;
+		}
+
+		.hsfc-DropdownInput .hsfc-TextInput {
+			padding-right: 3rem;
+		}
+
+		.hsfc-TextareaInput {
+			padding-top: 2.375rem;
+		}
+	}
+
+	:is(.hsfc-TextInput, .hsfc-TextareaInput)[aria-invalid="true"] {
+		border-color: var(--g-form-error);
+	}
+
+	:is(.hsfc-ErrorAlert, .hsfc-NavigationRow) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.hsfc-NavigationRow__Buttons {
+		display: none;
+	}
+}

@@ -22,9 +22,10 @@ export const Theme = {
         const sections = [...document.querySelectorAll('[data-theme-section]')];
         const surfaces = [...document.querySelectorAll('[data-theme-surface]')];
         const navLine = () => (this.header?.querySelector('.g-header-inner')?.offsetHeight || this.header?.offsetHeight || 0) / 2;
+        const isShown = (el) => el.getClientRects().length > 0;
         const isAt = (el, line) => {
             const r = el.getBoundingClientRect();
-            return r.top <= line && r.bottom >= line;
+            return isShown(el) && r.top <= line && r.bottom >= line;
         };
 
         sections.forEach((section) => {
@@ -32,7 +33,7 @@ export const Theme = {
                 trigger: section,
                 start: 'top center',
                 end: 'bottom center',
-                onToggle: (self) => self.isActive && this.apply(section),
+                onToggle: (self) => self.isActive && isShown(section) && this.apply(section),
             });
         });
 
