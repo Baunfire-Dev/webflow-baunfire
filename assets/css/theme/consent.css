@@ -98,8 +98,8 @@
 
 .consent_opt-in_open-prefs[fs-consent-element="fixed-preferences"] {
 	opacity: 1;
-	padding-right: var(--g-header-button-right, 1.25rem);
-	padding-bottom: var(--g-header-button-top, 1.25rem);
+	inset: auto auto 0 0;
+	padding: 0 0 0.75rem 0.75rem;
 	transition: display 0.7s allow-discrete;
 }
 

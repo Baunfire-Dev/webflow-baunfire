@@ -75,6 +75,33 @@ body[data-theme-nav="dark"] .g-btn:not([class*="w-variant-"]) {
 	}
 }
 
+[data-btn-reverse] .g-btn {
+	flex-direction: row-reverse;
+
+	.g-btn-icon-inner {
+		transform: scaleX(-1);
+	}
+
+	.g-btn-icon.is-lead {
+		margin-left: 0;
+		margin-right: -2.25rem;
+		transform: translateX(3em) rotate(0.001deg);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		&:hover {
+			.g-btn-icon.is-lead,
+			.g-btn-text {
+				transform: translateX(calc(var(--g-btn-shift) * -1)) rotate(0.001deg);
+			}
+
+			.g-btn-icon:not(.is-lead) {
+				transform: translateX(-3em) rotate(0.001deg);
+			}
+		}
+	}
+}
+
 :is(.g-header-contact-link, .g-footer-link) {
 	&::before,
 	&::after {

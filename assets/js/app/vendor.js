@@ -23,6 +23,7 @@ const lenis = new Lenis({
     lerp: 0.165,
     wheelMultiplier: 1.25,
     smoothWheel: !reduceMotion.matches,
+    prevent: (node) => node.classList?.contains('consent_prefs_popup'),
 });
 
 reduceMotion.addEventListener('change', (e) => {

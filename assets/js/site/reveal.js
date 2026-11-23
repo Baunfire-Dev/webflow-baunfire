@@ -249,6 +249,9 @@ export const Reveal = {
             tl.add(this.playText(el), delay);
         });
 
+        const firsts = ofType('fade-first');
+        if (firsts.length) tl.add(this.playFade(firsts), delay);
+
         const after = tl.duration() || delay;
         const at = (offset) => Math.max(0, after + offset);
 

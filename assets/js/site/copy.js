@@ -1,7 +1,7 @@
 import baunfire from '../app/baunfire.js';
 
 const SELECTOR = '[data-copy]';
-const RESET = 2000;
+const RESET = 1000;
 const CHECK = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.75 6.25 4.75 9.25 10.25 2.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 export const Copy = {

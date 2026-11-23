@@ -1,8 +1,10 @@
 import { defineBlock } from '../app/baunfire.js';
-import { drawOnView } from '../helpers/ellipse.js';
+import { ellipseDraw } from '../helpers/ellipse.js';
+import { onIntro, introAt } from '../helpers/intro.js';
 
 export default defineBlock('section.not-found', (els, baunfire) => {
-    const ELLIPSE = { start: -6, duration: 1.75, ease: 'signature', at: 100 };
+    const ELLIPSE = { start: -6, duration: 1.75, ease: 'signature', offset: 1 };
+    const DRAW = ellipseDraw(ELLIPSE.start);
     const cleanups = [];
 
     const script = () => {
@@ -14,11 +16,29 @@ export default defineBlock('section.not-found', (els, baunfire) => {
 
     const handleEllipse = (self) => {
         const path = self.querySelector('.nf-ellipse-path');
-        if (path) cleanups.push(drawOnView(self, path, ELLIPSE, baunfire.ctx));
+        if (!path) return;
+
+        const show = () => gsap.set(path, { drawSVG: DRAW.to });
+
+        if (window.__reduceMotion?.matches || self.getBoundingClientRect().bottom <= 0) {
+            show();
+            return;
+        }
+
+        gsap.set(path, { drawSVG: DRAW.from });
+
+        cleanups.push(onIntro(self, {
+            add: (tl) => tl.to(path, {
+                drawSVG: DRAW.to,
+                duration: ELLIPSE.duration,
+                ease: ELLIPSE.ease
+            }, introAt(tl, ELLIPSE.offset)),
+            show
+        }));
     };
 
     const handleBack = (self) => {
-        const link = self.querySelector('.nf-button');
+        const link = self.querySelector('.nf-cta a[href]');
         if (!link) return;
 
         const onClick = (e) => {
