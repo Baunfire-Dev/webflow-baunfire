@@ -251,6 +251,10 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		border-color: var(--g-form-error);
 	}
 
+	[data-hsfc-id$="Field"] > :has(+ .hsfc-ErrorAlert) {
+		margin-bottom: 0;
+	}
+
 	:is(.hsfc-ErrorAlert, .hsfc-NavigationRow) {
 		position: absolute;
 		width: 1px;
