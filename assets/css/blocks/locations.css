@@ -1,0 +1,35 @@
+section.locations {
+	@apply overflow-x-clip overflow-y-visible contain-none;
+
+	.g-globe {
+		width: clamp(4.5rem, 4.1246rem + 1.5282vw, 5.5rem);
+	}
+
+	.g-title :is(h2, h3) {
+		text-wrap: balance;
+	}
+
+	.loc-intro {
+		text-wrap: balance;
+	}
+
+	@media (min-width: 768px) {
+		[data-carousel-track] {
+			user-select: none;
+		}
+
+		.loc-image {
+			pointer-events: none;
+		}
+	}
+
+	@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+		[data-carousel-track] {
+			cursor: grab;
+		}
+
+		[data-carousel-track]:active {
+			cursor: grabbing;
+		}
+	}
+}
