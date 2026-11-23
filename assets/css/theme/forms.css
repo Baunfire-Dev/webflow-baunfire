@@ -41,7 +41,7 @@
 	--hsf-field-textarea__border-width: 1px;
 	--hsf-field-textarea__border-style: solid;
 	--hsf-field-textarea__border-radius: var(--_spacing---radius--base);
-	--hsf-field-textarea__padding: 1.4375rem 1.5rem;
+	--hsf-field-textarea__padding: 1.4375rem 1rem;
 	--hsf-erroralert__font-family: var(--_typography---font--body);
 	--hsf-erroralert__font-size: 0.875rem;
 	--hsf-erroralert__color: var(--_theme---text--secondary);
@@ -204,7 +204,9 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		pointer-events: none;
 		transform-origin: 0 0;
 		transform: translateY(0) scale(1) rotate(0.001deg);
-		transition: transform 0.7s var(--ease-signature);
+		transition:
+			transform 0.7s var(--ease-signature),
+			color 0.7s var(--ease-signature);
 
 		> span {
 			display: none;
@@ -216,13 +218,12 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 	}
 
 	[data-hsfc-id$="Field"]:has(:is(input, textarea):is(:focus, :not(:placeholder-shown))) > .hsfc-FieldLabel[data-g-label] {
-		transform: translateY(-0.5625rem) scale(0.7) rotate(0.001deg);
+		color: var(--_theme---text--secondary);
+		transform: translateY(-0.45rem) scale(0.7) rotate(0.001deg);
 	}
 
 	[data-hsfc-id="TextareaField"] > .hsfc-FieldLabel[data-g-label] {
 		top: 1.5rem;
-		left: 1.5625rem;
-		right: 1.5625rem;
 	}
 
 	[data-hsfc-id="TextareaField"]:has(textarea:is(:focus, :not(:placeholder-shown))) > .hsfc-FieldLabel[data-g-label] {
@@ -235,7 +236,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		}
 
 		.hsfc-TextInput {
-			padding: 1.4375rem 1rem 0.4375rem;
+			padding: 1.55rem 1rem 0.325rem;
 		}
 
 		.hsfc-DropdownInput .hsfc-TextInput {
