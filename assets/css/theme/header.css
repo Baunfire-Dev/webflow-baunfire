@@ -21,6 +21,10 @@
 		transition-delay: 0.1334s;
 	}
 
+	&-inner > .g-header-actions {
+		will-change: transform, opacity;
+	}
+
 	&[data-navigation-status="not-active"][data-scrolling-started="true"][data-scrolling-direction="down"] .g-header-inner > * {
 		@apply invisible opacity-0;
 		transform: translateY(-3em) rotate(0.001deg);

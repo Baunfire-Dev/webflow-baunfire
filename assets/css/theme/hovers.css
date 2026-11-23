@@ -11,9 +11,13 @@
 
 	&-text,
 	&-icon {
-		transition: transform var(--g-btn-ease), opacity var(--g-btn-ease), color 0.7s var(--ease-neutral);
+		transition: transform var(--g-btn-ease), opacity var(--g-btn-ease);
 		transform: translateX(0) rotate(0.001deg);
 		will-change: transform;
+	}
+
+	&-icon {
+		transition: transform var(--g-btn-ease), opacity var(--g-btn-ease), color 0.7s var(--ease-neutral);
 	}
 
 	&-icon.is-lead {
