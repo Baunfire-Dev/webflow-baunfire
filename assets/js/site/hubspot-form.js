@@ -10,9 +10,11 @@ export const HubspotForm = {
 
     mount(els) {
         const cleanups = [];
+        const sources = new Set();
 
         const script = () => {
             els.forEach(self => handleForm(self));
+            sources.forEach(loadHubspot);
         };
 
         const handleForm = (self) => {
@@ -88,7 +90,7 @@ export const HubspotForm = {
             window.addEventListener(SUCCESS_EVENT, onSuccess);
             actions?.replaceChildren(button);
             sync();
-            loadHubspot(HUBSPOT.src(region, portalId));
+            sources.add(HUBSPOT.src(region, portalId));
 
             cleanups.push(() => {
                 observer.disconnect();
@@ -121,15 +123,10 @@ export const HubspotForm = {
         };
 
         const loadHubspot = (src) => {
-            window.__hubspotScripts ||= new Set();
-            if (window.__hubspotScripts.has(src)) return;
-            window.__hubspotScripts.add(src);
+            document.head.querySelectorAll('script[src]').forEach(tag => tag.src === src && tag.remove());
 
             const tag = Object.assign(document.createElement('script'), { src, defer: true });
-            tag.addEventListener('error', () => {
-                window.__hubspotScripts.delete(src);
-                tag.remove();
-            });
+            tag.addEventListener('error', () => tag.remove());
             document.head.append(tag);
         };
 
