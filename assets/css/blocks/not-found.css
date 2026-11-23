@@ -1,3 +1,9 @@
 .nf-cta .g-btn {
 	width: 15rem;
 }
+
+.nf-title .g-reveal-word-mask {
+	line-height: 0.74;
+	padding-bottom: 0;
+	margin-bottom: 0;
+}
