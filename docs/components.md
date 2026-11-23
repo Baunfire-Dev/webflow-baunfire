@@ -106,7 +106,7 @@ footer.g-footer
 
 ### Footer Link
 
-Component `Footer Link` (`72f31f01-33d3-1c0e-e230-f0320a42a191`), group 2 - Site Navigation. `a.g-footer-link > div`. Props: Text, Link.
+Component `Footer Link` (`72f31f01-33d3-1c0e-e230-f0320a42a191`), group 2 - Site Navigation. `a.g-footer-link[data-copy-tip="Link copied"] > div`. Props: Text, Link, Rel. Only instances Rich gave `data-copy` (the three emails) copy on click and show the small "Link copied" tooltip instead of opening the mail app (Copy module, Rich Nov 2026). `data-copy-tip` alone does nothing; other links work as normal.
 To add a link, open the Footer component, duplicate a Footer Link and set its props. Locations are plain text: duplicate a `g-footer-text` paragraph.
 
 ### Motion
@@ -676,7 +676,7 @@ Structure: `.hero-contact-form-inner > (.hcf-head > .hcf-heading[data-reveal=dis
 
 ## Copy
 
-`site/copy.js` (module `Copy`, selector `[data-copy]`) and `theme/copy.css` (Rich, Nov 2026). Put `data-copy` on a wrapper around a link (`a[href]`). Clicking the link copies `data-copy`'s value, or the link's `mailto:`/`tel:` address, and sets `data-copy-status="true"` on the wrapper for 2s. If the clipboard isn't available the link works as normal (opens the mail app). Webflow classes: `.g-copy-tip` (absolute under the button, behind it with `translateY(-100%)`, gray, centered), `.g-copy-tip-idle` and `.g-copy-tip-done` (`display: none` until copied). Used by Hero Contact Form Inner.
+`site/copy.js` (module `Copy`, selector `[data-copy]`) and `theme/copy.css` (Rich, Nov 2026). Put `data-copy` on a wrapper around a link (`a[href]`). Only elements with `data-copy` copy. Clicking the link copies `data-copy`'s value, or else the link's `mailto:`/`tel:` address (the full URL for other links), and sets `data-copy-status="true"` on the wrapper for 2s. If the clipboard isn't available the link works as normal (opens the mail app). Webflow classes: `.g-copy-tip` (absolute under the button, behind it with `translateY(-100%)`, gray, centered), `.g-copy-tip-idle` and `.g-copy-tip-done` (`display: none` until copied). Used by Hero Contact Form Inner. Tooltip version: put `data-copy` and `data-copy-tip="Label"` on the link itself. The JS adds `span.g-copy-bubble[role=status]` inside the link: a black pill (12px Graphik, white text, lime check, small caret) centered 10px above the link. On copy it fades in and rises 6px (0.4s neutral fade, 0.7s respond), then hides after 2s (0.7s signature). Used by Footer Link.
 
 ## Locations
 
