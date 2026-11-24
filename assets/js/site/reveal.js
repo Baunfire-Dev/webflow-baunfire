@@ -245,20 +245,14 @@ export const Reveal = {
         const tl = gsap.timeline();
         const ofType = (type) => els.filter((el) => el.dataset.reveal === type);
 
-        const headings = [...ofType('display'), ...ofType('words')];
-        const hold = Math.max(0, ...headings.map((el) => parseFloat(el.dataset.revealHold) || 0));
-
-        headings.forEach((el) => {
+        [...ofType('display'), ...ofType('words')].forEach((el) => {
             tl.add(this.playText(el), delay);
         });
 
-        const after = Math.max(tl.duration() || delay, delay + hold);
+        const after = tl.duration() || delay;
         const at = (offset) => Math.max(0, after + offset);
 
         tl.addLabel('afterHeading', after);
-
-        const firsts = ofType('fade-first');
-        if (firsts.length) tl.add(this.playFade(firsts), delay);
 
         ofType('lines-before').forEach((el) => tl.add(this.playText(el), at(INTRO.linesBefore)));
         ofType('lines').forEach((el) => tl.add(this.playText(el), at(INTRO.lines)));
@@ -351,6 +345,16 @@ export const Reveal = {
         const children = [...group.children].filter((child) => child.dataset.ignore !== 'true');
 
         if (!children.length) return [{ el: group, time: 0, distance }];
+
+        const marked = [...group.querySelectorAll('[data-reveal-item]')].filter((el) => el.closest('[data-reveal-group]') === group);
+
+        if (marked.length) {
+            return marked.map((el, i) => ({
+                el,
+                time: i * stagger,
+                distance: el.dataset.distance ? this.toPixels(el, el.dataset.distance) : distance,
+            }));
+        }
 
         return children.flatMap((child, i) => {
             const time = i * stagger;
