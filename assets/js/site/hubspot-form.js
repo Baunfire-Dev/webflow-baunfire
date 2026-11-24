@@ -104,10 +104,24 @@ export const HubspotForm = {
         const floatLabels = (form) => {
             form.querySelectorAll('.hsfc-FieldLabel').forEach(label => {
                 const control = label.htmlFor ? form.querySelector(`#${CSS.escape(label.htmlFor)}`) : null;
-                const text = control?.getAttribute('placeholder')?.trim();
-                if (!text || label.textContent.trim() || label.dataset.gLabel === text) return;
-                label.dataset.gLabel = text;
+                if (!control || label.textContent.trim()) return;
+
+                const source = control.dataset.gPlaceholder ??= control.getAttribute('placeholder')?.trim() || '';
+                if (!source) return;
+
+                const area = control.matches('textarea');
+                const { text, hint } = area ? splitHint(source) : { text: source, hint: '' };
+
+                if (label.dataset.gLabel !== text) label.dataset.gLabel = text;
+                if (area && control.getAttribute('placeholder') !== (hint || ' ')) control.setAttribute('placeholder', hint || ' ');
             });
+        };
+
+        const splitHint = (source) => {
+            const match = source.match(/^(.*?)\s*\(([^)]+)\)\s*(\*?)\s*$/);
+            if (!match) return { text: source, hint: '' };
+
+            return { text: `${match[1].replace(/\.$/, '')}${match[3]}`, hint: match[2].trim() };
         };
 
         const createButton = () => {

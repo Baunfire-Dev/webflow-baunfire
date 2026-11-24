@@ -41,7 +41,7 @@
 	--hsf-field-textarea__border-width: 1px;
 	--hsf-field-textarea__border-style: solid;
 	--hsf-field-textarea__border-radius: var(--_spacing---radius--base);
-	--hsf-field-textarea__padding: 1.4375rem 1rem;
+	--hsf-field-textarea__padding: 1.4375rem 1.5rem;
 	--hsf-erroralert__font-family: var(--_typography---font--body);
 	--hsf-erroralert__font-size: 0.875rem;
 	--hsf-erroralert__color: var(--_theme---text--secondary);
@@ -224,6 +224,8 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 
 	[data-hsfc-id="TextareaField"] > .hsfc-FieldLabel[data-g-label] {
 		top: 1.5rem;
+		left: 1.5625rem;
+		right: 1.5625rem;
 	}
 
 	[data-hsfc-id="TextareaField"]:has(textarea:is(:focus, :not(:placeholder-shown))) > .hsfc-FieldLabel[data-g-label] {
@@ -244,7 +246,11 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		}
 
 		.hsfc-TextareaInput {
-			padding-top: 2.375rem;
+			padding-top: 3.3rem;
+
+			&::placeholder {
+				color: var(--_theme---text--secondary);
+			}
 		}
 	}
 
