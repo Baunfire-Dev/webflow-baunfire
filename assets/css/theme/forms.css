@@ -270,3 +270,65 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		display: none;
 	}
 }
+
+.g-form {
+	--g-form-error: #ff4c24;
+
+	.g-field-input {
+		outline: none;
+		box-shadow: none;
+		transition: border-color 0.4s var(--ease-neutral);
+
+		&:focus {
+			border-color: var(--_palette---brand--lavender);
+		}
+
+		&[aria-invalid="true"] {
+			border-color: var(--g-form-error);
+		}
+
+		&::placeholder {
+			color: transparent;
+			opacity: 1;
+		}
+	}
+
+	.g-field-input.is-textarea {
+		resize: vertical;
+
+		&::placeholder {
+			color: var(--_theme---text--secondary);
+		}
+	}
+
+	.g-field-label {
+		transform: translateY(0) scale(1) rotate(0.001deg);
+		transition:
+			transform 0.7s var(--ease-signature),
+			color 0.7s var(--ease-signature);
+	}
+
+	.g-field:has(.g-field-input:is(:focus, :not(:placeholder-shown))) .g-field-label {
+		color: var(--_theme---text--secondary);
+		transform: translateY(-0.45rem) scale(0.7) rotate(0.001deg);
+	}
+
+	.g-field:has(.g-field-input.is-textarea:is(:focus, :not(:placeholder-shown))) .g-field-label {
+		transform: translateY(-0.875rem) scale(0.7) rotate(0.001deg);
+	}
+
+	&[data-form-ready] .g-form-button {
+		display: none;
+	}
+
+	.g-form-submit {
+		width: 15rem;
+		border: 0;
+		font: inherit;
+
+		&[disabled] {
+			cursor: wait;
+			opacity: 0.6;
+		}
+	}
+}
