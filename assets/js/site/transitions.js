@@ -4,6 +4,7 @@ import { fontsReady } from '../helpers/fonts.js';
 const LOCK_TIMEOUT = 10000;
 const SCROLL_KEY = 'baunfire:scroll';
 const RESTORE_ON = ['back_forward'];
+const ANCHOR_OFFSET = -100;
 
 export const Transitions = {
     ready: false,
@@ -53,9 +54,11 @@ export const Transitions = {
 
             if (baunfire.container !== data.next.container) {
                 this.reinitWebflow();
+                this.jumpToHash();
                 await baunfire.mount(data.next.container);
                 baunfire.lenis?.resize();
                 baunfire.lenis?.start();
+                this.jumpToHash();
             }
 
             this.unlock();
@@ -83,6 +86,7 @@ export const Transitions = {
         if (!this.ready || !link) return;
 
         const href = barba.dom.getHref(link);
+        if (this.scrollToAnchor(link, href, e)) return;
         if (!href || barba.prevent.checkLink(link, e, href)) return;
 
         if (this.busy) {
@@ -106,6 +110,41 @@ export const Transitions = {
 
         this.lock();
         this.updateNavState();
+    },
+
+    scrollToAnchor(link, href, e) {
+        if (!href || link.getAttribute('href').startsWith('#') || !this.isAnchor(href)) return false;
+
+        const target = this.hashTarget(href);
+        if (!target) return false;
+
+        e.preventDefault();
+        baunfire.lenis?.scrollTo(target, { offset: ANCHOR_OFFSET, duration: 0.6, lock: true, force: true });
+        history.pushState(null, '', href);
+
+        return true;
+    },
+
+    hashTarget(href = location.href) {
+        const { hash } = new URL(href, location.href);
+        if (!hash || hash === '#') return null;
+
+        try {
+            return document.getElementById(decodeURIComponent(hash.slice(1)));
+        } catch {
+            return null;
+        }
+    },
+
+    jumpToHash() {
+        const target = this.hashTarget();
+        if (!target) return false;
+
+        const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY + ANCHOR_OFFSET);
+        window.scrollTo(0, top);
+        baunfire.lenis?.scrollTo(top, { immediate: true, force: true });
+
+        return true;
     },
 
     isAnchor(href) {
@@ -139,9 +178,11 @@ export const Transitions = {
 
     async once(container) {
         this.resetPage(container);
-        this.restoreScroll();
+        const toHash = !this.restoreScroll();
+        if (toHash) this.jumpToHash();
         await baunfire.mount(container);
         await fontsReady();
+        if (toHash) this.jumpToHash();
         this.hidePanel();
         this.shown = this.path();
         this.ready = true;
@@ -196,11 +237,13 @@ export const Transitions = {
 
     restoreScroll() {
         const y = this.savedScroll();
-        if (!y) return;
+        if (!y) return false;
 
         const top = Math.min(y, document.documentElement.scrollHeight - window.innerHeight);
         window.scrollTo(0, top);
         baunfire.lenis?.scrollTo(top, { immediate: true, force: true });
+
+        return true;
     },
 
     resetPage(container) {
