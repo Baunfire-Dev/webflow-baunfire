@@ -1,3 +1,27 @@
 section.work-hero-full-bleed {
 	@apply overflow-x-clip overflow-y-visible contain-none;
 }
+
+section.work-hero-full-bleed {
+	--whfb-end: color-mix(in srgb, var(--_palette---brand--lavender) 25%, var(--_palette---neutral--black));
+
+	.work-hero-full-bleed-inner {
+		background-color: var(--whfb-end);
+	}
+}
+
+section.work-hero-full-bleed .whfb-text {
+	isolation: isolate;
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		left: 50%;
+		z-index: -1;
+		width: 100vw;
+		translate: -50% 0;
+		background-image: linear-gradient(to bottom, var(--_palette---neutral--black) 42%, var(--whfb-end));
+		pointer-events: none;
+	}
+}
