@@ -85,7 +85,7 @@
 
 	&[data-navigation-status="active"] {
 		.g-header-burger {
-			background-color: var(--_palette---brand--lavender);
+			background-color: var(--_palette---neutral--hairline);
 		}
 
 		.g-header-burger-bar {
@@ -165,7 +165,7 @@
 
 		&-tile {
 			transition: clip-path var(--g-header-ease);
-			clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
+			clip-path: inset(0 0 100% 0 round 0 0 0.5rem 0.5rem);
 		}
 
 		&[data-navigation-status="active"] {
@@ -180,11 +180,7 @@
 
 			.g-header-tile {
 				transition: clip-path 1s var(--ease-signature);
-				clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-			}
-
-			.g-header-button .g-btn {
-				background-color: var(--_palette---neutral--hairline);
+				clip-path: inset(0 0 0 0 round 0 0 0.5rem 0.5rem);
 			}
 		}
 

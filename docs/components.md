@@ -19,10 +19,9 @@ header.g-header [data-navigation-status] [data-theme-nav] [data-scrolling-starte
         .g-header-panel-inner [data-lenis-prevent]   scrolls when taller than the screen
           ul.g-header-links                 desktop pill; mobile big link list
             Header Link instances           one per nav item
+            li.g-header-item.is-mobile      mobile menu only: "Let's talk", unlinked Header Link bound to Button Text / Button Link
           .g-header-contact                 mobile menu only: Let's talk business / Say hello
             .g-header-contact-col x2 (.g-header-contact-title + a.g-header-contact-link)
-          .g-header-contact                 mobile menu only: Our office
-            .g-header-contact-col (title + .g-header-contact-address + phone link)
     .g-header-actions
       .g-header-button > Button (Nav variant)    "Let's talk" on desktop and mobile (smaller at 991px and below)
       button.g-header-burger [data-navigation-control=toggle] > span.g-header-burger-bar x2
@@ -50,8 +49,8 @@ variant class. If the prop is renamed or moved to another group again, add the n
 
 | Group | Props |
 |---|---|
-| Button | Button Text, Button Link (desktop and mobile) |
-| Mobile menu | Contact 1/2 Title, Email, Link; Office Title, Office Address (multi-line), Office Phone, Office Phone Link |
+| Button | Button Text, Button Link (desktop button and the mobile menu's last link) |
+| Mobile menu | Contact 1/2 Title, Email, Link |
 
 Nav links are Header Link instances, not Header props.
 
@@ -72,12 +71,11 @@ Nav links are Header Link instances, not Header props.
 - Logo hover: paths jump up 0.25em with a stagger from left to right (mark first, like the old site) and settle with an elastic ease. The old SVG lists its paths right to left with a negative stagger; ours lists them left to right, so the stagger is positive. Keep paths in left-to-right order if the logo SVG is ever replaced.
 - Mobile (991px and below), Figma "Mobile navigation" (`3101:113167`, Nov 2026 update, takes precedence over the old site):
   bar padding fluid 24 to 40px top and 24 to 8px bottom. "Let's talk" button (Button Nav variant, fluid: text 14 to 12px, side padding 24 to 16px, gap 8 to 4px, arrow 20 to 11px, hover shift in `hovers.css` the same way)
-  turns hairline gray when the menu is open; menu pill 45x33 at rgba(0,0,0,.1) turns lavender with an X. On dark pages the logo and X fade to black while the menu is open (0.7s `neutral`, via a `--g-header-open` 0 to 1 number in `header.css`, so the theme fade still moves them in step); the header's own theme-variable transition has to list `--g-header-open` too, or it overrides this one and the logo snaps). Mobile menu current-page dot slides in from just 0.25em left of its spot (was 3em, Rich, Nov 2026: it came in from too far). Mobile menu links (Rich, Nov 2026): each link is full width and its tap area covers the gaps (the 1.15rem gap became 0.575rem top and bottom padding on `.g-header-link`, list margins adjusted so nothing moves). Tapping a page link keeps the menu open: the dot slides to that link right away (`Transitions.updateNavState`) and the menu closes when the new page comes in (`baunfire:enter`, fired in Barba's beforeEnter), with an 8s fallback. Links Barba won't handle (same-page anchors, new tabs, other sites) close it at once (`header.js`). Before, the menu closed on tap and the old page sat there while the next one loaded, so taps looked ignored. The menu panel always uses the light theme colors (it resets the four theme variables), so the office address stays readable on dark pages, and the scrolled pill background is desktop only, so it no longer shows as a gray box behind the menu links. The tile wipes down (clip-path, 1s)
-  and fills the screen: white, sand fading out from the bar to 300px, and lavender at 58% fading up 200px from the bottom (values sampled from the Figma render). Content 96px below the bar, 40px left, 72px bottom.
-  Links Avantt 600 28px, 1.2 line height, -4% tracking, 52px apart; the current page gets an 0.55rem lavender dot.
-  Full screen on phones (767px and below) only; on tablet the tile is as tall as its content (max the screen) over the 70% black overlay, like before. Contact 96px below the links: two columns 20px apart; titles Graphik 500 with -3% tracking, fluid 16px (393 and below) to 19px at 991;
-  emails, address and phone fluid 12px to 14px; 16px between title and text. "Our office" sits 56px under the first row.
-  The address is text/secondary (#4D4D4D) at full opacity (Figma). Sizes are `clamp()` on the Webflow classes, not in `header.css`.
+  stays lavender when the menu is open; menu pill 45x33 at rgba(0,0,0,.1) turns hairline gray (#e5e5e5) with an X (Figma `3850:26792`, Jeff, Nov 25 2026; was gray button, lavender pill). On dark pages the logo and X fade to black while the menu is open (0.7s `neutral`, via a `--g-header-open` 0 to 1 number in `header.css`, so the theme fade still moves them in step); the header's own theme-variable transition has to list `--g-header-open` too, or it overrides this one and the logo snaps). Mobile menu current-page dot slides in from just 0.25em left of its spot (was 3em, Rich, Nov 2026: it came in from too far). Mobile menu links (Rich, Nov 2026): each link is full width and its tap area covers the gaps (the 1.15rem gap became 0.575rem top and bottom padding on `.g-header-link`, list margins adjusted so nothing moves). Tapping a page link keeps the menu open: the dot slides to that link right away (`Transitions.updateNavState`) and the menu closes when the new page comes in (`baunfire:enter`, fired in Barba's beforeEnter), with an 8s fallback. Links Barba won't handle (same-page anchors, new tabs, other sites) close it at once (`header.js`). Before, the menu closed on tap and the old page sat there while the next one loaded, so taps looked ignored. The menu panel always uses the light theme colors (it resets the four theme variables), so the contact text stays readable on dark pages, and the scrolled pill background is desktop only, so it no longer shows as a gray box behind the menu links. The tile wipes down (clip-path, 1s)
+  over the 70% black overlay, as tall as its content (max the screen) with 8px bottom corners, at every width (Figma `3850:26792`, Jeff's Nov 25 2026 update; phones used to fill the screen). The wipe is `clip-path: inset(... round 0 0 0.5rem 0.5rem)` in `header.css`, so the moving edge has the same rounded corners as the panel (a polygon wipe showed a square edge until the end). White, sand fading out from the bar to 300px, and lavender at 58% fading up 200px from the bottom (values sampled from the Figma render). Content 72px below the bar (to the first link's cap height), 40px left, 96px bottom.
+  Links use the H1 tokens (Avantt 600, fluid 32 to 56px, H1 tracking) at 1.2 line height, with 40px between the visible text (Jeff: "spacing between text set to 40px"). Figma trims text to cap height and baseline, so the link padding is `calc(1.25rem - 0.240625em)` and the list margins -1.25rem / 1.25rem, worked out from Avantt's measured metrics (ascent 0.875em, descent 0.1875em, cap 0.71875em); the gaps stay right as the font grows. The current page gets an 0.55rem lavender dot.
+  The last link, "Let's talk", is mobile only (`.g-header-item.is-mobile`, hidden at 992px and up) and uses the Header's Button Text and Button Link props. Contact 96px below the last link's baseline: two columns 20px apart (Let's talk business, Say hello); titles Graphik 500 with -3% tracking, fluid 16px (393 and below) to 19px at 991;
+  emails fluid 12px to 14px; 16px between title and text. The "Our office" block and its props were removed (Jeff, Nov 25 2026). Sizes are on the Webflow classes, not in `header.css`.
   Contact links have the old site's "alt" underline: a 25% underline that wipes out to the right and back in from the left on hover.
   Lenis stops while open.
 - All 0.7s on the signature ease unless noted.
