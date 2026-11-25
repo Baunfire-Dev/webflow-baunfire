@@ -21,7 +21,20 @@ section.work-hero-full-bleed .whfb-text {
 		z-index: -1;
 		width: 100vw;
 		translate: -50% 0;
-		background-image: linear-gradient(to bottom, var(--_palette---neutral--black) 42%, var(--whfb-end));
+		background-image: linear-gradient(
+			to bottom,
+			var(--_palette---neutral--black) 42%,
+			color-mix(in srgb, var(--whfb-end) 2.8%, var(--_palette---neutral--black)) 47.8%,
+			color-mix(in srgb, var(--whfb-end) 10.4%, var(--_palette---neutral--black)) 53.6%,
+			color-mix(in srgb, var(--whfb-end) 21.6%, var(--_palette---neutral--black)) 59.4%,
+			color-mix(in srgb, var(--whfb-end) 35.2%, var(--_palette---neutral--black)) 65.2%,
+			color-mix(in srgb, var(--whfb-end) 50.0%, var(--_palette---neutral--black)) 71.0%,
+			color-mix(in srgb, var(--whfb-end) 64.8%, var(--_palette---neutral--black)) 76.8%,
+			color-mix(in srgb, var(--whfb-end) 78.4%, var(--_palette---neutral--black)) 82.6%,
+			color-mix(in srgb, var(--whfb-end) 89.6%, var(--_palette---neutral--black)) 88.4%,
+			color-mix(in srgb, var(--whfb-end) 97.2%, var(--_palette---neutral--black)) 94.2%,
+			var(--whfb-end)
+		);
 		pointer-events: none;
 	}
 }
