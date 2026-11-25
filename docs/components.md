@@ -620,6 +620,28 @@ Structure: `.careers-hero-inner > p.crh-eyebrow.g-p-sm[data-reveal=lines-before]
 - Spacing: Figma measures from cap top to baseline (trimmed text), so the CSS gaps are smaller to land on the same lines: eyebrow to title 27 to 56, title to description 34 to 43, description to button 39 to 52 (checked in the browser: title cap, description cap and button land on Figma's 274 / 377 / 596px at 1440 and 202 / 272 at 393).
 - Motion (no block JS, same as Hero Insight Detail): title words rise, eyebrow lines before the title ends, description lines, the button fades up at the fade slot.
 
+## Text hero
+
+Section (Class `text-hero`, Theme light, Background cream-reversed for the sand fade at the top, Top and Bottom None, named "Text Hero") > component **Text Hero Inner** (`be1582c7-7fbc-cf10-eb5f-37a318860cc2`, group 4 - Section Partials). Figma `5555:22027` desktop, `5555:22105` mobile (named "Careers header" in Figma). Privacy Policy page (`6b047dd90f129a2585695050`), first section. Reusable for other text pages (Terms and so on).
+
+Structure: `.text-hero-inner > h1.th-title.g-h1[data-reveal=words] + p.th-desc.g-quote-2[data-reveal=lines]`.
+
+- Props (group Content): Title (default "Privacy or Cookies Policy"), Description (multiline, the Figma intro as default).
+- Layout: the Careers Hero without the eyebrow and button. Centered, title `text-wrap: balance` (mobile breaks after "Privacy" like Figma), description max 762px, `pretty`, text/primary, 20px (`g-quote-2`, 150% / 160% at 767). Top padding 145 to 185 (nav included) and bottom 96, same as Careers Hero.
+- Spacing: Figma has 64 (desktop) / 48 (mobile) from title cap to description cap; the CSS gap is 34 to 48 (`clamp(2.125rem, 1.8rem + 1.3372vw, 3rem)`) to land on the same lines, worked out from the Careers Hero measurements with the smaller paragraph.
+- Motion (no block JS or CSS): title words rise, then the description lines.
+
+## Text content
+
+Section (Class `text-content`, Theme light, Background transparent, Top and Bottom None, named "Text Content") > component **Text Content Inner** (`4a5a0c73-3b19-ba00-5791-60a3fa21205b`, group 4 - Section Partials). Figma `5555:22078` desktop, `5555:22114` mobile (named "Careers wysiwyg styles" in Figma). Privacy Policy page, after Text Hero. Pairs with Text Hero for any text page.
+
+Structure: `.text-content-inner[data-reveal-group] > Rich Text .tc-body.g-rich-text`.
+
+- Prop: Content (rich text, group Content). Heading 2 for titles, Heading 3 for subtitles, paragraphs, lists, links. On Privacy Policy it holds the Figma placeholder (Title, Subtitle, paragraph, Subtitle, 3 bullet lines, Title, Subtitle, paragraph).
+- Layout: same as Careers Content, own classes: 672px column (`42rem`) centered, no top padding (Text Hero's 96px sits above), bottom 64 to 120.
+- Styles: plain shared `g-rich-text` (Harvey, Nov 25 2026). Two Figma differences are left out on purpose, like Careers: space before an H2 is 120 to 96 (Figma 64 / 48) and lists are 20px on mobile (Figma 16).
+- Motion: the text fades up as one block, like Careers Content and Insight Article. No repo code.
+
 ## Careers content
 
 Section (Class `careers-content`, Theme light, Background transparent, Top and Bottom None, named "Careers Content") > component **Careers Content Inner** (`a20e4938-58e8-fad8-3e34-d97d8d6cc33f`, group 4 - Section Partials). Figma `3641:125918` desktop, `3641:125937` mobile ("Careers wysiwyg styles"). Careers Template, after Careers Hero.
