@@ -1,6 +1,36 @@
 .grid-insights-listing {
-	.gil-list > :nth-child(even) .gil-media {
+	.gil-list > :is(:nth-child(8n + 2), :nth-child(8n + 5), :nth-child(8n + 7), :nth-child(4n)) .gil-media {
 		aspect-ratio: 4 / 5;
+	}
+
+	.gil-list > :nth-child(4n) .gil-name {
+		font-size: var(--_typography---size--h2);
+		line-height: var(--_typography---line-height--h2);
+		letter-spacing: var(--_typography---tracking--h2);
+		font-weight: var(--_typography---weight--h2);
+	}
+
+	@media (min-width: 768px) {
+		.gil-list > :nth-child(4n) {
+			grid-column: 1 / -1;
+
+			.gil-media {
+				aspect-ratio: 2 / 1;
+			}
+
+			.gil-image {
+				@apply hidden;
+			}
+
+			.gil-image-wide {
+				@apply block;
+			}
+
+			.gil-text {
+				max-width: 46.6875rem;
+				row-gap: 1.5rem;
+			}
+		}
 	}
 
 	.gil-more {
@@ -15,5 +45,11 @@
 		.gil-more:hover {
 			background-color: var(--_palette---brand--lavender);
 		}
+	}
+}
+
+@media (min-width: 992px) {
+	section.secondary-hero + section.grid-insights-listing {
+		margin-top: calc(-1 * min(100svh, 60rem) * 0.1856);
 	}
 }

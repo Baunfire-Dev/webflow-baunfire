@@ -1,10 +1,11 @@
 import { defineBlock } from '../app/baunfire.js';
+import { introUnderHero } from '../helpers/under-hero.js';
 
 const FINSWEET = 'https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js';
 const LOADED = { distance: '4rem', duration: 1.5, stagger: 0.1, ease: 'expo.out', start: 85 };
 const SIZES = {
-    wide: '(max-width: 767px) calc((100vw - 2.5rem) * 1.42), 43vw',
-    tall: '(max-width: 767px) calc((100vw - 2.5rem) * 2.22), 67vw',
+    card: '(max-width: 767px) calc(100vw - 2.5rem), 29vw',
+    wide: '(max-width: 767px) 1px, 112vw',
 };
 
 export default defineBlock('section.grid-insights-listing', (els, baunfire) => {
@@ -14,6 +15,7 @@ export default defineBlock('section.grid-insights-listing', (els, baunfire) => {
 
     const script = () => {
         els.forEach(self => {
+            introUnderHero(self, '.gil-item', 3);
             handleLoaded(self);
         });
         handleFinsweet();
@@ -57,7 +59,10 @@ export default defineBlock('section.grid-insights-listing', (els, baunfire) => {
 
     const handleSizes = (root) => {
         root.querySelectorAll('img.gil-image[srcset]').forEach(img => {
-            img.sizes = img.closest('.gil-list > :nth-child(even)') ? SIZES.tall : SIZES.wide;
+            img.sizes = SIZES.card;
+        });
+        root.querySelectorAll('img.gil-image-wide[srcset]').forEach(img => {
+            img.sizes = SIZES.wide;
         });
     };
 
