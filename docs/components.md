@@ -829,7 +829,7 @@ Section (No container, Class `work-full-bleed-media`, Theme light, Background tr
 Structure: `figure.work-full-bleed-media-inner[data-reveal="fade"] > .wfbm-media > img.wfbm-image + video.wfbm-video[data-autoplay-video]`.
 
 - Props (group Media): Image (also the video poster), Alt, Video (optional direct MP4, plays muted in a loop over the image while on screen, global Media module). The Mobile Image prop, element, class and variant are gone (Rich: not needed).
-- Edge to edge, `width: 100%; height: auto`, so the block is as tall as the image (no crop). The root is relative so the video covers the image exactly (`object-fit: cover`, opacity 0 until playing). Corners 0.25rem at 767 and below.
+- Edge to edge, `width: 100%; height: auto`, so the block is as tall as the image (no crop). Its height is reserved before the full image loads (`helpers/ratio.js`, see Work Media Showcase). The root is relative so the video covers the image exactly (`object-fit: cover`, opacity 0 until playing). Corners 0.25rem at 767 and below.
 - Motion: fade reveal. A Work Hero Full Bleed style scroll parallax (no dark overlay) was built and then disabled (Rich, Nov 21 2026): `PARALLAX.enabled: false` in `assets/js/blocks/work-full-bleed-media.js`; set it to `true` to turn it on. When on: `assets/js/blocks/work-full-bleed-media.js` moves `.wfbm-media` `yPercent` 0 to 50 inside the clipped figure, scrubbed from the figure's top at the screen top to its bottom at the screen top, `parallax` ease (values in `PARALLAX`). The gap it opens is always above the screen. Off with reduced motion.
 
 ## Work Media Parallax
@@ -852,7 +852,8 @@ Structure: `.work-media-showcase-inner > Background Layer + .wms-frame[data-reve
 
 - Props: Background (hex, default `#f8f7f2` like Work Media Parallax, passed to Background Layer), Image, Alt, Video (optional direct MP4, loops muted over the image, global Media module).
 - Layout: the frame is 73.9583% of the width, max 66.5625rem (1065px), centered, as tall as the image (no crop), corners 2 to 6px fluid. Vertical spacing comes from the Section's Top and Bottom props (Figma has 120). The inner is not positioned, so the Background Layer fills the whole section, spacers included (see Work Media Parallax); the frame has `z-index: 1`.
-- Motion: the frame fades up (`data-reveal="fade"`). No block JS. `blocks/work-media-showcase.css` turns off the section's `contain: paint` and vertical clipping and the inner no longer clips (Rich, Nov 21 2026), so the rising frame isn't cut off at the section edge, same as Work Media Two Column.
+- Height reserve (Rich, Nov 26 2026): the image has no fixed ratio (as tall as the image), so the page used to grow when the lazy full-size image arrived. `blocks/work-media-showcase.js` calls `reserveRatio` (`helpers/ratio.js`): it loads the smallest `srcset` candidate (the Webflow `-p-500` copy), sets the real ratio as `aspect-ratio` on the image, then refreshes ScrollTrigger once. Work Full Bleed Media uses it too. The block also sets `sizes` to `(min-width: 1440px) 1065px, 74vw`.
+- Motion: the frame fades up (`data-reveal="fade"`). `blocks/work-media-showcase.css` turns off the section's `contain: paint` and vertical clipping and the inner no longer clips (Rich, Nov 21 2026), so the rising frame isn't cut off at the section edge, same as Work Media Two Column.
 
 ## Work Media Two Column
 
