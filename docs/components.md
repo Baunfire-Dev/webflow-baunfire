@@ -88,8 +88,8 @@ Webflow component `Footer` (`20254705-98ce-8072-7ebf-f4333056552f`). Layout and 
 
 ```
 footer.g-footer
-  .g-container > .g-footer-inner[data-reveal-group]   desktop: row, space-between, 96 bottom (the 64 top sits on footer.g-footer, so the reveal trigger is where the content starts, Rich, Nov 2026). 991px and below: column-reverse, gap 64, 32 top / 64 bottom (bottom fluid 64 to 96, Figma update `3588:78489` / `3588:78595`, Rich, Nov 2026)
-    .g-footer-brand                       desktop: min-height 16rem, logo top, legal bottom. 991px and below: mark, then legal, gap 24
+  .g-container > .g-footer-inner[data-reveal-group]   desktop: row, space-between, 64 bottom (the 64 top sits on footer.g-footer, so the reveal trigger is where the content starts, Rich, Nov 2026). 991px and below: column-reverse, gap 64, 32 top. Bottom is 64 at every size (Jeff/Juan, Figma `3839:25725`, Nov 26 2026; was fluid 64 to 96)
+    .g-footer-brand                       desktop: min-height 18.625rem, logo top, legal bottom, so the legal row sits 40 below the tallest link column (Locations) as Juan asked (Figma `3839:25725`, Nov 26 2026; was 16rem). 991px and below: mark, then legal, gap 24
       a.g-footer-logo [data-hover-logo]   full logo (same SVG as the header), 150px wide, hidden at 991px and below
       .g-footer-mark [aria-hidden]        brand mark, 25px, shown at 991px and below only; line-height 0 so the embed's line box doesn't add height
       .g-footer-legal                     gap 24 (16 at 991px and below)
