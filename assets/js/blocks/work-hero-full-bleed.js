@@ -1,7 +1,7 @@
 import { defineBlock } from '../app/baunfire.js';
 
 export default defineBlock('section.work-hero-full-bleed', (els) => {
-    const PARALLAX = { y: 50, dark: 0.5, ease: 'parallax', start: 'clamp(top top)', end: 'clamp(bottom top)' };
+    const PARALLAX = { enabled: false, y: 50, dark: 0.5, ease: 'parallax', start: 'clamp(top top)', end: 'clamp(bottom top)' };
     const SIZES = '100vw';
 
     const mm = gsap.matchMedia();
@@ -9,7 +9,7 @@ export default defineBlock('section.work-hero-full-bleed', (els) => {
     const script = () => {
         els.forEach(self => {
             handleSizes(self);
-            handleParallax(self);
+            if (PARALLAX.enabled) handleParallax(self);
         });
     };
 
