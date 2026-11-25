@@ -1,0 +1,28 @@
+section.client-listing {
+	.cli-client-link + .cli-client-text {
+		display: none;
+	}
+
+	.cli-client-link::after {
+		@apply absolute left-0 w-full;
+		content: "";
+		bottom: -0.0625em;
+		height: 1px;
+		background-color: currentColor;
+		transform-origin: right;
+		transform: scaleX(0) rotate(0.001deg);
+		transition: transform 0.735s cubic-bezier(0.625, 0.05, 0, 1);
+	}
+
+	.cli-client-link:focus-visible::after {
+		transform-origin: left;
+		transform: scaleX(1) rotate(0.001deg);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	section.client-listing .cli-client-link:hover::after {
+		transform-origin: left;
+		transform: scaleX(1) rotate(0.001deg);
+	}
+}

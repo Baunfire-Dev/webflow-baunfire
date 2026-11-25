@@ -1,7 +1,8 @@
 import { defineBlock } from '../app/baunfire.js';
-import { createCardSlider } from '../helpers/card-slider.js';
+import { createCardCarousel } from '../helpers/card-carousel.js';
 
 const QUERY = '(min-width: 768px)';
+const CARDS = '.loc-item';
 const JUMP = { duration: 0.6, ease: 'neutral' };
 const MINUTE = 60000;
 
@@ -84,19 +85,12 @@ export default defineBlock('section.locations', (els) => {
     };
 
     const handleSlider = (self) => {
-        const viewport = self.querySelector('[data-carousel-viewport]');
-        const track = self.querySelector('[data-carousel-track]');
-        if (!viewport || !track) return;
-
-        const cards = [...track.querySelectorAll(':scope > .loc-item')];
-        if (!cards.length) return;
-
         const media = window.matchMedia(QUERY);
-        let slider = null;
+        let cleanup = null;
 
         const update = () => {
-            slider?.destroy();
-            slider = media.matches ? createCardSlider({ viewport, track, cards, jump: JUMP }) : null;
+            cleanup?.();
+            cleanup = media.matches ? createCardCarousel(self, { cards: CARDS, jump: JUMP }) : null;
         };
 
         update();
@@ -104,7 +98,7 @@ export default defineBlock('section.locations', (els) => {
 
         cleanups.push(() => {
             media.removeEventListener('change', update);
-            slider?.destroy();
+            cleanup?.();
         });
     };
 
