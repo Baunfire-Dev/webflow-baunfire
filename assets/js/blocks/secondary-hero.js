@@ -14,7 +14,9 @@ export default defineBlock('section.secondary-hero', (els) => {
     const script = () => {
         els.forEach(self => {
             handleEllipse(self);
-            cleanups.push(fitIndent(self.querySelector('.sh-heading'), { max: INDENT }));
+            const heading = self.querySelector('.sh-heading');
+            heading?.querySelectorAll('br').forEach(br => br.after(' '));
+            cleanups.push(fitIndent(heading, { max: parseFloat(heading?.dataset.indent) || INDENT }));
         });
     };
 

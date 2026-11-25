@@ -7,7 +7,6 @@ const TRIGGER = {
     overrides: {
         '.wl-list > *': 85,
         '.gil-list > *': 85,
-        '.gil-head': 85,
     },
 };
 

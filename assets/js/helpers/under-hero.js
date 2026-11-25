@@ -9,3 +9,11 @@ export const fadeUnderHero = (section, selector) => {
     el.removeAttribute('data-reveal-group');
     el.dataset.reveal = 'fade';
 };
+
+export const introUnderHero = (section, selector, count = 1) => {
+    if (!isUnderHero(section)) return;
+
+    [...section.querySelectorAll(selector)].slice(0, count).forEach(el => {
+        el.dataset.start = '100';
+    });
+};
