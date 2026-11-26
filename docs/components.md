@@ -903,7 +903,8 @@ Structure: `.work-cards-three-column-inner[data-reveal-group] > .wctc-head > Tit
 - Layout: one row of three, `minmax(0, 409fr) minmax(0, 409fr) minmax(0, 385fr)` (Figma 409 / 409 / 385 at 1440), 40px apart, top aligned; one column at 767 and below, 96px apart. Shapes by position in `blocks/work-cards-three-column.css`: 5:4, 16:9 (Work Listing default), 3:2, same on mobile. Card spacing, type and hover come from the shared `wl-` card classes.
 - Fluid 393 to 1440: title to cards 64 to 96 (`.wctc-head`), cards to button 120 (`.wctc-cta`). Figma section padding is 160 desktop / 120 mobile; Top and Bottom are set to 4xl (160) since there is no 160 → 120 spacer yet.
 - Background lavender on a dark section gives the black to purple bottom fade (page gradients), like Work Listing.
-- Motion: one reveal group (title, cards staggered, button). No block JS; `blocks/work-cards-three-column.css` also hides the touch-only link for mouse users like Work Listing.
+- Motion: one reveal group (title, cards staggered, button). `blocks/work-cards-three-column.css` also hides the touch-only link for mouse users like Work Listing.
+- Image sizes (Rich, Nov 27 2026): `blocks/work-cards-three-column.js` sets `sizes` on the card images to `(max-width: 767px) calc(100vw - 2.5rem), 29vw` (widest column is 409 of 1440, about 28.4vw), same as Grid Insights Listing cards, so browsers stop picking the big files for these small cards. Values in `SIZES` at the top of the file.
 
 ## Work Carousel Centered
 

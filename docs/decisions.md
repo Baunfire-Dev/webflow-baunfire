@@ -134,3 +134,12 @@ Why V2 keeps its approach (for the client):
 - One shared HubSpot Form component for every HubSpot form (Harvey, Nov 19 2026): embed, required note and our Send button in a Layout Partial, script in `site/hubspot-form.js`, styles in `theme/forms.css` (`g-hs-*` classes). Section components wrap it and pass Region, Portal ID, Form ID and Required Note through their own props. Careers was switched to it with no visual change.
 - Form success replaces the page's main content, not a separate page (Harvey, Nov 19 2026): the header and footer stay, the URL stays the same, and sends people home after 5 seconds through the normal transition. Each form can turn it off (Success Screen) to fall back to HubSpot's inline thank you.
 - Reveal groups (Rich, Nov 21 2026): never put `data-reveal-group` on a container that has the block's padding; the trigger then fires before the content is on screen. Put it on an unpadded wrapper around the content.
+
+## Page speed (Nov 27 2026)
+
+- Mobile PageSpeed on Home went from 86-87 to 96 (LCP 3.9s to 2.3s). PageSpeed simulates a slow phone: every request that starts before the hero poster paints counts against LCP, so the work was cutting those bytes.
+- Fonts: the five custom fonts are WOFF2 now (324 KB to 234 KB), converted from the foundry files Rich supplied (Downloads/Baunfire website fonts, WOFF2 copies in its `woff2` folder) and swapped with the Webflow fonts API (same font records, new files).
+- Soundhound and Karat work thumbnails: CMS PNGs (Soundhound 1.2 MB original) replaced with WebP (Soundhound 1440 wide, 63 KB; Karat 41 KB). CMS images added through the API get no responsive variants, so size the file for its largest use before uploading.
+- Font preloads were tried and removed: they compete with the hero image on a slow connection.
+- Reel loop: Loop Video Mobile (720p) under 768px; reel starts at 0.01 opacity; lazy images use `sizes="auto"` (see components.md, Reel and Global).
+- Webflow loads Cloudflare Turnstile (form bot protection) on every page; left on.
