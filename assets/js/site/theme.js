@@ -28,12 +28,18 @@ export const Theme = {
             return isShown(el) && r.top <= line && r.bottom >= line;
         };
 
-        sections.forEach((section) => {
-            ScrollTrigger.create({
-                trigger: section,
+        const triggers = sections.map((section) => ({ section }));
+        const applyActive = () => {
+            const active = triggers.filter(({ section, st }) => st?.isActive && isShown(section)).pop();
+            if (active) this.apply(active.section);
+        };
+
+        triggers.forEach((entry) => {
+            entry.st = ScrollTrigger.create({
+                trigger: entry.section,
                 start: 'top center',
                 end: 'bottom center',
-                onToggle: (self) => self.isActive && isShown(section) && this.apply(section),
+                onToggle: applyActive,
             });
         });
 
@@ -51,7 +57,7 @@ export const Theme = {
         });
 
         this.surface = surfaces.find((surface) => isAt(surface, navLine())) || null;
-        if (sections.length) this.apply(sections.find((section) => isAt(section, window.innerHeight / 2)) || sections[0]);
+        if (sections.length) this.apply(sections.filter((section) => isAt(section, window.innerHeight / 2)).pop() || sections[0]);
         this.syncNav();
     },
 
