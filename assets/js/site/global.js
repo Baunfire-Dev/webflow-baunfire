@@ -2,10 +2,26 @@ import baunfire from '../app/baunfire.js';
 
 const ANCHOR_SCROLL = { offset: -100, ease: 'signature', min: 1, max: 1.6, speed: 5000 };
 
+const autoSized = new Set();
+
+const sizedByContent = (images) => {
+    const before = images.map((img) => img.getClientRects().length ? [img.offsetWidth, img.offsetHeight] : null);
+    images.forEach((img) => { img.style.containIntrinsicSize = '301px 151px'; });
+    const result = images.filter((img, i) => !before[i] || img.offsetWidth !== before[i][0] || img.offsetHeight !== before[i][1]);
+    images.forEach((img) => { img.style.containIntrinsicSize = ''; });
+    return result;
+};
+
+const dropAutoSize = (img) => {
+    img.sizes = img.getAttribute('sizes').replace(/^auto,\s*/, '');
+    autoSized.delete(img);
+};
+
 export const Global = {
     init() {
         this.observePageHeight();
         this.observeFooterHeight();
+        this.observeImageSizes();
     },
 
     mount(els, baunfire, container) {
@@ -56,6 +72,19 @@ export const Global = {
             const sizes = img.getAttribute('sizes');
             if (sizes.startsWith('auto')) return;
             img.sizes = `auto, ${sizes}`;
+            autoSized.add(img);
+        });
+        sizedByContent([...autoSized].filter((img) => root.contains(img))).forEach(dropAutoSize);
+    },
+
+    observeImageSizes() {
+        let frame;
+        window.addEventListener('resize', () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                autoSized.forEach((img) => { if (!img.isConnected) autoSized.delete(img); });
+                sizedByContent([...autoSized]).forEach(dropAutoSize);
+            });
         });
     },
 
