@@ -3,7 +3,8 @@ import { createCardCarousel } from '../helpers/card-carousel.js';
 
 const QUERY = '(min-width: 768px)';
 const CARDS = '.loc-item';
-const JUMP = { duration: 0.6, ease: 'neutral' };
+const JUMP = { duration: 0.8, ease: 'signature' };
+const PAGED = '(min-width: 992px)';
 const MINUTE = 60000;
 
 const zoneName = (timeZone, locale, date) => new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: 'short' })
@@ -90,7 +91,7 @@ export default defineBlock('section.locations', (els) => {
 
         const update = () => {
             cleanup?.();
-            cleanup = media.matches ? createCardCarousel(self, { cards: CARDS, jump: JUMP }) : null;
+            cleanup = media.matches ? createCardCarousel(self, { cards: CARDS, jump: JUMP, paged: PAGED, swipe: 'jump' }) : null;
         };
 
         update();

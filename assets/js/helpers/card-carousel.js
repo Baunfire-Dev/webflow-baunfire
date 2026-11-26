@@ -2,7 +2,7 @@ import { createCardSlider } from './card-slider.js';
 
 const dotHTML = (i) => `<button type="button" class="g-carousel-dot" aria-label="Go to slide ${i + 1}"></button>`;
 
-export const createCardCarousel = (self, { cards: selector, jump }) => {
+export const createCardCarousel = (self, { cards: selector, jump, paged, swipe }) => {
     const viewport = self.querySelector('[data-carousel-viewport]');
     const track = self.querySelector('[data-carousel-track]');
     if (!viewport || !track) return null;
@@ -46,7 +46,7 @@ export const createCardCarousel = (self, { cards: selector, jump }) => {
         state.dots.forEach((dot, i) => dot.setAttribute('aria-current', i === state.current ? 'true' : 'false'));
     };
 
-    slider = createCardSlider({ viewport, track, cards, jump, onChange: render });
+    slider = createCardSlider({ viewport, track, cards, jump, paged, swipe, onChange: render });
 
     prev?.addEventListener('click', () => goToStop(state.current - 1), opts);
     next?.addEventListener('click', () => goToStop(state.current + 1), opts);

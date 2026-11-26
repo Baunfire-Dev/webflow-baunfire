@@ -1,5 +1,7 @@
 import baunfire from '../app/baunfire.js';
 
+const ANCHOR_SCROLL = { offset: -100, ease: 'signature', min: 1, max: 1.6, speed: 5000 };
+
 export const Global = {
     init() {
         this.observePageHeight();
@@ -60,9 +62,13 @@ export const Global = {
 
                 e.preventDefault();
 
+                const { offset, ease, min, max, speed } = ANCHOR_SCROLL;
+                const distance = Math.abs(target.getBoundingClientRect().top + offset);
+
                 baunfire.lenis?.scrollTo(target, {
-                    offset: -100,
-                    duration: 0.6,
+                    offset,
+                    duration: gsap.utils.clamp(min, max, min + distance / speed),
+                    easing: gsap.parseEase(ease),
                     lock: true,
                     force: true,
                 });

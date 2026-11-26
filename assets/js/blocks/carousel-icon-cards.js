@@ -2,7 +2,8 @@ import { defineBlock } from '../app/baunfire.js';
 import { createCardCarousel } from '../helpers/card-carousel.js';
 
 export default defineBlock('section.carousel-icon-cards', (els) => {
-    const JUMP = { duration: 0.4, ease: 'signature' };
+    const JUMP = { duration: 0.8, ease: 'signature' };
+    const PAGED = '(min-width: 992px)';
     const CARDS = '.cic-card';
 
     const cleanups = [];
@@ -14,7 +15,7 @@ export default defineBlock('section.carousel-icon-cards', (els) => {
     };
 
     const handleCarousel = (self) => {
-        const cleanup = createCardCarousel(self, { cards: CARDS, jump: JUMP });
+        const cleanup = createCardCarousel(self, { cards: CARDS, jump: JUMP, paged: PAGED, swipe: 'jump' });
         if (cleanup) cleanups.push(cleanup);
     };
 
