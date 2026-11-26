@@ -261,6 +261,9 @@ Component **Reel** (group 3 - Layout Partials), reusable (About will use it). No
 - `button.reel-trigger` (aspect 16:9, mobile 353:282) holding the poster `img`, the ambient `video.is-loop` (muted, loop, `data-src` = Loop Video) and the playhead.
 - `dialog.reel-dialog` (native, black, Figma lightbox) > close button + `.reel-frame > video.reel-video` (native controls, `data-src` = Reel Video).
 - Props: Poster, Poster Alt, Loop Video, Reel Video (direct MP4 links), Label (button label and cursor text, default "Play reel").
+- Loop Video Mobile (Rich, Nov 27 2026, PageSpeed): optional smaller MP4 for the loop at 767 and below, bound to `data-src-mobile` on `video.is-loop`; `helpers/reel.js` (`MOBILE`, `loopSource`) uses it there and falls back to Loop Video. Use Vimeo's 720p file link (Vimeo signs each rendition, so the URL can't be swapped in code). Hero Homepage Inner passes it through as **Reel Loop Video Mobile**. The 1440p loop was 18.9 MB of the 19.8 MB mobile page.
+- LCP (Rich, Nov 27 2026, PageSpeed option A): the reel is the homepage LCP element. `blocks/hero-homepage.js` hides it for the intro at `autoAlpha: REEL.from` (0.01) instead of 0, so Chrome counts the poster as painted when it loads instead of when the intro reveals it. Looks the same; the intro motion is unchanged.
+- Lazy image sizes (all pages): `Global.handleImageSizes` (`site/global.js`) prefixes `sizes` with `auto` on every lazy `img` with a `srcset`, so Chrome picks the file for the image's real width (a 827px work card at 2560 wide now loads the 1080 file instead of the full size). Browsers without `sizes="auto"` use the original value. Blocks that set their own `sizes` run after Global and override it.
 
 Behavior (`assets/js/helpers/reel.js`, `assets/css/theme/reel.css`):
 - Loop loads only after the page has loaded, plays only while on screen and the tab is visible, and never with reduced motion or data saver. The poster shows until it plays.

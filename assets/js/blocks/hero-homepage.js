@@ -5,7 +5,7 @@ import { onIntro, introAt } from '../helpers/intro.js';
 
 export default defineBlock('section.hero-homepage', (els, baunfire) => {
     const ELLIPSE = { start: -6, duration: 1.75, ease: 'signature', offset: 1 };
-    const REEL = { distance: '4rem', duration: 1.5, ease: 'expo.out', offset: 0.4325 };
+    const REEL = { distance: '4rem', from: 0.01, duration: 1.5, ease: 'expo.out', offset: 0.4325 };
     const HIDDEN = 'opacity,visibility,transform';
 
     const DRAW = ellipseDraw(ELLIPSE.start);
@@ -41,7 +41,7 @@ export default defineBlock('section.hero-homepage', (els, baunfire) => {
         }
 
         if (path) gsap.set(path, { drawSVG: DRAW.from });
-        if (reel) gsap.set(reel, { y: REEL.distance, autoAlpha: 0 });
+        if (reel) gsap.set(reel, { y: REEL.distance, autoAlpha: REEL.from });
 
         cleanups.push(onIntro(self, {
             add: (tl) => addToIntro(tl, path, reel),

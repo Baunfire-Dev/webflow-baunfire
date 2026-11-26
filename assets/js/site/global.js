@@ -10,6 +10,7 @@ export const Global = {
 
     mount(els, baunfire, container) {
         this.handleCurrentYear();
+        this.handleImageSizes(container);
         this.handleAnchorLinks(container);
         return this.observeCollectionLists(container);
     },
@@ -48,6 +49,14 @@ export const Global = {
             height = next;
             refresh.restart(true);
         }).observe(document.body);
+    },
+
+    handleImageSizes(root = document) {
+        root.querySelectorAll('img[loading="lazy"][srcset][sizes]').forEach((img) => {
+            const sizes = img.getAttribute('sizes');
+            if (sizes.startsWith('auto')) return;
+            img.sizes = `auto, ${sizes}`;
+        });
     },
 
     handleAnchorLinks(root = document) {

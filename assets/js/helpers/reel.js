@@ -3,6 +3,7 @@ import { releaseVideo } from './video.js';
 const MOTION = { duration: 1, ease: 'signature' };
 const CLOSE = { duration: 0.7, ease: 'signature' };
 const CLOSE_AT = 0.2;
+const MOBILE = '(max-width: 767px)';
 const FLIGHT = 'position,top,left,width,height,maxWidth,zIndex,borderRadius';
 
 const loaded = document.readyState === 'complete'
@@ -39,9 +40,14 @@ export const setupReel = (reel, baunfire) => {
 
     const playLoop = () => {
         if (!loop?.dataset.src || reduced() || saveData() || document.hidden || !state.inView || dialog.open) return;
-        if (!loop.getAttribute('src')) loop.src = loop.dataset.src;
+        if (!loop.getAttribute('src')) loop.src = loopSource();
         loop.muted = true;
         loop.play().catch(() => {});
+    };
+
+    const loopSource = () => {
+        const mobile = loop.dataset.srcMobile;
+        return mobile && window.matchMedia(MOBILE).matches ? mobile : loop.dataset.src;
     };
 
     const pauseLoop = () => {
