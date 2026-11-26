@@ -99,6 +99,7 @@ export const Global = {
                 if (!target) return;
 
                 e.preventDefault();
+                window.jQuery?.(document).off('click.wf-scroll');
 
                 const { ease, min, max, speed } = ANCHOR_SCROLL;
                 const center = anchor.closest('[data-anchor-align]')?.dataset.anchorAlign === 'center';
