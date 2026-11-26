@@ -29,9 +29,10 @@ export const Theme = {
         };
 
         const triggers = sections.map((section) => ({ section }));
-        const applyActive = () => {
-            const active = triggers.filter(({ section, st }) => st?.isActive && isShown(section)).pop();
-            if (active) this.apply(active.section);
+        let current = null;
+        const use = (section) => {
+            current = section;
+            this.apply(section);
         };
 
         triggers.forEach((entry) => {
@@ -39,7 +40,15 @@ export const Theme = {
                 trigger: entry.section,
                 start: 'top center',
                 end: 'bottom center',
-                onToggle: applyActive,
+                onToggle: (self) => {
+                    if (self.isActive) {
+                        if (isShown(entry.section)) use(entry.section);
+                        return;
+                    }
+                    if (current !== entry.section) return;
+                    const active = triggers.filter(({ section, st }) => st?.isActive && isShown(section)).pop();
+                    if (active) use(active.section);
+                },
             });
         });
 
@@ -57,7 +66,7 @@ export const Theme = {
         });
 
         this.surface = surfaces.find((surface) => isAt(surface, navLine())) || null;
-        if (sections.length) this.apply(sections.filter((section) => isAt(section, window.innerHeight / 2)).pop() || sections[0]);
+        if (sections.length) use(sections.find((section) => isAt(section, window.innerHeight / 2)) || sections[0]);
         this.syncNav();
     },
 
