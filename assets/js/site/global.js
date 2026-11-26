@@ -100,7 +100,11 @@ export const Global = {
 
                 e.preventDefault();
 
-                const { offset, ease, min, max, speed } = ANCHOR_SCROLL;
+                const { ease, min, max, speed } = ANCHOR_SCROLL;
+                const center = anchor.closest('[data-anchor-align]')?.dataset.anchorAlign === 'center';
+                const offset = center
+                    ? -Math.max(-ANCHOR_SCROLL.offset, (window.innerHeight - target.offsetHeight) / 2)
+                    : ANCHOR_SCROLL.offset;
                 const distance = Math.abs(target.getBoundingClientRect().top + offset);
 
                 baunfire.lenis?.scrollTo(target, {

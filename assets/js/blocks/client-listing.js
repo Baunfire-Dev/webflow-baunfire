@@ -6,6 +6,7 @@ export default defineBlock('section.client-listing', (els) => {
 
     const script = () => {
         els.forEach(self => {
+            self.querySelector('.cli-nav')?.setAttribute('data-anchor-align', 'center');
             cleanups.push(reserveRatio(self.querySelectorAll('.cli-image')));
         });
     };
