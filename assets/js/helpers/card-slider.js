@@ -1,11 +1,11 @@
 const closestIndex = (snaps, x) => snaps.reduce((best, snap, i) => (Math.abs(snap - x) < Math.abs(snaps[best] - x) ? i : best), 0);
 
-const SWIPE = { distance: 40 };
+const SWIPE = { distance: 40, window: 60, power: 3, minPower: 2, min: 0.4 };
 
 export const createCardSlider = ({ viewport, track, cards, bound = viewport.parentElement, jump, zoom, paged, swipe = 'inertia', onChange }) => {
     const local = new AbortController();
     const pages = paged ? window.matchMedia(paged) : null;
-    const state = { snaps: [], minX: 0, index: 0, pressed: 0 };
+    const state = { snaps: [], minX: 0, index: 0, pressed: 0, samples: [] };
 
     const pageStarts = () => {
         if (!pages?.matches) return cards.map((_, i) => i);
@@ -53,17 +53,45 @@ export const createCardSlider = ({ viewport, track, cards, bound = viewport.pare
         });
     };
 
-    const goTo = (i) => {
+    const release = (distance, velocity) => {
+        const rate = distance ? velocity / distance : 0;
+        if (rate <= 0) return null;
+
+        const duration = Math.max(SWIPE.min, Math.min(jump.duration, SWIPE.power / rate));
+        const power = Math.max(SWIPE.minPower, Math.min(SWIPE.power, rate * duration));
+
+        return { duration, ease: t => 1 - (1 - t) ** power };
+    };
+
+    const goTo = (i, velocity = 0) => {
         const index = Math.max(0, Math.min(state.snaps.length - 1, i));
+        const x = state.snaps[index];
+        const motion = release(x - gsap.getProperty(track, 'x'), velocity) ?? jump;
+
         setActive(index);
         draggable.tween?.kill();
         gsap.to(track, {
-            x: state.snaps[index],
-            duration: window.__reduceMotion?.matches ? 0 : jump.duration,
-            ease: jump.ease,
+            x,
+            duration: window.__reduceMotion?.matches ? 0 : motion.duration,
+            ease: motion.ease,
             overwrite: true,
             onUpdate: () => draggable.update(),
         });
+    };
+
+    const sample = (x) => {
+        const now = performance.now();
+        state.samples.push({ t: now, x });
+        state.samples = state.samples.filter(s => now - s.t <= SWIPE.window);
+    };
+
+    const velocity = () => {
+        const now = performance.now();
+        const recent = state.samples.filter(s => now - s.t <= SWIPE.window);
+        if (recent.length < 2) return 0;
+        const first = recent[0];
+        const last = recent[recent.length - 1];
+        return last.t > first.t ? (last.x - first.x) / ((last.t - first.t) / 1000) : 0;
     };
 
     const settle = (self) => {
@@ -74,7 +102,7 @@ export const createCardSlider = ({ viewport, track, cards, bound = viewport.pare
             target = state.pressed + (moved < 0 ? 1 : -1);
         }
 
-        goTo(target);
+        goTo(target, velocity());
     };
 
     measure();
@@ -97,10 +125,14 @@ export const createCardSlider = ({ viewport, track, cards, bound = viewport.pare
             gsap.killTweensOf(track);
             this.update();
             state.pressed = state.index;
+            state.samples = [];
         },
         onDragStart() { scale(true); },
         onRelease() { scale(false); },
-        onDrag() { setActive(closestIndex(state.snaps, this.x)); },
+        onDrag() {
+            if (jumpSwipe) sample(this.x);
+            setActive(closestIndex(state.snaps, this.x));
+        },
         onDragEnd() { if (jumpSwipe) settle(this); },
         onClick() { if (jumpSwipe) goTo(state.index); },
         onThrowUpdate() { setActive(closestIndex(state.snaps, this.x)); },
