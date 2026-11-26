@@ -2,7 +2,7 @@ import { defineBlock } from '../app/baunfire.js';
 import { createCardCarousel } from '../helpers/card-carousel.js';
 
 export default defineBlock('section.content-testimonials', (els) => {
-    const JUMP = { duration: 0.8, ease: 'signature' };
+    const JUMP = { duration: 1.2, ease: 'respond' };
     const PAGED = '(min-width: 992px)';
     const CARDS = '.cts-card';
 

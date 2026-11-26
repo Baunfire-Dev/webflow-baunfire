@@ -3,7 +3,7 @@ import { createCardCarousel } from '../helpers/card-carousel.js';
 
 const QUERY = '(min-width: 768px)';
 const CARDS = '.loc-item';
-const JUMP = { duration: 0.8, ease: 'signature' };
+const JUMP = { duration: 1.2, ease: 'respond' };
 const PAGED = '(min-width: 992px)';
 const MINUTE = 60000;
 
