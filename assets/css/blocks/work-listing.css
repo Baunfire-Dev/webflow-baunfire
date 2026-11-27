@@ -5,6 +5,10 @@
 }
 
 .work-listing {
+	.wl-more[data-more] {
+		display: flex;
+	}
+
 	.wl-list > :nth-child(5n + 1) .wl-media,
 	.wl-list > :nth-child(5n) .wl-media {
 		aspect-ratio: 5 / 4;
