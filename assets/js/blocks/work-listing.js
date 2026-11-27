@@ -6,7 +6,7 @@ export default defineBlock('section.work-listing', (els, baunfire) => {
     const cleanups = [];
 
     const script = () => {
-        const lists = els.map(self => handleLoadMore(self)).filter(Boolean);
+        const lists = [...els].map(self => handleLoadMore(self)).filter(Boolean);
         if (lists.length) cleanups.push(loadFinsweetList());
     };
 
