@@ -120,7 +120,7 @@ export const Transitions = {
 
         e.preventDefault();
         baunfire.lenis?.scrollTo(target, { offset: ANCHOR_OFFSET, duration: 0.6, lock: true, force: true });
-        history.pushState(null, '', href);
+        history.replaceState(history.state, '', href);
 
         return true;
     },

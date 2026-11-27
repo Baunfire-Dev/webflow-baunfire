@@ -116,7 +116,7 @@ export const Global = {
                     force: true,
                 });
 
-                history.pushState(null, '', hash);
+                history.replaceState(history.state, '', hash);
             });
         });
     },
