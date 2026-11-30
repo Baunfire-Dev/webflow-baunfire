@@ -12,8 +12,8 @@
 	}
 
 	.ccr-role {
-		color: color-mix(in srgb, var(--_palette---brand--lavender) calc(var(--ccr-hover) * 100%), var(--_theme---text--primary));
-		transition: --ccr-hover 0.4s var(--ease-neutral);
+		color: color-mix(in oklab, var(--_palette---brand--lavender) calc(var(--ccr-hover) * 100%), var(--_theme---text--primary));
+		transition: --ccr-hover 0.7s var(--ease-neutral);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
