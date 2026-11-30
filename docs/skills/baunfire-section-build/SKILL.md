@@ -11,8 +11,8 @@ Writing rules: short and plain, no em dashes, rem for every size, end every deli
 
 ## Sources
 
-- New site (what we build): https://baunfirev2.webflow.io, Webflow site `6aea3daf73f5ac165fba3052`, Home page `6aea3db173f5ac165fba3069`.
-- Old site (motion and behavior reference): https://baunfire.webflow.io. Password protected; the developer types the password in the browser, Claude never does. Its code is in the repo at `docs/old-site/index.js` and `style.css`.
+- New site (what we build): staging https://baunfire.webflow.io (was baunfirev2.webflow.io), production https://baunfire.com (live since Dec 1 2026), Webflow site `6aea3daf73f5ac165fba3052`, Home page `6aea3db173f5ac165fba3069`.
+- Old site (motion and behavior reference): previous Webflow site `69a5854a350b449976bf97ac`, no longer at baunfire.webflow.io (the V2 site took it). If password protected, the developer types the password in the browser, Claude never does. Its code is in the repo at `docs/old-site/index.js` and `style.css`.
 - Figma (layout and spacing): file `NztXxlg0nfuJ3PM5Y8OE0F`, Home page `2928:83847`. Each section has a desktop and a mobile frame. Read the annotations beside frames; they override the old site.
 - Repo: `webflow-baunfire` (Baunfire-Dev on GitHub). Read `CLAUDE.md` and `docs/README.md` first, then `docs/rebuild-plan.md` > Current state. Everything else (IDs, tokens, components, decisions) is in `docs/`.
 
@@ -75,7 +75,7 @@ Writing rules: short and plain, no em dashes, rem for every size, end every deli
 ## 4. Verify
 
 - Before publish: a Playwright page in the cloud workspace with the built bundles and markup that mirrors Webflow, at 1440 and 375. Check console errors, start and end states, cleanup on page change, reduced motion. Chromium there needs webm test videos.
-- After the developer publishes: probe https://baunfirev2.webflow.io in the browser and compare timing with the old site.
+- After the developer publishes: probe https://baunfire.webflow.io (staging) in the browser and compare timing with the old site.
 
 ## 5. Deliver
 

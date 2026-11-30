@@ -8,10 +8,10 @@ Rebuild baunfire.com on the Baunfire V2 Webflow site using our approach: structu
 
 | Source | Reference |
 |---|---|
-| New Webflow site | Baunfire V2, site `6aea3daf73f5ac165fba3052`, published at https://baunfirev2.webflow.io |
+| New Webflow site | Baunfire V2, site `6aea3daf73f5ac165fba3052`, staging https://baunfire.webflow.io (was baunfirev2.webflow.io), production https://baunfire.com (live since Dec 1 2026) |
 | V2 Design Styles page | `6aea4635e9b489aff56f7a06` |
 | V2 Home page | `6aea3db173f5ac165fba3069` |
-| Previous Webflow site (reference only) | Baunfire, site `69a5854a350b449976bf97ac`, published at https://baunfire.webflow.io (password protected; Rich enters it in the browser pane) |
+| Previous Webflow site (reference only) | Baunfire, site `69a5854a350b449976bf97ac`, no longer at baunfire.webflow.io (the V2 site took that subdomain at launch) |
 | Figma Home page | `2928:83847` (desktop). Sections: Home header `3582:74557` / mobile `3582:74621`, Home logo garden `3582:75216` / mobile `3582:75496` |
 | Figma | file `NztXxlg0nfuJ3PM5Y8OE0F` (Baunfire - Development) |
 | Figma style guide page | `5001:66565` (Color `5001:66825`, Typography `5001:66793`, Space & Radius `5001:66705`, Grid `5001:66764`, Gradients `5001:66668`, UI `5001:66671`) |

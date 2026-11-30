@@ -4,8 +4,9 @@
 
 | What | Where |
 |---|---|
-| New site (V2, what we build) | https://baunfirev2.webflow.io (Webflow site `6aea3daf73f5ac165fba3052`) |
-| Old site (reference for motion and behavior) | https://baunfire.webflow.io (password protected: Rich types the password in the browser pane, Claude never does) |
+| Production (live since Dec 1 2026) | https://baunfire.com |
+| Staging (V2, what we build; was baunfirev2.webflow.io) | https://baunfire.webflow.io (Webflow site `6aea3daf73f5ac165fba3052`). Publish to the webflow.io subdomain only unless Rich says to publish production. |
+| Old site (reference only) | Previous Webflow site `69a5854a350b449976bf97ac` (reference for motion and behavior; it no longer owns baunfire.webflow.io, the V2 site took that subdomain at launch). If it asks for a password, Rich types it; Claude never does. |
 | Figma (reference for layout and spacing) | file `NztXxlg0nfuJ3PM5Y8OE0F` (Baunfire - Development), Home page `2928:83847` |
 | Repo on Rich's machine | `C:\Users\shini\Documents\Baunfire\webflow-baunfire` (Cowork mounts it at `$HOME/mnt/webflow-baunfire`) |
 | Repo on Harvey's machine | `Desktop\Projects\webflow-baunfire` (Windows `C:\Users\jimen\Desktop\Projects\webflow-baunfire`, Mac `/Users/harvey/Desktop/Projects/webflow-baunfire`; also mounted at `$HOME/mnt/webflow-baunfire`) |

@@ -2,7 +2,7 @@
 
 Working context for the Baunfire V2 rebuild. Read these before touching Webflow or the repo.
 
-New site: https://baunfirev2.webflow.io. Old site (reference, password protected): https://baunfire.webflow.io. Figma: `NztXxlg0nfuJ3PM5Y8OE0F`.
+Production (live since Dec 1 2026): https://baunfire.com. Staging: https://baunfire.webflow.io (the V2 site, was baunfirev2.webflow.io). Old site (reference only): Previous Webflow site `69a5854a350b449976bf97ac` (reference for motion and behavior; it no longer owns baunfire.webflow.io, the V2 site took that subdomain at launch). Figma: `NztXxlg0nfuJ3PM5Y8OE0F`.
 
 | File | What it holds |
 |---|---|
