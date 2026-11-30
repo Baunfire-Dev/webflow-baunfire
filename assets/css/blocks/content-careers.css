@@ -1,9 +1,3 @@
-@property --ccr-hover {
-	syntax: '<number>';
-	inherits: false;
-	initial-value: 0;
-}
-
 .content-careers {
 	@apply overflow-x-clip overflow-y-visible contain-none;
 
@@ -12,13 +6,16 @@
 	}
 
 	.ccr-role {
-		color: color-mix(in oklab, var(--_palette---brand--lavender) calc(var(--ccr-hover) * 100%), var(--_theme---text--primary));
-		transition: --ccr-hover 0.7s var(--ease-neutral);
+		color: var(--_theme---text--primary);
+	}
+
+	&[data-ccr-fade] .ccr-role {
+		transition: color 0.7s var(--ease-neutral);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		.ccr-role:hover {
-			--ccr-hover: 1;
+			color: var(--_palette---brand--lavender);
 		}
 	}
 }
