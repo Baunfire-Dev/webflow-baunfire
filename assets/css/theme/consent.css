@@ -123,17 +123,6 @@
 	}
 }
 
-@media (max-width: 767px) {
-	.consent_opt-in_open-prefs .consent_prefs_open-button {
-		width: calc(var(--g-header-button-height, 2.5rem) * 2);
-		height: calc(var(--g-header-button-height, 2.5rem) * 2);
-	}
-
-	.consent_opt-in_open-prefs .consent_prefs_open-icon {
-		width: 2rem;
-	}
-}
-
 .consent_opt-in_open-prefs .consent_prefs_open-text {
 	position: absolute;
 	width: 1px;
