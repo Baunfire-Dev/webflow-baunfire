@@ -10,7 +10,7 @@
 	}
 
 	&[data-ccr-fade] .ccr-role {
-		transition: color 0.7s var(--ease-neutral);
+		transition: color 0.4s var(--ease-neutral);
 	}
 
 	@media (hover: hover) and (pointer: fine) {

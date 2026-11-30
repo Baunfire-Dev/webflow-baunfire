@@ -5,7 +5,7 @@ export default defineBlock('section.content-careers', (els, baunfire) => {
     const ELLIPSE = { start: -6, duration: 1.75, ease: 'signature', at: 66 };
     const cleanups = [];
 
-    const FADE = 700;
+    const FADE = 400;
 
     const handleHoverFade = (self) => {
         if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
