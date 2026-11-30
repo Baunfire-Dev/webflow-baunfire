@@ -58,7 +58,7 @@ const imageHTML = (image, hidden) => `
 
 Webflow holds the markup. This repo holds the behavior and the CSS. Nothing here is a site — `index.html` is just a placeholder splash.
 
-The Webflow site currently loads the bundles from Cloudflare Pages (`https://webflow-baunfire.pages.dev`, `config.json` `templateURL`) via its freeform custom code: head has a preconnect + `styles.css`; footer has `core.min.js` then `custom.min.js`, both `defer`. Push to `main` → Cloudflare rebuilds → the live site picks up the new bundles (`_headers` sets `Cache-Control: no-cache` on the bundle folders). No tagging or Webflow edits needed per change. For production, switch both `_headers` entries to `Cache-Control: public, max-age=300, must-revalidate`.
+The Webflow site currently loads the bundles from Cloudflare Pages (`https://webflow-baunfire.pages.dev`, `config.json` `templateURL`) via its freeform custom code: head has a preconnect + `styles.css`; footer has `core.min.js` then `custom.min.js`, both `defer`. Push to `main` → Cloudflare rebuilds → the live site picks up the new bundles. `_headers` sets `Cache-Control: public, max-age=300, must-revalidate` on the bundle folders (Harvey, Nov 30 2026): browsers reuse the bundles for 5 minutes without a request, then revalidate, so a push reaches visitors within 5 minutes (a hard refresh shows it at once). No tagging or Webflow edits needed per change.
 
 A jsDelivr setup (tagged URLs `cdn.jsdelivr.net/gh/Baunfire-Dev/webflow-baunfire@vX.Y.Z/...`) is kept commented out in the same head/footer code for a later production switch. If re-enabled: tag + push the tag before publishing; if published first, purge with `https://purge.jsdelivr.net/gh/Baunfire-Dev/webflow-baunfire@vX.Y.Z/assets/<path>`.
 

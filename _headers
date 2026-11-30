@@ -1,5 +1,5 @@
 /assets/js/bundles/*
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=300, must-revalidate
 
 /assets/css/bundles/*
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=300, must-revalidate
