@@ -76,6 +76,7 @@ const TOGETHER = [
     '.itc-content',
     '.cf-item',
     '.cli-item',
+    '.wl-head',
 ];
 
 const FOLLOW = [
