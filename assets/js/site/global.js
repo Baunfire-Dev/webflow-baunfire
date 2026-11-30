@@ -2,6 +2,15 @@ import baunfire from '../app/baunfire.js';
 
 const ANCHOR_SCROLL = { offset: -100, ease: 'signature', min: 1, max: 1.6, speed: 5000 };
 
+const STRAY_TEXT = /[\u2028\u2029\u200d]/;
+const LINE_SEPARATORS = /[\u2028\u2029]/g;
+const EMOJI = /\p{Extended_Pictographic}/u;
+
+const dropJoiners = (text) => {
+    const chars = Array.from(text);
+    return chars.filter((char, i) => char !== '\u200d' || (EMOJI.test(chars[i - 1] || '') && EMOJI.test(chars[i + 1] || ''))).join('');
+};
+
 const autoSized = new Set();
 
 const sizedByContent = (images) => {
@@ -25,10 +34,26 @@ export const Global = {
     },
 
     mount(els, baunfire, container) {
+        this.handleStrayText(container);
         this.handleCurrentYear();
         this.handleImageSizes(container);
         this.handleAnchorLinks(container);
         return this.observeCollectionLists(container);
+    },
+
+    handleStrayText(root) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: (node) => (STRAY_TEXT.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+
+        nodes.forEach((node) => {
+            node.nodeValue = dropJoiners(node.nodeValue.replace(LINE_SEPARATORS, ' '));
+            const parent = node.parentElement;
+            const emptyInline = parent && parent !== root && !parent.children.length && !parent.textContent.trim() && /^(EM|STRONG|SPAN|I|B)$/.test(parent.tagName);
+            if (emptyInline) parent.remove();
+        });
     },
 
     handleCurrentYear() {
