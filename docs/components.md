@@ -104,7 +104,7 @@ footer.g-footer
 
 ### Footer Link
 
-Component `Footer Link` (`72f31f01-33d3-1c0e-e230-f0320a42a191`), group 2 - Site Navigation. `a.g-footer-link[data-copy-tip="Link copied"] > div`. Props: Text, Link, Rel. Only instances Rich gave `data-copy` (the three emails) copy on click and show the small "Link copied" tooltip instead of opening the mail app (Copy module, Rich Nov 2026). `data-copy-tip` alone does nothing; other links work as normal.
+Component `Footer Link` (`72f31f01-33d3-1c0e-e230-f0320a42a191`), group 2 - Site Navigation. `a.g-footer-link[data-copy-tip="Link copied"] > div`. Props: Text, Link, Rel. No instance has `data-copy` any more: the three emails are plain `mailto:` links again (Rich, Dec 2 2026; it was removed from the instances' custom attributes). `data-copy-tip` alone does nothing, so all footer links work as normal links. To bring copy back on one, add `data-copy` to that instance (Copy module).
 To add a link, open the Footer component, duplicate a Footer Link and set its props. Locations are plain text: duplicate a `g-footer-text` paragraph.
 
 ### Motion
