@@ -153,9 +153,9 @@ section.hero-contact-form .hcf-para a {
 }
 
 .g-rich-text.w-richtext a {
-	color: inherit;
+	color: var(--_palette---neutral--black);
 	text-decoration-line: none;
-	--g-link-line: color-mix(in srgb, currentColor 25%, transparent);
+	--g-link-line: var(--_palette---brand--lavender);
 	background-image: linear-gradient(var(--g-link-line), var(--g-link-line));
 	background-repeat: no-repeat;
 	background-position: 0 100%;
