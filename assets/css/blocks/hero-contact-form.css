@@ -1,0 +1,12 @@
+section.hero-contact-form {
+	.hcf-para > :last-child {
+		margin-bottom: 0;
+	}
+
+	.hcf-para a {
+		position: relative;
+		color: var(--_theme---text--primary);
+		text-decoration-line: none;
+		white-space: nowrap;
+	}
+}

@@ -88,7 +88,7 @@ Figma mobile differences not covered by variables, set as `small` breakpoint ove
 
 ## Spacing
 
-Fixed values on all screens, except the fluid `space/3xl-xl`.
+Fixed values on all screens, except the fluid `space/3xl-xl` and `space/4xl-xl`.
 
 | Variable | Value | Figma |
 |---|---|---|
@@ -103,6 +103,7 @@ Fixed values on all screens, except the fluid `space/3xl-xl`.
 | space/3xl | 7.5rem | XXL 120 |
 | space/4xl | 10rem | XXXL 160 |
 | space/3xl-xl | fluid 7.5rem → 4rem (120 at 1440 to 64 at 393), same formula as container/padding | XXL 120 desktop / LG 64 mobile. Spacer variant **3xl → xl** (`ec14290e-a9e6-0754-9bc2-aa1badc32c8e`), so Section Top / Bottom can pick it (Rich, Nov 21 2026) |
+| space/4xl-xl | fluid 10rem → 4rem (160 at 1440 to 64 at 393), same formula | XXXL 160 desktop / LG 64 mobile. Spacer variant **4xl → xl** (`37ee8441-004d-929d-f159-af342dd4a058`) (Rich, Dec 1 2026) |
 | container/max | 90rem | 1440 at 16px root, caps at 1920px when the root reaches 21.33px (matches the old site's 90em). Content is 1280 at 1440 after padding |
 | container/padding | fluid 20 → 80 | 80 desktop / 20 mobile |
 | button/padding-y | 1rem | XS 16 |
