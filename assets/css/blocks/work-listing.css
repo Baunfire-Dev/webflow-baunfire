@@ -22,6 +22,20 @@
 		}
 	}
 
+	.wl-image.is-wide {
+		@apply hidden;
+	}
+
+	.wl-list > :not(:nth-child(6n + 1), :nth-child(6n + 5)) .wl-media:has(> .wl-image.is-wide:not(.w-dyn-bind-empty)) {
+		> .wl-image:not(.is-wide) {
+			@apply hidden;
+		}
+
+		> .wl-image.is-wide {
+			@apply block;
+		}
+	}
+
 	@media (hover: hover) and (pointer: fine) {
 		.wl-link {
 			@apply hidden;
