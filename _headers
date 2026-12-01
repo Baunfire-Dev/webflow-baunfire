@@ -1,5 +1,5 @@
 /assets/js/bundles/*
-  Cache-Control: public, max-age=300, must-revalidate
+  Cache-Control: public, max-age=31536000, must-revalidate
 
 /assets/css/bundles/*
-  Cache-Control: public, max-age=300, must-revalidate
+  Cache-Control: public, max-age=31536000, must-revalidate
