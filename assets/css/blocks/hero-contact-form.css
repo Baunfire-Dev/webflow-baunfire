@@ -2,18 +2,4 @@ section.hero-contact-form {
 	.hcf-para > :last-child {
 		margin-bottom: 0;
 	}
-
-	.hcf-para a {
-		position: relative;
-		color: var(--_palette---neutral--black);
-		text-decoration-line: none;
-		white-space: nowrap;
-
-		&::before,
-		&::after {
-			bottom: 0;
-			background-color: var(--_palette---brand--lavender);
-			opacity: 1;
-		}
-	}
 }
