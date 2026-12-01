@@ -9,12 +9,12 @@
 		display: flex;
 	}
 
-	.wl-list > :nth-child(5n + 1) .wl-media,
-	.wl-list > :nth-child(5n) .wl-media {
+	.wl-list > :nth-child(6n + 1) .wl-media,
+	.wl-list > :nth-child(6n + 5) .wl-media {
 		aspect-ratio: 5 / 4;
 	}
 
-	.wl-list > :nth-child(5n + 3) {
+	.wl-list > :nth-child(3n) {
 		grid-column: 1 / -1;
 
 		.wl-media {
