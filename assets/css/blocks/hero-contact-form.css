@@ -5,8 +5,13 @@ section.hero-contact-form {
 
 	.hcf-para a {
 		position: relative;
-		color: var(--_theme---text--primary);
+		color: inherit;
 		text-decoration-line: none;
 		white-space: nowrap;
+
+		&::before,
+		&::after {
+			bottom: 0.125em;
+		}
 	}
 }
