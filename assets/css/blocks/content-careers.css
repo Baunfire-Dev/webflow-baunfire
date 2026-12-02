@@ -9,13 +9,40 @@
 		color: var(--_theme---text--primary);
 	}
 
-	&[data-ccr-fade] .ccr-role {
-		transition: color 0.4s var(--ease-neutral);
+	.ccr-role[data-text] {
+		position: relative;
+		color: transparent;
+
+		&::before,
+		&::after {
+			content: attr(data-text);
+			content: attr(data-text) / '';
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+		}
+
+		&::before {
+			color: var(--_theme---text--primary);
+		}
+
+		&::after {
+			color: var(--_palette---brand--lavender);
+			opacity: 0;
+			transition: opacity 0.4s var(--ease-neutral);
+		}
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		.ccr-role:hover {
-			color: var(--_palette---brand--lavender);
+		.ccr-role[data-text]:hover {
+			&::before {
+				visibility: hidden;
+				transition: visibility 0s 0.4s;
+			}
+
+			&::after {
+				opacity: 1;
+			}
 		}
 	}
 }
