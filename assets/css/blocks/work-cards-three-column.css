@@ -1,10 +1,28 @@
 .work-cards-three-column {
+	.w-dyn-empty {
+		display: none;
+	}
+
+	.wctc-list > :nth-child(n + 3) {
+		display: none;
+	}
+
 	.wctc-list > :nth-child(1) .wl-media {
 		aspect-ratio: 5 / 4;
 	}
 
-	.wctc-list > :nth-child(3) .wl-media {
-		aspect-ratio: 3 / 2;
+	.wl-image.is-wide {
+		@apply hidden;
+	}
+
+	.wctc-list > :nth-child(2) .wl-media:has(> .wl-image.is-wide:not(.w-dyn-bind-empty)) {
+		> .wl-image:not(.is-wide) {
+			@apply hidden;
+		}
+
+		> .wl-image.is-wide {
+			@apply block;
+		}
 	}
 
 	@media (hover: hover) and (pointer: fine) {

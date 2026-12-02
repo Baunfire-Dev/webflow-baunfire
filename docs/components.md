@@ -897,19 +897,20 @@ Structure: `.work-quote-centered-inner > figure.wqc-figure[data-reveal-group] > 
 - Background lavender on the Section gives the white-to-lavender bottom fade (page gradients), as in Content testimonials.
 - Motion: one reveal group (quote, then person). No block JS or CSS.
 
-## Work Cards Three Column
-
-Section (default container, Class `work-cards-three-column`, Theme dark, Background lavender, Top and Bottom 4xl / 160, named "Work Cards Three Column") > component **Work Cards Three Column Inner** (`e98db051-4d6b-9482-bb95-92fc9c6856b9`, group 4 - Section Partials), a copy of Work Listing Inner. Figma `NztXxlg0nfuJ3PM5Y8OE0F` nodes `3628:102327` desktop, `3628:102358` mobile ("See our work", end of a work detail page). Added to Karat (Nov 21 2026; drag it into place) with Camunda, Arkestro and Soundhound.
-
-Structure: `.work-cards-three-column-inner[data-reveal-group] > .wctc-head > Title` + collection list (Case Studies) `.wctc-list[data-reveal-group-nested] > item > a.wl-card.g-card` (same card as Work Listing: media, hover video, name, description, touch-only "View case study") + `.wctc-cta > Button (White)`.
-
-- Props: Title (rich text, default "See our work"; italicize "work" in the Designer, the API can't), Button Text ("View all work"), Button Link (/work), Items (Case Studies, selected items: pick 3, not the current project).
-- Layout: one row of three, `minmax(0, 409fr) minmax(0, 409fr) minmax(0, 385fr)` (Figma 409 / 409 / 385 at 1440), 40px apart, top aligned; one column at 767 and below, 96px apart. Shapes by position in `blocks/work-cards-three-column.css`: 5:4, 16:9 (Work Listing default), 3:2, same on mobile. Card spacing, type and hover come from the shared `wl-` card classes.
-- Fluid 393 to 1440: title to cards 64 to 96 (`.wctc-head`), cards to button 120 (`.wctc-cta`). Figma section padding is 160 desktop / 120 mobile; Top and Bottom are set to 4xl (160) since there is no 160 → 120 spacer yet. On every work page the visible section right before it has Bottom "4xl → xl" (Rich, Dec 1 2026), and the hidden Work Quote Centered sections were removed from the work pages.
-- Background lavender on a dark section gives the black to purple bottom fade (page gradients), like Work Listing.
-- Motion: one reveal group (title, cards staggered, button). `blocks/work-cards-three-column.css` also hides the touch-only link for mouse users like Work Listing.
-- Image sizes (Rich, Nov 27 2026): `blocks/work-cards-three-column.js` sets `sizes` on the card images to `(max-width: 767px) calc(100vw - 2.5rem), 29vw` (widest column is 409 of 1440, about 28.4vw), same as Grid Insights Listing cards, so browsers stop picking the big files for these small cards. Values in `SIZES` at the top of the file.
-
+## Work Cards Three Column
+
+Section (default container, Class `work-cards-three-column`, Theme dark, Background lavender, Top and Bottom 4xl / 160, named "Work Cards Three Column") > component **Work Cards Three Column Inner** (`e98db051-4d6b-9482-bb95-92fc9c6856b9`, group 4 - Section Partials), a copy of Work Listing Inner. Figma `NztXxlg0nfuJ3PM5Y8OE0F` nodes `3628:102327` desktop, `3628:102358` mobile ("See our work", end of a work detail page). Added to Karat (Nov 21 2026; drag it into place) with Camunda, Arkestro and Soundhound.
+
+Structure: `.work-cards-three-column-inner[data-reveal-group] > .wctc-head > Title` + collection list (Case Studies) `.wctc-list[data-reveal-group-nested] > item > a.wl-card.g-card` (same card as Work Listing: media, hover video, name, description, touch-only "View case study") + `.wctc-cta > Button (White)`.
+
+- Items (Rich, Dec 3 2026): the collection list is Dynamic, filtered Name ≠ current Name and Is Featured? on, no limit. `blocks/work-cards-three-column.js` picks 2 at random on every page load (Barba included, it runs on each mount), removes the rest from the DOM and skips the current page by URL as a backup. CSS shows only the first 2 before the JS runs and hides the empty state. In the Designer the cards are hidden and the list shows a placeholder instead: square dashed outline box, no background, one white line in eyebrow style ("Shows 2 random case studies with Is Featured? on"); the HubSpot form preview box is square too (`border-radius: 0` in the same embed) (Designer styles embed `/* work cards three column */`, Rich Dec 3 2026). The old Items selected-items prop is no longer used.
+- Props: Title (rich text, default "See our work"; italicize "work" in the Designer, the API can't), Button Text ("View all work"), Button Link (/work).
+- Layout (Rich, Dec 3 2026, was three columns): one row of two, `minmax(0, 1fr) minmax(0, 1fr)`, 40px apart, top aligned; one column at 767 and below, 96px apart. Shapes like Work Listing: first card 5:4 with Thumbnail (5:4), second 16:9 showing Thumbnail (16:9) (`img.wl-image.is-wide`, falls back to 5:4 when empty). Mirrored in the Designer styles embed. Card spacing, type and hover come from the shared `wl-` card classes.
+- Fluid 393 to 1440: title to cards 64 to 96 (`.wctc-head`), cards to button 120 (`.wctc-cta`). Figma section padding is 160 desktop / 120 mobile; Top and Bottom are set to 4xl (160) since there is no 160 → 120 spacer yet. On every work page the visible section right before it has Bottom "4xl → xl" (Rich, Dec 1 2026), and the hidden Work Quote Centered sections were removed from the work pages.
+- Background lavender on a dark section gives the black to purple bottom fade (page gradients), like Work Listing.
+- Motion: one reveal group (title, cards staggered, button). `blocks/work-cards-three-column.css` also hides the touch-only link for mouse users like Work Listing.
+- Image sizes (Rich, Nov 27 2026): `blocks/work-cards-three-column.js` sets `sizes` on the card images to `(max-width: 767px) calc(100vw - 2.5rem), 44vw` (two columns of 620 at 1440; was 29vw for three), same as Grid Insights Listing cards, so browsers stop picking the big files for these small cards. Values in `SIZES` at the top of the file.
+
 ## Work Carousel Centered
 
 Section (No container, Class `work-carousel-centered`, Theme light, Background transparent, named "Work Carousel Centered (Large)" / "(Small)") > component **Work Carousel Centered Inner** (`ce1f1613-7a57-2168-2537-edf15d154d2e`, group 4 - Section Partials); its **Slides** slot holds **Work Carousel Slide** (`3d7a64b5-f2f7-6170-fb75-0740d004997a`). Figma `Fo86MQBEKrSDxzkz08UdlS` nodes `11287:5646` (Module 4, Large) and `11287:7328` (Module 5, Small). Both added to Karat (Nov 20 2026; drag into place, 3 and 6 empty slides).
