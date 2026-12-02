@@ -5,6 +5,7 @@ const LOCK_TIMEOUT = 10000;
 const SCROLL_KEY = 'baunfire:scroll';
 const RESTORE_ON = ['back_forward'];
 const ANCHOR_OFFSET = -50;
+const FULL_LOAD = [/^\/careers\/[^/]+/];
 
 export const Transitions = {
     ready: false,
@@ -73,7 +74,7 @@ export const Transitions = {
         barba.init({
             timeout: 7000,
             preventRunning: true,
-            prevent: ({ href }) => this.isAnchor(href),
+            prevent: ({ href }) => this.isAnchor(href) || this.needsFullLoad(href),
             transitions: [
                 { name: 'self', ...page },
                 { name: 'default', ...page, once: (data) => this.once(data.next.container) },
@@ -101,6 +102,12 @@ export const Transitions = {
 
     handlePopState(e) {
         if (!this.ready) return;
+
+        if (this.needsFullLoad(location.href)) {
+            e.stopImmediatePropagation();
+            location.reload();
+            return;
+        }
 
         if (this.busy || this.path() === this.shown) {
             e.stopImmediatePropagation();
@@ -145,6 +152,12 @@ export const Transitions = {
         baunfire.lenis?.scrollTo(top, { immediate: true, force: true });
 
         return true;
+    },
+
+    needsFullLoad(href) {
+        if (!href) return false;
+        const path = new URL(href, location.href).pathname;
+        return FULL_LOAD.some(pattern => pattern.test(path));
     },
 
     isAnchor(href) {
