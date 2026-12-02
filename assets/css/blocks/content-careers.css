@@ -7,31 +7,16 @@
 
 	.ccr-role {
 		color: var(--_theme---text--primary);
+		transition: color 0.4s var(--ease-neutral);
 	}
 
-	.ccr-role[data-text] {
-		position: relative;
-
-		&::after {
-			content: attr(data-text);
-			content: attr(data-text) / '';
-			position: absolute;
-			inset: 0;
-			color: var(--_palette---brand--lavender);
-			opacity: 0;
-			pointer-events: none;
-			transition: opacity 0.4s var(--ease-neutral);
-		}
+	&[data-ccr-theming] .ccr-role {
+		transition: none;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		.ccr-role[data-text]:hover {
-			color: transparent;
-			transition: color 0s 0.4s;
-
-			&::after {
-				opacity: 1;
-			}
+		.ccr-role:hover {
+			color: var(--_palette---brand--lavender);
 		}
 	}
 }
