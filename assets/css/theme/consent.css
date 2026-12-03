@@ -104,8 +104,9 @@
 }
 
 :is(.consent_opt-in_open-prefs, .consent_opt-out_open-prefs) .consent_prefs_open-button {
-	width: var(--g-header-button-height, 2.5rem);
-	height: var(--g-header-button-height, 2.5rem);
+	--consent-orb-scale: 1.25;
+	width: calc(var(--g-header-button-height, 2.5rem) * var(--consent-orb-scale));
+	height: calc(var(--g-header-button-height, 2.5rem) * var(--consent-orb-scale));
 	padding: 0;
 	justify-content: center;
 	gap: 0;

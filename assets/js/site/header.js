@@ -3,9 +3,12 @@ const setupHeader = (header, baunfire) => {
     const toggles = header.querySelectorAll('[data-navigation-control="toggle"]');
     const links = header.querySelectorAll('a[href]');
     const desktopMq = window.matchMedia('(min-width: 992px)');
-    const scroll = { last: 0, threshold: 10, top: 50, direction: '', started: '' };
+    const LOGO_RETURN = 150;
+    const scroll = { last: 0, threshold: 10, top: 50, nearTop: LOGO_RETURN, direction: '', started: '', away: '' };
     const CLOSE_FALLBACK = 8000;
+    const CLOSE_FADE = 700;
     let closeTimer = null;
+    let fadeTimer = null;
 
     const script = () => {
         handleMenu();
@@ -16,6 +19,13 @@ const setupHeader = (header, baunfire) => {
     const isOpen = () => header.dataset.navigationStatus === 'active';
 
     const setOpen = (open) => {
+        clearTimeout(fadeTimer);
+        if (!open && isOpen()) {
+            header.dataset.navigationClosing = '';
+            fadeTimer = setTimeout(() => delete header.dataset.navigationClosing, CLOSE_FADE);
+        } else {
+            delete header.dataset.navigationClosing;
+        }
         header.dataset.navigationStatus = open ? 'active' : 'not-active';
         burger?.setAttribute('aria-expanded', String(open));
         burger?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -56,14 +66,16 @@ const setupHeader = (header, baunfire) => {
     };
 
     const handleScroll = () => {
-        const setState = (direction, started) => {
-            if (direction === scroll.direction && started === scroll.started) return;
+        const setState = (direction, started, away) => {
+            if (direction === scroll.direction && started === scroll.started && away === scroll.away) return;
             scroll.direction = direction;
             scroll.started = started;
+            scroll.away = away;
 
             [header, document.body].forEach((el) => {
                 el.dataset.scrollingDirection = direction;
                 el.dataset.scrollingStarted = started;
+                el.dataset.scrollingAway = away;
             });
         };
 
@@ -71,12 +83,12 @@ const setupHeader = (header, baunfire) => {
             const y = window.scrollY;
             if (Math.abs(y - scroll.last) < scroll.threshold) return;
 
-            setState(y > scroll.last ? 'down' : 'up', String(y > scroll.top));
+            setState(y > scroll.last ? 'down' : 'up', String(y > scroll.top), String(y > scroll.nearTop));
             scroll.last = y;
         };
 
         scroll.last = window.scrollY;
-        setState('up', String(scroll.last > scroll.top));
+        setState('up', String(scroll.last > scroll.top), String(scroll.last > scroll.nearTop));
         window.addEventListener('scroll', update, { passive: true });
     };
 
