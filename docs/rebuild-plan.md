@@ -27,7 +27,7 @@ Figma section components live in the "Components" frames on the style guide page
 | 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | Done. 3a, 3b, 3c (desktop), 3d and 3g verified live. 3e gradients, 3f cursor and 3h reveals + parallax confirmed live by Rich (Dec 4 2026). Still to check live: the Dec 4 2026 mobile header (375 / 768 / 991), after Rich's next header updates. |
 | 4 | Old-site code audit: catalogue every animation in its style.css / index.js | Done: `old-site-audit.md` > Feature catalogue and Home page map |
 | 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | 1 Hero homepage (+ Reel), 2 Home logo garden, 3 Work listing 5 Accordion with media, 6 Icon text centered, 7 Carousel image cards, 8 3 column cards, 9 FAQ accordion and 11 Footer CTA built, verify after push + publish. Kind words (10) dropped from Home (Rich, Dec 4 2026). Inner pages started early, see Current state |
-| 6 | Inner pages and CMS templates | Not started |
+| 6 | Inner pages and CMS templates | Done (Dec 4 2026 audit): About, Services, Clients, Work + 39 case studies, Insights, Let's Talk, Privacy Policy, Terms of Use, 404; Blogs and Careers templates published, the other CMS templates (Client Types, Services, Team, Blog Categories, FAQs, Case Studies, Logos) are storage only and set not to publish |
 
 ## Home page section order (from Figma)
 
@@ -39,7 +39,7 @@ Figma section components live in the "Components" frames on the style guide page
 6. Success
 7. Partnering with forward thinking clients
 8. The horizon leans forward (insights 3 up)
-9. FAQs
+9. FAQs (moved off Home; FAQ Accordion is on About)
 10. Kind words from kind clients (dropped from Home; on Clients as Content Testimonials)
 11. Large CTA
 12. Footer
@@ -71,7 +71,7 @@ Details are in `components.md` under each section.
 
 ### Built in November
 
-The to-dos marked "Waiting on" below were written at the time. Many were likely done before launch; check the page in Webflow before chasing one.
+History. Every "Waiting on" to-do below (and in the Home notes after it) was checked on the live site in the Dec 4 2026 audit and is done: section order, title formatting, images, CMS lists, real client names and testimonials, form IDs. The Careers form email settings and real test submits on Careers and Let's Talk are done too (Rich, Dec 4 2026). FAQs moved off Home on purpose (Rich).
 
 
 
@@ -85,6 +85,7 @@ Built (details in `components.md`):
 - The sand behind the nav and at the top of the hero is the top gradient (`.g-gradient.is-top`): solid sand behind the nav, fading to clear like Figma; shows on light pages until the first 50px of scroll (`gradients.css`).
 
 - Careers form on native Webflow forms (Nov 24, 2026): Careers Form Inner uses a Webflow form (Careers Form; name, email, portfolio, LinkedIn, message, hidden Position from the role) with floating labels, shared `g-form` / `g-field` classes, `site/webflow-form.js` (validation, our button, success screen) and the new shared Form Success component (moved out of HubSpot Form). Resume upload dropped. Waiting on Harvey: form notification settings (To, Subject, Reply to), Careers success copy, publish and test a real submit.
+- Terms of Use (page `6b074c9328c22ba1757b2e7c`, `/terms-of-use`): same build as Privacy Policy, Text Hero Inner (Title "Terms of Use", no description) + Text Content Inner (the full legal text, last updated Nov 13 2026) + Footer CTA. Webflow only, no repo code.
 - Privacy Policy, Text content (Nov 25, 2026): new Text Content Inner in a Section (Class `text-content`, light, transparent, Top and Bottom None, named "Text Content"): Careers Content layout with its own classes and plain `g-rich-text`, Figma placeholder copy, Webflow only. Waiting on Harvey: drag it between Text Hero and Footer CTA, turn the 3 "Bullet list" lines into a bulleted list and link "Design and development" in the first paragraph (the MCP can't make rich text lists or inline links), then the real policy text.
 - Privacy Policy, Text hero (Nov 25, 2026): new Text Hero Inner in a Section (Class `text-hero`, light, cream-reversed, Top and Bottom None, named "Text Hero"): the Careers Hero without eyebrow and button, H1 + 20px intro, Webflow only (no repo code). Waiting on Harvey: drag it above the Footer CTA (it landed last), publish and check at 1440 and 375.
 - 404 page, Not found (Nov 23, 2026): Not Found Inner in a Section (Class `not-found`, light, lavender, Top and Bottom None) with `blocks/not-found.js` (ellipse draw, Back button). Header and footer kept.
@@ -107,7 +108,7 @@ Built (details in `components.md`):
 
 - Blog post page body (Nov 2026): Insight Article (article rich text + per-post FAQs, `blocks/insight-article.js`) and Insight Final Thoughts (defaults with CMS overrides) on the Blogs Template, styles in the Rich Text Styles embed inside Global Styles. New Blogs fields: FAQs, Final Thoughts Title / Paragraph / CTA Text / CTA Link. Waiting on Rich in the Designer: drag both sections between Hero Insight Detail and Related articles (they landed at the end), real Final Thoughts copy.
 
-- Work detail pages (Nov 2026): static pages in the work folder, Case Studies is storage (see `decisions.md`). Built on `/work/soundhound`: Work Hero Full Bleed (`blocks/work-hero-full-bleed.js`, parallax and image sizes), Work Overview Two Column (Services list still to drag into its slot), Work Stats Bars (`blocks/work-stats-bars.js`, bars grow on view), Work Media Parallax (`blocks/work-media-parallax.js`, replaced Work Image Full Bleed after the new design on Nov 20, 2026), Work Text Half. Paused by Rich on Nov 20, 2026 (he will circle back). Next: Work Carousel Centered, Work Text Media Split, Work Media Wide Caption, Work Media Two Column, Work Quote Centered, Work Cards Three Column.
+- Work detail pages: done (Rich confirmed Dec 4 2026). 39 static pages in the work folder, Case Studies is storage (see `decisions.md`). Section types in use: Work Hero Full Bleed, Work Overview Two Column (+ Work Overview Stat), Work Full Bleed Media, Work Media Parallax, Work Media Showcase, Work Media Contained, Work Media Two Column, Work Carousel Centered (+ Work Carousel Slide), Work Text Half, Work Cards Three Column. Work Quote Centered (removed Dec 1 2026) and Work Stats Bars (removed Dec 4 2026) are built but on no page. Work Text Media Split and Work Media Wide Caption from the Nov plan were never built; the later media sections cover them.
 
 - Client Logos CMS has the 12 logos from Figma (Ambi Robotics, Camunda, Google, Human, Lumana, Matson, Netgear, Omron, Rent, SoundHound AI, SymphonyAI, Uber), set to publish with the site.
 - Home 2, logo garden: built (see `components.md` > Home logo garden), with the new **Title** component (rich text heading) and the **Client Logos** CMS collection.
