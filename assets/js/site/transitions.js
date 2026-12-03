@@ -13,6 +13,7 @@ export const Transitions = {
     stale: false,
     lockTimer: null,
     shown: '',
+    pendingHash: '',
 
     init() {
         this.panel = document.querySelector('[data-transition-panel]');
@@ -54,6 +55,7 @@ export const Transitions = {
             if (!this.ready) return;
 
             if (baunfire.container !== data.next.container) {
+                this.restoreHash();
                 this.reinitWebflow();
                 this.jumpToHash();
                 await baunfire.mount(data.next.container);
@@ -96,6 +98,7 @@ export const Transitions = {
             return;
         }
 
+        this.pendingHash = new URL(href, location.href).hash;
         this.lock();
         this.updateNavState(href);
     },
@@ -115,6 +118,7 @@ export const Transitions = {
             return;
         }
 
+        this.pendingHash = '';
         this.lock();
         this.updateNavState();
     },
@@ -130,6 +134,14 @@ export const Transitions = {
         history.replaceState(history.state, '', href);
 
         return true;
+    },
+
+    restoreHash() {
+        const hash = this.pendingHash;
+        this.pendingHash = '';
+        if (!hash || hash === '#' || location.hash) return;
+
+        history.replaceState(history.state, '', `${location.pathname}${location.search}${hash}`);
     },
 
     hashTarget(href = location.href) {

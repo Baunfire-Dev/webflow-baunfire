@@ -25,6 +25,10 @@
 - JS layout follows Opnovix: `blocks/` for sections (`section.<name>`), `site/` for site-wide behavior (Global, Animation, Header), `helpers/` for plain functions that blocks import. `helpers/` is created with its first function.
 - `container/max` is 90rem (was 120rem): with root scaling it stops at 1920px above a 1920 viewport, like the old site's 90em container. V2 uses rem everywhere; the old site used em only because Osmo scaled `body` instead of `html`. If the Toolkit ever rewrites this variable, set it back to 90rem.
 - Nav link text stays as Figma/V2 ("Insights", not the old "Latest").
+- Nav button text stays 14px (Figma Nav variant), not the old site's 16px (Rich, Dec 4 2026).
+- Home has no Kind words section (Home 10 dropped; it lives on Clients as Content Testimonials) (Rich, Dec 4 2026).
+- Tablet type size stays as is (Toolkit clamps, no tablet bump) (Rich, Dec 4 2026).
+- Anchor links: Lenis `anchors: true` stays on next to `Global.handleAnchorLinks()` (`#` links, offset -100) and `Transitions.scrollToAnchor()` (full same-page URLs, offset -50). Checked live (Dec 4 2026): only one scroll runs, because ours locks Lenis before Lenis's own handler fires. Edge cases left as is: `#` links added after load (Load more cards) would get Lenis's scroll with no offset, and `#0` would log an error.
 
 ## Fonts
 
@@ -51,11 +55,8 @@ Uploaded to Baunfire V2 (woff):
 
 ## Open
 
-- Anchor links are handled twice: Lenis `anchors: true` and `Global.handleAnchorLinks()` (offset -100). Pick one when we build the first in-page anchor.
-
-- Header: verify the Nov 2026 mobile menu on baunfirev2.webflow.io at 375 and 768 after push + publish.
-- Nav button text is 14px (Figma Nav variant); the old site uses 16px. Ask the designer which to keep.
-- Tablet type size: if the client wants tablets to feel bigger, raise the tablet range in the Toolkit (e.g. body 17-18px around 768-991) rather than copying the old scaling. Decide once real sections exist.
+- Header: verify the Dec 4 2026 mobile header on baunfire.webflow.io at 375, 768 and 991 after push + publish (it replaced the Nov 2026 old-site menu).
+- Consent: the leftover `-2` classes from Sam's paste are unused; clean up in Webflow (Style manager > Clean up).
 
 ## Font scaling vs the old site
 

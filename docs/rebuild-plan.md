@@ -24,9 +24,9 @@ Figma section components live in the "Components" frames on the style guide page
 |---|---|---|
 | 1 | Design tokens: map Figma onto the V2 toolkit variables, upload fonts | Done |
 | 2 | Base classes: g-h*, g-p-*, g-eyebrow, g-btn, g-container, g-section on new tokens | Done |
-| 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | Done. 3a, 3b, 3c (desktop), 3d and 3g verified live. Still to check live after push + publish: 3e gradients, 3f cursor, 3h reveals + parallax, and the Nov 2026 mobile header (375 / 768). |
+| 3 | Global shell, in this order: 3c header + mobile menu, 3a scroll foundations, 3b section themes, 3d footer, 3e gradients, 3f cursor, 3g Barba page transitions, 3h reveal + parallax | Done. 3a, 3b, 3c (desktop), 3d and 3g verified live. 3e gradients, 3f cursor and 3h reveals + parallax confirmed live by Rich (Dec 4 2026). Still to check live: the Dec 4 2026 mobile header (375 / 768 / 991), after Rich's next header updates. |
 | 4 | Old-site code audit: catalogue every animation in its style.css / index.js | Done: `old-site-audit.md` > Feature catalogue and Home page map |
-| 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | 1 Hero homepage (+ Reel), 2 Home logo garden, 3 Work listing 5 Accordion with media, 6 Icon text centered, 7 Carousel image cards, 8 3 column cards, 9 FAQ accordion and 11 Footer CTA built, verify after push + publish. Kind words (10) is no longer in the Figma Home frame: confirm with Rich |
+| 5 | Home page sections one at a time: Figma section, Webflow Section component, block JS/CSS | 1 Hero homepage (+ Reel), 2 Home logo garden, 3 Work listing 5 Accordion with media, 6 Icon text centered, 7 Carousel image cards, 8 3 column cards, 9 FAQ accordion and 11 Footer CTA built, verify after push + publish. Kind words (10) dropped from Home (Rich, Dec 4 2026). Inner pages started early, see Current state |
 | 6 | Inner pages and CMS templates | Not started |
 
 ## Home page section order (from Figma)
@@ -40,13 +40,40 @@ Figma section components live in the "Components" frames on the style guide page
 7. Partnering with forward thinking clients
 8. The horizon leans forward (insights 3 up)
 9. FAQs
-10. Kind words from kind clients
+10. Kind words from kind clients (dropped from Home; on Clients as Content Testimonials)
 11. Large CTA
 12. Footer
 
 ## Current state (handoff)
 
-Last updated Nov 17, 2026. Pick up here.
+Last updated Dec 4, 2026. Pick up here.
+
+Production has been live on https://baunfire.com since Dec 1 2026; staging is https://baunfire.webflow.io. Build and fix on staging, publish production only when Rich says.
+
+### Since launch (Dec 1 to 4, 2026)
+
+Details are in `components.md` under each section.
+
+- Mobile header redesigned to Figma "M-Global navigation" (Dec 4): full-screen tile with a 30% page dim instead of the overlay, Avantt links 32 to 56px, current page in black with the lavender dot, one "Global by design, based in the ♥ of Silicon Valley" line at the bottom (contact, office, Careers / Privacy / Cookie links removed). New scroll behavior at 991 and below: logo and buttons hide together, only the buttons come back mid-page, the logo returns within 150px of the top (`LOGO_RETURN`, `data-scrolling-away`). Edit mode shows the full menu at 991 and below. `components.md` > Header.
+- Career detail pages skip Barba and load fully (`FULL_LOAD` in `site/transitions.js`), so Webflow's Turnstile check works on their forms (Dec 3). Add any other page with a native Webflow form to `FULL_LOAD`.
+- Work listing: repeating card pattern (two cards, then a full-width 16:9), each card has 5:4 and 16:9 thumbnails, Globe in the Featured head (Dec 1 to 2).
+- Work Cards Three Column: now two random Is Featured case studies per load, two columns (Dec 3).
+- Work pages: new spacer **4xl → xl**, hidden Work Quote Centered sections removed (Dec 1); Work Media Two Column border switches (Dec 3); Work Overview Two Column bottom line only above Work Stats Bars (Dec 4, confirmed by Rich).
+- Links: Hero Contact Form paragraph is rich text with animated lavender links; `.g-rich-text` links sweep on hover (`g-link-swipe`); Designer shows static underlines (Dec 2).
+- Footer emails are plain `mailto:` links again, copy-to-clipboard removed from the instances (Dec 2).
+- FAQ accordion follows light and white themes (Dec 3). Content Careers role hover no longer trails the theme fade (Dec 3).
+- Consent (Finsweet Consent Pro): opt-in and opt-out banners on shared classes (Dec 1), floating cookie button is a circle 1.25x the header button height, bottom left (Dec 4).
+- Repo: `_headers` caches bundles for 5 minutes (Harvey, Nov 30). The launch 301 redirects list was committed as `Claude outputs/baunfire-301-redirects.csv` (commit 8e844db); Rich removed it on Dec 4; it's still in git history.
+
+### Live checks still owed (baunfire.webflow.io, after push + publish)
+
+- Mobile header at 375, 768 and 991: open and close, scroll hide and return, dark pages, current dot. Parked until Rich's next header updates are in.
+
+### Built in November
+
+The to-dos marked "Waiting on" below were written at the time. Many were likely done before launch; check the page in Webflow before chasing one.
+
+
 
 Built (details in `components.md`):
 - Section component now has Top / Bottom spacer props (group Spacings, Spacer variants None to 4xl, Base 7.5rem). Hero homepage: set its Bottom to None if not done yet (no bottom spacing in Figma).
@@ -82,8 +109,6 @@ Built (details in `components.md`):
 
 - Work detail pages (Nov 2026): static pages in the work folder, Case Studies is storage (see `decisions.md`). Built on `/work/soundhound`: Work Hero Full Bleed (`blocks/work-hero-full-bleed.js`, parallax and image sizes), Work Overview Two Column (Services list still to drag into its slot), Work Stats Bars (`blocks/work-stats-bars.js`, bars grow on view), Work Media Parallax (`blocks/work-media-parallax.js`, replaced Work Image Full Bleed after the new design on Nov 20, 2026), Work Text Half. Paused by Rich on Nov 20, 2026 (he will circle back). Next: Work Carousel Centered, Work Text Media Split, Work Media Wide Caption, Work Media Two Column, Work Quote Centered, Work Cards Three Column.
 
-Uncommitted in the repo right now: `hero-homepage.js` (`ELLIPSE.start` -6) and `custom.min.js`.
-
 - Client Logos CMS has the 12 logos from Figma (Ambi Robotics, Camunda, Google, Human, Lumana, Matson, Netgear, Omron, Rent, SoundHound AI, SymphonyAI, Uber), set to publish with the site.
 - Home 2, logo garden: built (see `components.md` > Home logo garden), with the new **Title** component (rich text heading) and the **Client Logos** CMS collection.
 
@@ -102,7 +127,7 @@ Waiting on Rich:
 - Icon text centered, in the Designer: Title on Home as Heading 2, line break (shift + enter) after "by", "and" italic.
 - Footer: link columns now shrink to their content between 992 and about 1080px instead of overflowing (`g-footer-cols` max 46rem, `minmax(min-content, 11.9375rem)` columns, 2.5rem gap in `g-footer-inner`).
 
-Footer CTA (Home 11) built: in the Designer, format its Title (Heading 2, bold the dash, line break after "move"). Next: confirm whether Kind words (Home 10) is still planned (gone from the Figma Home frame), then inner pages. FAQ list needs moving into FAQ Accordion Inner (Rich). 3 column cards needs the Blog Collection List built and bound (Rich). Carousel image cards needs its 7 images uploaded, the Title formatted and the bold lead words set (Designer).
+Footer CTA (Home 11) built: in the Designer, format its Title (Heading 2, bold the dash, line break after "move"). Kind words (Home 10) dropped. Next: inner pages. FAQ list needs moving into FAQ Accordion Inner (Rich). 3 column cards needs the Blog Collection List built and bound (Rich). Carousel image cards needs its 7 images uploaded, the Title formatted and the bold lead words set (Designer).
 
 ## Working notes for Claude
 
