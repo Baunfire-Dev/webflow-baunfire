@@ -3,13 +3,6 @@
 		aspect-ratio: 4 / 5;
 	}
 
-	.gil-list > :nth-child(4n) .gil-name {
-		font-size: var(--_typography---size--h2);
-		line-height: var(--_typography---line-height--h2);
-		letter-spacing: var(--_typography---tracking--h2);
-		font-weight: var(--_typography---weight--h2);
-	}
-
 	@media (min-width: 768px) {
 		.gil-list > :nth-child(4n) {
 			grid-column: 1 / -1;
@@ -29,6 +22,13 @@
 			.gil-text {
 				max-width: 46.6875rem;
 				row-gap: 1.5rem;
+			}
+
+			.gil-name {
+				font-size: var(--_typography---size--h2);
+				line-height: var(--_typography---line-height--h2);
+				letter-spacing: var(--_typography---tracking--h2);
+				font-weight: var(--_typography---weight--h2);
 			}
 		}
 	}
