@@ -13,15 +13,16 @@ header.g-header [data-navigation-status] [data-theme-nav] [data-scrolling-starte
   .g-container > .g-header-inner            grid 1fr auto 1fr on desktop so the pill is truly centred; flex at 991px and below
     a.g-header-logo [data-hover-logo]       logo SVG embed
     .g-header-panel                         desktop: holds the pill. 991px and below: fixed full-screen layer
-      .g-header-overlay [data-navigation-control=toggle]   991px and below: black, fades to 70%
-      .g-header-tile                        991px and below: content-height menu (max 100svh), white with sand top band,
+      .g-header-tile                        991px and below: full-screen menu (100svh), white with sand top band,
                                             sand fade and lavender fade, clip-path wipe
         .g-header-panel-inner [data-lenis-prevent]   scrolls when taller than the screen
           ul.g-header-links                 desktop pill; mobile big link list
             Header Link instances           one per nav item
-            li.g-header-item.is-mobile      mobile menu only: "Let's talk", unlinked Header Link bound to Button Text / Button Link
-          .g-header-contact                 mobile menu only: Let's talk business / Say hello
-            .g-header-contact-col x2 (.g-header-contact-title + a.g-header-contact-link)
+          .g-header-contact                 mobile menu only: Say hello
+            .g-header-contact-col (.g-header-contact-title + a.g-header-contact-link)
+          .g-header-lower                   mobile menu only: bottom block
+            .g-header-legal > a.g-header-legal-link x3 (Careers, Privacy Policy, Cookie Policy)
+            p.g-header-address
     .g-header-actions
       .g-header-button > Button (Nav variant)    "Let's talk" on desktop and mobile (smaller at 991px and below)
       button.g-header-burger [data-navigation-control=toggle] > span.g-header-burger-bar x2
@@ -44,13 +45,14 @@ group gets a dashed outline with a label. The live site always renders like Prev
 The variant prop is "Mode" in the "Config" group. Webflow builds the attribute from group and prop name, so it renders as
 `data-wf--header--config-mode="edit"`. The CSS matches that, the older `data-wf--header--mode` / `data-wf--header--variant` names and the
 variant class. If the prop is renamed or moved to another group again, add the new attribute name to that selector.
+Edit mode at 991 and below (Dec 4 2026): the menu keeps its white tile with sand and lavender fades (rounded, 2.5rem top padding) so it stays readable on dark pages; the Say hello block and the bottom block (`.g-header-lower`, labelled "Mobile menu only · bottom links and address") are shown and outlined like the other groups.
 
 ### Props
 
 | Group | Props |
 |---|---|
 | Button | Button Text, Button Link (desktop button and the mobile menu's last link) |
-| Mobile menu | Contact 1/2 Title, Email, Link |
+| Mobile menu | Contact Title, Contact Email, Contact Link (the Say hello block) |
 
 Nav links are Header Link instances, not Header props.
 
@@ -69,14 +71,16 @@ Nav links are Header Link instances, not Header props.
 - Pill: rgba(0,0,0,.08) with a 10px blur (the only blurred layer in the header). On scroll-down hide (992 and up) the pill fades itself and its wrapper only moves, like the old site: a parent fading would cut the blur for the whole fade, so it popped off and back (Rich, Nov 2026). The logo and actions still fade as wrappers (no blur inside). 991 and below unchanged; frosted rgba(234,233,232,.8) once scrolling starts (dark: rgba(46,45,44,.8)). Links 14px, -2% tracking.
 - Desktop link hover and current page: dot slides in and the label shifts right 0.875rem.
 - Logo hover: paths jump up 0.25em with a stagger from left to right (mark first, like the old site) and settle with an elastic ease. The old SVG lists its paths right to left with a negative stagger; ours lists them left to right, so the stagger is positive. Keep paths in left-to-right order if the logo SVG is ever replaced.
-- Mobile (991px and below), Figma "Mobile navigation" (`3101:113167`, Nov 2026 update, takes precedence over the old site):
-  bar padding fluid 24 to 40px top and 24 to 8px bottom. "Let's talk" button (Button Nav variant, fluid: text 14 to 12px, side padding 24 to 16px, gap 8 to 4px, arrow 20 to 11px, hover shift in `hovers.css` the same way)
-  stays lavender when the menu is open; menu pill 45x33 at rgba(0,0,0,.1) turns hairline gray (#e5e5e5) with an X (Figma `3850:26792`, Jeff, Nov 25 2026; was gray button, lavender pill). On dark pages the logo and X fade to black while the menu is open (0.7s `neutral`, via a `--g-header-open` 0 to 1 number in `header.css`, so the theme fade still moves them in step); the header's own theme-variable transition has to list `--g-header-open` too, or it overrides this one and the logo snaps). Mobile menu current-page dot slides in from just 0.25em left of its spot (was 3em, Rich, Nov 2026: it came in from too far). Mobile menu links, size and alignment (Rich, Nov 28 2026): `.g-header-link` at 991 and below starts its text 1.75rem in, so it lines up with the "B" of the logo wordmark (the logo is a fixed 127px, wordmark 28px in), and `.g-header-contact` (the two email columns) uses the same 1.75rem left padding; font is 1.2x the H1 size (`clamp(2.4rem, 1.7244rem + 2.7507vw, 4.2rem)`, tracking 1.2x H1 too, written out because Webflow drops a `calc()` on a variable); top and bottom padding `calc(1.125rem - 0.240625em)` so the visible gap between words is 2.25rem (10% less than 2.5rem; the em part cancels the line-height above and below the cap height), and the list margin is -1.125rem / 1.125rem to match. Mobile menu links (Rich, Nov 2026): each link is full width and its tap area covers the gaps (the 1.15rem gap became 0.575rem top and bottom padding on `.g-header-link`, list margins adjusted so nothing moves). Tapping a page link keeps the menu open: the dot slides to that link right away (`Transitions.updateNavState`) and the menu closes when the new page comes in (`baunfire:enter`, fired in Barba's beforeEnter), with an 8s fallback. Links Barba won't handle (same-page anchors, new tabs, other sites) close it at once (`header.js`). Before, the menu closed on tap and the old page sat there while the next one loaded, so taps looked ignored. The menu panel always uses the light theme colors (it resets the four theme variables), so the contact text stays readable on dark pages, and the scrolled pill background is desktop only, so it no longer shows as a gray box behind the menu links. The tile wipes down (clip-path, 1s)
-  over the 70% black overlay, as tall as its content (max the screen) with 8px bottom corners, at every width (Figma `3850:26792`, Jeff's Nov 25 2026 update; phones used to fill the screen). The wipe is `clip-path: inset(... round 0 0 0.5rem 0.5rem)` in `header.css`, so the moving edge has the same rounded corners as the panel (a polygon wipe showed a square edge until the end). White, sand fading out from the bar to 300px, and lavender at 58% fading up 200px from the bottom (values sampled from the Figma render). Content 72px below the bar (to the first link's cap height), 40px left, 96px bottom.
-  Links use the H1 tokens (Avantt 600, fluid 32 to 56px, H1 tracking) at 1.2 line height, with 40px between the visible text (Jeff: "spacing between text set to 40px"). Figma trims text to cap height and baseline, so the link padding is `calc(1.25rem - 0.240625em)` and the list margins -1.25rem / 1.25rem, worked out from Avantt's measured metrics (ascent 0.875em, descent 0.1875em, cap 0.71875em); the gaps stay right as the font grows. The current page gets an 0.55rem lavender dot.
-  The last link, "Let's talk", is mobile only (`.g-header-item.is-mobile`, hidden at 992px and up) and uses the Header's Button Text and Button Link props. Contact 96px below the last link's baseline: two columns 20px apart (Let's talk business, Say hello); titles Graphik 500 with -3% tracking, fluid 16px (393 and below) to 19px at 991;
-  emails fluid 12px to 14px; 16px between title and text. The "Our office" block and its props were removed (Jeff, Nov 25 2026). Sizes are on the Webflow classes, not in `header.css`.
-  Contact links have the old site's "alt" underline: a 25% underline that wipes out to the right and back in from the left on hover.
+- Mobile (991px and below), Figma "M-Global navigation" (`3041:78567`, Dec 4 2026 update; replaces the Nov 2026 `3101:113167` / `3850:26792` layout). Values below are the 393 Figma frame; sizes that grow are fluid to 991.
+  Bar: 48px top padding at 393 (`.g-header-inner` base clamp 3rem at 393 to 1.5rem at 1440), 8px bottom, 20px sides (container). Logo 127px. Actions 8px apart (medium override).
+  "Let's talk": Button Nav variant with a medium override: 40px tall (8px padding, 24px line height), 16px text, -1% tracking, 24px sides, 8px gap, `white-space: nowrap`. Desktop keeps the base fluid sizes. Stays lavender when the menu is open.
+  Menu button: 40px black circle with two white 16px bars 6.5px apart (`.g-header-burger` / `.g-header-burger-bar`, `flex-shrink: 0`). On dark pages the circle is `rgba(77,77,77,.4)` (Shared styles embed, so the Designer shows it too). Open: no circle, a black X 19px across (bars rotate and `scaleX(1.5625)`, `header.css`). On dark pages the logo and X fade to black while the menu is open (0.7s `neutral`, via `--g-header-open` in `header.css`).
+  Menu: full screen (`.g-header-tile` `height: 100svh`, 5.5rem top padding for the bar), top-down `clip-path` wipe with square corners. The old overlay element is gone; instead `.g-header-panel::before` (`header.css`) dims the page to 30% black while the panel wipes over it (1s in, 0.7s out), so the moving edge shows on white pages like Home (Rich, Dec 4 2026). The menu contents don't animate in on their own (they never did). White, sand solid under the bar fading out by 280px, lavender 58% at the bottom fading out over 200px (sampled from the Figma render).
+  The panel forces light theme colors at 991 and below (Shared styles embed: `.g-header-panel` sets surface, text primary/secondary and border to the light values), so the menu reads the same on dark pages and in the Designer.
+  Layout inside `.g-header-panel-inner` (3rem top and bottom padding): the links and Say hello are centered between the bar and the bottom block with auto margins (`.g-header-links` margin-top auto, `.g-header-contact` margin-bottom auto plus 1.25rem bottom padding to balance the link padding above "Work"), the bottom block sits at the bottom (`.g-header-lower` margin-top 3rem). On short screens the panel scrolls.
+  Links: Avantt 600, fluid 32 to 56px (`clamp(2rem, 1.0142rem + 4.0134vw, 3.5rem)`), 1.2 line height, -4% tracking, 40px between the visible text (link padding `calc(1.25rem - 0.240625em)`, trimmed to cap height and baseline as before). Text 48px from the screen edge. Other pages are text/secondary (#4D4D4D), the current page text/primary (black, `header.css`) with a 10px lavender dot 11px left of the text.
+  Say hello: 52px below the last link block (79px from the last baseline to the title's cap). Title Avantt 600, fluid 28 to 40px, 1.2, -4%; 16px to the email; email Graphik 16 to 18px, 1.6, -1%, with the hover underline in lavender at full strength (`hovers.css`). The "Let's talk business" column, its props and the mobile-only "Let's talk" link were removed (the bar button covers it).
+  Bottom block: Careers (/about#careers), Privacy Policy (page link) and Cookie Policy, Graphik 12px, 1.3, underlined (0.05em), 16px apart; 24px below them the address (12px, 1.3). Static in the Header component (edit them there, like the nav links). 48px from the screen edges.
   Lenis stops while open.
 - All 0.7s on the signature ease unless noted.
 

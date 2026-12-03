@@ -138,6 +138,14 @@ body[data-theme-nav="dark"] .g-btn:not([class*="w-variant-"]) {
 	}
 }
 
+.g-header .g-header-contact-link {
+	&::before,
+	&::after {
+		background-color: var(--_palette---brand--lavender);
+		opacity: 1;
+	}
+}
+
 section.hero-contact-form .hcf-para a {
 	position: relative;
 	color: var(--_palette---neutral--black);
