@@ -6,6 +6,7 @@ import { onIntro, introAt } from '../helpers/intro.js';
 export default defineBlock('section.hero-homepage', (els, baunfire) => {
     const ELLIPSE = { start: -6, duration: 1.75, ease: 'signature', offset: 1 };
     const REEL = { distance: '4rem', from: 0.01, duration: 1.5, ease: 'expo.out', offset: 0.4325 };
+    const CURSOR = { variant: 'play', text: 'Play' };
     const HIDDEN = 'opacity,visibility,transform';
 
     const DRAW = ellipseDraw(ELLIPSE.start);
@@ -22,6 +23,12 @@ export default defineBlock('section.hero-homepage', (els, baunfire) => {
     const handleReel = (self) => {
         const reel = self.querySelector('[data-reel]');
         if (!reel) return;
+
+        const trigger = reel.querySelector('.reel-trigger');
+        if (trigger) {
+            trigger.dataset.cursorVariant = CURSOR.variant;
+            trigger.dataset.cursorText = CURSOR.text;
+        }
 
         cleanups.push(setupReel(reel, baunfire));
     };

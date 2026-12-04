@@ -9,7 +9,7 @@ export const Cursor = {
         if (!cursor || !label) return;
 
         const media = window.matchMedia('(hover: hover) and (pointer: fine)');
-        const state = { x: 0, y: 0, known: false, target: null, text: '', width: 0, mode: '', fadeUntil: 0, queued: false, hasTargets: false };
+        const state = { x: 0, y: 0, known: false, target: null, text: '', variant: '', width: 0, mode: '', fadeUntil: 0, queued: false, hasTargets: false };
 
         const xTo = gsap.quickTo(cursor, 'x', { duration: 0.6, ease: 'power3.out' });
         const yTo = gsap.quickTo(cursor, 'y', { duration: 0.6, ease: 'power3.out' });
@@ -32,10 +32,21 @@ export const Cursor = {
 
         const show = (target) => {
             const text = target.dataset.cursorText;
-            if (text !== state.text) {
+            const variant = target.dataset.cursorVariant || '';
+            if (text !== state.text || variant !== state.variant) {
+                // A new variant jumps the bubble, label and icon straight to its hidden
+                // state (data-cursor-reset turns their transitions off for this frame), so
+                // the show animation starts from there, e.g. on the first hover after load.
+                const swap = variant !== state.variant;
+                if (swap) cursor.dataset.cursorReset = '';
                 state.text = text;
+                state.variant = variant;
                 label.textContent = text;
+                if (variant) cursor.dataset.cursorVariant = variant;
+                else delete cursor.dataset.cursorVariant;
+                cursor.style.setProperty('--g-cursor-text-width', `${label.offsetWidth}px`);
                 state.width = cursor.offsetWidth;
+                if (swap) delete cursor.dataset.cursorReset;
             }
 
             const snap = !state.target && performance.now() > state.fadeUntil;
