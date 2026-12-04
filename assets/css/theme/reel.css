@@ -54,3 +54,14 @@ dialog.reel-dialog {
 		transform: rotate(180deg);
 	}
 }
+
+/* 991 and below the reel is edge to edge with square corners (set in Webflow), so the hover inset is square too */
+@media (hover: hover) and (pointer: fine) and (max-width: 991px) {
+	.reel-trigger {
+		clip-path: inset(0);
+
+		&:hover {
+			clip-path: inset(0.375em);
+		}
+	}
+}

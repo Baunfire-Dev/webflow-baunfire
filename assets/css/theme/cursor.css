@@ -61,9 +61,6 @@
 		background-color: inherit;
 		color: transparent;
 		opacity: 1;
-		font-weight: 500;
-		line-height: 1.3;
-		letter-spacing: -0.03em;
 		transform: translateX(var(--g-cursor-text-from)) rotate(0.001deg);
 		transition: transform var(--g-cursor-move), color var(--g-cursor-out);
 	}
