@@ -13,6 +13,14 @@ const TRIGGER = {
 const EASE = 'expo.out';
 const HIDDEN = 'opacity,visibility,transform';
 
+// Waiting state, set as an attribute instead of with gsap.set (theme/reveal.css), Harvey, Dec 2026, PageSpeed:
+// gsap.set read each element's styles right after writing the previous one, which made the browser
+// recalculate styles once per element on load (365 ms forced reflow on desktop). Writing attributes
+// costs one recalculation for the whole page. Each animation writes its own start values with fromTo
+// and then drops the attribute, so nothing jumps.
+const WAITING = 'data-reveal-waiting';
+const OFFSET = '--reveal-y';
+
 const GROUP = {
     duration: 1.5,
     distance: '4em',
@@ -102,10 +110,10 @@ export const Reveal = {
         const solo = this.splitSoloGroups(groups);
 
         groups.forEach((items) => {
-            items.forEach(({ el, distance }) => gsap.set(el, { y: distance, autoAlpha: 0 }));
+            items.forEach(({ el, distance }) => this.hide(el, distance));
         });
 
-        gsap.set(texts, { autoAlpha: 0 });
+        texts.forEach((el) => this.hide(el));
 
         return this.handleTriggers({ baunfire, container, groups, texts, solo });
     },
@@ -154,7 +162,7 @@ export const Reveal = {
             observers.forEach((observer) => observer.unobserve(el));
 
             const reset = groups.has(el) ? groups.get(el).map((item) => item.el) : el;
-            gsap.set(reset, { clearProps: HIDDEN });
+            this.show(reset);
         };
 
         const playOnScreen = () => {
@@ -274,7 +282,7 @@ export const Reveal = {
         const { from, duration, stagger, ease = EASE, ...options } = config;
         let tween;
 
-        gsap.set(el, { clearProps: HIDDEN });
+        this.show(el);
 
         SplitText.create(el, {
             ...options,
@@ -303,7 +311,7 @@ export const Reveal = {
     },
 
     playFade(els) {
-        return gsap.fromTo(els, {
+        const tween = gsap.fromTo(els, {
             y: '1em',
             autoAlpha: 0,
         }, {
@@ -314,22 +322,49 @@ export const Reveal = {
             ease: EASE,
             clearProps: HIDDEN,
         });
+
+        this.show(els);
+        return tween;
     },
 
     playGroup(items) {
         const tl = gsap.timeline();
 
-        this.arrangeFromCenter(items).forEach(({ el, time }) => {
-            tl.to(el, {
+        this.arrangeFromCenter(items).forEach(({ el, time, distance }) => {
+            tl.fromTo(el, {
+                y: distance,
+                autoAlpha: 0,
+            }, {
                 y: 0,
                 autoAlpha: 1,
                 duration: GROUP.duration,
                 ease: EASE,
                 clearProps: HIDDEN,
             }, time);
+
+            this.show(el);
         });
 
         return tl;
+    },
+
+    hide(el, distance) {
+        if (!distance) {
+            el.setAttribute(WAITING, 'fade');
+            return;
+        }
+
+        el.style.setProperty(OFFSET, typeof distance === 'number' ? `${distance}px` : distance);
+        el.setAttribute(WAITING, 'move');
+    },
+
+    show(els) {
+        (Array.isArray(els) ? els : [els]).forEach((el) => {
+            if (!el.hasAttribute(WAITING)) return;
+
+            el.removeAttribute(WAITING);
+            el.style.removeProperty(OFFSET);
+        });
     },
 
     getStart(el) {
