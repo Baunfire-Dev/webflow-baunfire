@@ -7,3 +7,15 @@
 .g-reveal-word {
 	text-indent: 0;
 }
+
+/* Waiting to reveal (site/reveal.js hide/show). !important so it acts like the inline styles it replaces;
+   each animation writes its own inline start values before the attribute is removed. Uses the translate
+   property, not transform, so an element's own transform is kept. */
+[data-reveal-waiting] {
+	opacity: 0 !important;
+	visibility: hidden !important;
+}
+
+[data-reveal-waiting="move"] {
+	translate: 0 var(--reveal-y) !important;
+}
