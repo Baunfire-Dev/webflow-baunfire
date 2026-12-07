@@ -59,9 +59,11 @@ const imageHTML = (image, hidden) => `
 
 Webflow holds the markup. This repo holds the behavior and the CSS. Nothing here is a site — `index.html` is just a placeholder splash.
 
-The Webflow site currently loads the bundles from Cloudflare Pages (`https://webflow-baunfire.pages.dev`, `config.json` `templateURL`) via its freeform custom code: head has a preconnect + `styles.css`; footer has `core.min.js` then `custom.min.js`, both `defer`. Push to `main` → Cloudflare rebuilds → the live site picks up the new bundles. `_headers` sets `Cache-Control: public, max-age=300, must-revalidate` on the bundle folders (Harvey, Nov 30 2026): browsers reuse the bundles for 5 minutes without a request, then revalidate, so a push reaches visitors within 5 minutes (a hard refresh shows it at once). No tagging or Webflow edits needed per change.
+The Webflow site loads the bundles from jsDelivr with a major-version range (Rich, Dec 8 2026): head has a preconnect + `https://cdn.jsdelivr.net/gh/Baunfire-Dev/webflow-baunfire@1/assets/css/bundles/styles.css`; footer has `core.min.js` then `custom.min.js` from the same `@1` path, both `defer`. `@1` resolves to the newest `v1.x.x` tag.
 
-A jsDelivr setup (tagged URLs `cdn.jsdelivr.net/gh/Baunfire-Dev/webflow-baunfire@vX.Y.Z/...`) is kept commented out in the same head/footer code for a later production switch. If re-enabled: tag + push the tag before publishing; if published first, purge with `https://purge.jsdelivr.net/gh/Baunfire-Dev/webflow-baunfire@vX.Y.Z/assets/<path>`.
+Releases are automatic (`.github/workflows/release.yml`): every push to `main` gets the next patch tag (`v1.0.1`, `v1.0.2`, ...) and the jsDelivr cache for `@1` is purged, so the live site picks up the new bundles within a few minutes. No manual tagging and no Webflow edit or publish for code changes. Check the Actions tab if a change does not show: a failed purge leaves the old version cached for up to about 12 hours (purge by hand: `https://purge.jsdelivr.net/gh/Baunfire-Dev/webflow-baunfire@1/assets/<path>`). For a breaking change push a `v2.0.0` tag by hand and switch the Webflow custom code to `@2`. To roll back, delete the bad tag on GitHub and purge `@1`.
+
+Cloudflare Pages (`https://webflow-baunfire.pages.dev`, `config.json` `templateURL`) still builds every push and can be used instead (push = live in about 5 minutes, `_headers` caches the bundles for 5 minutes).
 
 ### Webflow access
 

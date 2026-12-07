@@ -1,0 +1,52 @@
+# Auto-release: every push to main gets the next patch tag (v1.0.1, v1.0.2, ...),
+# then jsDelivr's cache for the @1 range is purged so Webflow picks it up within minutes.
+# Webflow custom code loads cdn.jsdelivr.net/gh/Baunfire-Dev/webflow-baunfire@1/... (latest v1.x.x tag).
+# For a breaking change bump the major by hand (push a v2.0.0 tag) and switch Webflow to @2.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tag next patch version
+        id: tag
+        run: |
+          existing=$(git tag --points-at HEAD --list 'v*' | head -n1)
+          if [ -n "$existing" ]; then
+            echo "HEAD already tagged $existing"
+            echo "tag=$existing" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          latest=$(git tag --list 'v*' --sort=-v:refname | head -n1)
+          latest=${latest:-v1.0.0}
+          IFS=. read -r major minor patch <<< "${latest#v}"
+          next="v${major}.${minor}.$((patch + 1))"
+          git tag "$next"
+          git push origin "$next"
+          echo "tag=$next" >> "$GITHUB_OUTPUT"
+          echo "Tagged $next"
+
+      - name: Purge jsDelivr cache
+        run: |
+          major=$(echo "${{ steps.tag.outputs.tag }}" | sed -E 's/^v([0-9]+).*/\1/')
+          sleep 15
+          for f in assets/css/bundles/styles.css assets/js/bundles/core.min.js assets/js/bundles/custom.min.js; do
+            curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${major}/${f}" > /dev/null \
+              && echo "Purged @${major}/${f}" \
+              || echo "::warning::Purge failed for @${major}/${f}"
+          done
