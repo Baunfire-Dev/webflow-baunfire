@@ -2,4 +2,42 @@ section.hero-contact-form {
 	.hcf-para > :last-child {
 		margin-bottom: 0;
 	}
+
+	/* Form (Figma 4044:30059 / 4044:31373, Rich, Dec 8 2026): full column width, fields 16 to 24 apart */
+	.g-hs-form {
+		max-width: none;
+	}
+
+	.g-hs-embed {
+		--hsf-row__horizontal-spacing: clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem);
+		--hsf-row__vertical-spacing: clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem);
+
+		.hsfc-Row:has(.hsfc-TextareaField) {
+			margin-bottom: 0;
+		}
+
+		/* Message box 233 tall on phones to 205 on desktop (Figma) */
+		.hsfc-TextareaInput {
+			min-height: clamp(12.8125rem, 15.2194rem - 2.6743vw, 14.5625rem);
+		}
+	}
+
+	/* Required note: 16 to 8 under the message box, Body 3 */
+	.g-hs-note {
+		margin-top: clamp(0.5rem, 1.1877rem - 0.7641vw, 1rem);
+		color: var(--_theme---text--secondary);
+		font-size: 0.75rem;
+		line-height: 1.3;
+	}
+
+	/* Desktop: note and Send button sit left, under the form (centered on tablet and phones) */
+	@media (min-width: 992px) {
+		.g-hs-note {
+			text-align: left;
+		}
+
+		.g-hs-actions {
+			justify-content: flex-start;
+		}
+	}
 }
