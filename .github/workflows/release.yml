@@ -1,7 +1,3 @@
-# Auto-release: every push to main gets the next patch tag (v1.0.1, v1.0.2, ...),
-# then jsDelivr's cache for the @1 range is purged so Webflow picks it up within minutes.
-# Webflow custom code loads cdn.jsdelivr.net/gh/Baunfire-Dev/webflow-baunfire@1/... (latest v1.x.x tag).
-# For a breaking change bump the major by hand (push a v2.0.0 tag) and switch Webflow to @2.
 name: Release
 
 on:

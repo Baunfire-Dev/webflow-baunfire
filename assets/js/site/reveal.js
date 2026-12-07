@@ -262,18 +262,11 @@ export const Reveal = {
 
         tl.addLabel('afterHeading', after);
 
-        // --reveal-delay (CSS, per element and breakpoint) pushes one intro reveal later than its
-        // usual slot, e.g. to play an image after the form on desktop but in page order on phones.
-        const extra = (el) => this.parseTime(getComputedStyle(el).getPropertyValue('--reveal-delay'));
-
-        ofType('lines-before').forEach((el) => tl.add(this.playText(el), at(INTRO.linesBefore) + extra(el)));
-        ofType('lines').forEach((el) => tl.add(this.playText(el), at(INTRO.lines) + extra(el)));
+        ofType('lines-before').forEach((el) => tl.add(this.playText(el), at(INTRO.linesBefore)));
+        ofType('lines').forEach((el) => tl.add(this.playText(el), at(INTRO.lines)));
 
         const fades = ofType('fade');
-        const delayed = fades.filter((el) => extra(el) > 0);
-        const together = fades.filter((el) => !delayed.includes(el));
-        if (together.length) tl.add(this.playFade(together), at(INTRO.fade));
-        delayed.forEach((el) => tl.add(this.playFade(el), at(INTRO.fade) + extra(el)));
+        if (fades.length) tl.add(this.playFade(fades), at(INTRO.fade));
 
         units.forEach((items, i) => {
             tl.add(this.playGroup(items), at(INTRO.groups) + i * GROUP.stagger);
@@ -486,12 +479,6 @@ export const Reveal = {
         });
 
         return items.map((item) => (times.has(item) ? { ...item, time: times.get(item) } : item));
-    },
-
-    parseTime(value) {
-        const time = parseFloat(value);
-        if (Number.isNaN(time)) return 0;
-        return /ms\s*$/.test(value) ? time / 1000 : time;
     },
 
     toSeconds(value, fallback) {
