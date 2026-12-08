@@ -65,6 +65,8 @@ Details are in `components.md` under each section.
 - Consent (Finsweet Consent Pro): opt-in and opt-out banners on shared classes (Dec 1), floating cookie button is a circle 1.25x the header button height, bottom left (Dec 4).
 - Repo: `_headers` caches bundles for 5 minutes (Harvey, Nov 30). The launch 301 redirects list was committed as `Claude outputs/baunfire-301-redirects.csv` (commit 8e844db); Rich removed it on Dec 4; it's still in git history.
 
+- Mobile spacing, Jeff's review (Dec 9 2026): Home blocks on "4xl → 2xl"; inner pages 96 on phones (inner padding on the `space/4xl-2xl` variable, Services spacers, Let's Talk Locations bottom); Secondary Hero title 96 below the nav and 24 to the text; Insight and Careers detail heroes 48 below the nav; Footer CTA top 96; 3 Column Cards text full width on phones. Details in `components.md` and `design-tokens.md`.
+
 ### Live checks still owed (baunfire.webflow.io, after push + publish)
 
 - Mobile header at 375, 768 and 991: open and close, scroll hide and return, dark pages, current dot. Parked until Rich's next header updates are in.
