@@ -5,6 +5,7 @@ const LOCK_TIMEOUT = 10000;
 const SCROLL_KEY = 'baunfire:scroll';
 const RESTORE_ON = ['back_forward'];
 const ANCHOR_OFFSET = -50;
+const HASH_HOLD = { quiet: 250, max: 1500 };
 const FULL_LOAD = [/^\/careers\/[^/]+/];
 
 export const Transitions = {
@@ -14,6 +15,9 @@ export const Transitions = {
     lockTimer: null,
     shown: '',
     pendingHash: '',
+    holding: false,
+    holdTimer: null,
+    holdEnd: 0,
 
     init() {
         this.panel = document.querySelector('[data-transition-panel]');
@@ -49,6 +53,7 @@ export const Transitions = {
         });
 
         document.addEventListener('click', (e) => this.handleClick(e), true);
+        ['wheel', 'touchmove'].forEach((type) => window.addEventListener(type, (e) => this.blockInput(e), { capture: true, passive: false }));
         window.addEventListener('popstate', (e) => this.handlePopState(e));
 
         barba.hooks.afterEnter(async (data) => {
@@ -99,6 +104,7 @@ export const Transitions = {
         }
 
         this.pendingHash = new URL(href, location.href).hash;
+        this.holding = this.pendingHash.length > 1;
         this.lock();
         this.updateNavState(href);
     },
@@ -186,10 +192,32 @@ export const Transitions = {
         clearTimeout(this.lockTimer);
         this.busy = false;
         this.shown = this.path();
+        if (this.holding) this.releaseHold();
 
         if (!this.stale) return;
         this.stale = false;
         barba.force(location.href);
+    },
+
+    blockInput(e) {
+        if (!this.holding) return;
+        if (e.cancelable) e.preventDefault();
+        e.stopImmediatePropagation();
+        if (this.holdEnd) this.queueRelease();
+    },
+
+    releaseHold() {
+        this.holdEnd = performance.now() + HASH_HOLD.max;
+        this.queueRelease();
+    },
+
+    queueRelease() {
+        clearTimeout(this.holdTimer);
+        const wait = Math.min(HASH_HOLD.quiet, Math.max(0, this.holdEnd - performance.now()));
+        this.holdTimer = setTimeout(() => {
+            this.holding = false;
+            this.holdEnd = 0;
+        }, wait);
     },
 
     path(href = location.href) {
