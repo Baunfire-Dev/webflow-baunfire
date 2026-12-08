@@ -3,14 +3,21 @@ import { fadeUnderHero, introUnderHero } from '../helpers/under-hero.js';
 
 export default defineBlock('section.content-feature', (els) => {
     const LOTTIE = { src: 'https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js', play: 0.25 };
+    const SIZES = '(min-width: 992px) 44vw, min(100vw, 40rem)';
     const cleanups = [];
 
     const script = () => {
         els.forEach(self => {
             fadeUnderHero(self, '.cf-head');
             introUnderHero(self, '.cf-item');
+            handleImages(self);
             handleLotties(self);
         });
+    };
+
+    const handleImages = (self) => {
+        if (self.dataset.themeSection !== 'light') return;
+        self.querySelectorAll('.cf-image[srcset]').forEach(img => { img.sizes = SIZES; });
     };
 
     const handleLotties = (self) => {
