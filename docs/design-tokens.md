@@ -88,7 +88,7 @@ Figma mobile differences not covered by variables, set as `small` breakpoint ove
 
 ## Spacing
 
-Fixed values on all screens, except the fluid `space/3xl-xl` and `space/4xl-xl`.
+Fixed values on all screens, except the fluid `space/3xl-xl`, `space/4xl-xl` and `space/4xl-2xl`.
 
 | Variable | Value | Figma |
 |---|---|---|
@@ -104,6 +104,7 @@ Fixed values on all screens, except the fluid `space/3xl-xl` and `space/4xl-xl`.
 | space/4xl | 10rem | XXXL 160 |
 | space/3xl-xl | fluid 7.5rem → 4rem (120 at 1440 to 64 at 393), same formula as container/padding | XXL 120 desktop / LG 64 mobile. Spacer variant **3xl → xl** (`ec14290e-a9e6-0754-9bc2-aa1badc32c8e`), so Section Top / Bottom can pick it (Rich, Nov 21 2026) |
 | space/4xl-xl | fluid 10rem → 4rem (160 at 1440 to 64 at 393), same formula | XXXL 160 desktop / LG 64 mobile. Spacer variant **4xl → xl** (`37ee8441-004d-929d-f159-af342dd4a058`) (Rich, Dec 1 2026) |
+| space/4xl-2xl | fluid 10rem → 6rem (160 at 1440 to 96 at 393), same formula (`clamp(6rem, …, 10rem)`, about `4.4986rem + 6.1127vw`) | XXXL 160 desktop / XL 96 mobile. Spacer variant **4xl → 2xl**. Default section spacing for Home blocks after Jeff's mobile review (Dec 9 2026): Work Listing, Accordion With Media, Carousel Image Cards and 3 Column Cards have no inner padding any more and take it from Section Top / Bottom |
 | container/max | 90rem | 1440 at 16px root, caps at 1920px when the root reaches 21.33px (matches the old site's 90em). Content is 1280 at 1440 after padding |
 | container/padding | fluid 20 → 80 | 80 desktop / 20 mobile |
 | button/padding-y | 1rem | XS 16 |

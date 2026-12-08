@@ -87,7 +87,7 @@
 		[data-carousel-track] {
 			display: flex;
 			flex-direction: column;
-			gap: 2rem;
+			gap: 1.5rem;
 		}
 
 		.cc-card:last-child {
