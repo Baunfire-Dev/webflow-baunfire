@@ -1,5 +1,5 @@
 @media (min-width: 992px) {
 	section.secondary-hero + section.content-feature {
-		margin-top: calc(-1 * min(100svh, 60rem) * 0.1406 - var(--_spacing---space--4xl-2xl));
+		margin-top: calc(-1 * min(100svh, 60rem) * 0.1406 - var(--_spacing---space--4xl-none));
 	}
 }
