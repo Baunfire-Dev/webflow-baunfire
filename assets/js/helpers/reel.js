@@ -31,19 +31,41 @@ export const setupReel = (reel, baunfire) => {
 
     const controller = new AbortController();
     const { signal } = controller;
-    const state = { inView: false, busy: false, locked: false, tl: null };
+    const state = { inView: false, busy: false, locked: false, retrying: false, tl: null };
     const radius = getComputedStyle(trigger).borderTopLeftRadius;
 
     const setStatus = (status) => {
         reel.dataset.reelStatus = status;
     };
 
+    const silence = () => {
+        loop.muted = true;
+        loop.defaultMuted = true;
+        loop.playsInline = true;
+        loop.loop = true;
+        loop.setAttribute('muted', '');
+        loop.setAttribute('playsinline', '');
+        loop.setAttribute('loop', '');
+    };
+
+    const retry = () => {
+        if (state.retrying) return;
+        state.retrying = true;
+        const again = () => {
+            state.retrying = false;
+            document.removeEventListener('touchend', again);
+            document.removeEventListener('click', again);
+            playLoop();
+        };
+        document.addEventListener('touchend', again, { signal, passive: true });
+        document.addEventListener('click', again, { signal });
+    };
+
     const playLoop = () => {
         if (!loop?.dataset.src || reduced() || saveData() || document.hidden || !state.inView || dialog.open) return;
+        silence();
         if (!loop.getAttribute('src')) loop.src = loopSource();
-        loop.muted = true;
-        loop.loop = true;
-        loop.play().catch(() => {});
+        loop.play().catch(retry);
     };
 
     const loopSource = () => {
