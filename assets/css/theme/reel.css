@@ -1,4 +1,8 @@
 .reel {
+	&-trigger {
+		scale: var(--reel-scale, 1);
+	}
+
 	&-media.is-loop {
 		transition: opacity 0.4s var(--ease-neutral);
 	}

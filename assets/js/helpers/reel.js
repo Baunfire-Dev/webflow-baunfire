@@ -128,6 +128,7 @@ export const setupReel = (reel, baunfire) => {
     const finish = () => {
         release();
         restore();
+        trigger.style.removeProperty('scale');
         gsap.set([video, frame, dialog, close, trigger, reel], { clearProps: `${FLIGHT},backgroundColor,opacity,visibility,transform` });
         setStatus(loop?.currentTime > 0 ? 'playing' : '');
         reel.removeAttribute('data-reel-looped');
@@ -135,8 +136,20 @@ export const setupReel = (reel, baunfire) => {
         playLoop();
     };
 
-    const follow = (from, progress) => {
+    const landing = () => {
         const to = box(reel);
+        const grow = parseFloat(getComputedStyle(reel).getPropertyValue('--reel-scale')) || 1;
+        return {
+            ...to,
+            top: to.top - to.height * (grow - 1) / 2,
+            left: to.left - to.width * (grow - 1) / 2,
+            width: to.width * grow,
+            height: to.height * grow,
+        };
+    };
+
+    const follow = (from, progress) => {
+        const to = landing();
         gsap.set(trigger, {
             top: gsap.utils.interpolate(from.top, to.top, progress),
             left: gsap.utils.interpolate(from.left, to.left, progress),
@@ -164,6 +177,7 @@ export const setupReel = (reel, baunfire) => {
         if (window.scrollY !== scrollY) window.scrollTo(0, scrollY);
         gsap.set(reel, { height: reel.offsetHeight });
         gsap.set(video, { autoAlpha: 0 });
+        trigger.style.scale = '1';
         gsap.set(trigger, { ...from, zIndex: 151 });
         setStatus('playing');
         playLoop();
