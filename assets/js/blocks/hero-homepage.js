@@ -52,11 +52,11 @@ export default defineBlock('section.hero-homepage', (els, baunfire) => {
                 return;
             }
 
-            const half = window.innerHeight / 2;
-            const offset = reel.getBoundingClientRect().top - (header?.offsetHeight || 0);
+            const scrolled = window.scrollY;
+            const end = reel.getBoundingClientRect().top + scrolled - (header?.offsetHeight || 0);
+            const progress = end > 0 ? gsap.utils.clamp(0, 1, scrolled / end) : 1;
             const max = Math.min(SCALE.max, document.body.offsetWidth / trigger.clientWidth);
-            const grown = 1 + (half - offset) / half * SCALE.grow;
-            const scale = offset >= half ? 1 : offset <= 0 ? max : Math.min(grown, max);
+            const scale = Math.min(1 + progress * SCALE.grow, max);
 
             reel.style.setProperty('--reel-scale', scale);
         };
