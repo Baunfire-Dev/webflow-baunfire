@@ -42,6 +42,7 @@ export const setupReel = (reel, baunfire) => {
         if (!loop?.dataset.src || reduced() || saveData() || document.hidden || !state.inView || dialog.open) return;
         if (!loop.getAttribute('src')) loop.src = loopSource();
         loop.muted = true;
+        loop.loop = true;
         loop.play().catch(() => {});
     };
 
