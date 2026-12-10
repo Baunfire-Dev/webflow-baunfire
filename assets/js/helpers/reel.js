@@ -105,6 +105,7 @@ export const setupReel = (reel, baunfire) => {
 
         const from = box(trigger);
         setStatus('open');
+        video.currentTime = 0;
         video.play().catch(() => {});
 
         if (reduced()) return;
