@@ -17,6 +17,13 @@ const box = (el) => {
     return { position: 'fixed', top, left, width, height, maxWidth: 'none', zIndex: 1 };
 };
 
+const retint = () => {
+    const panel = document.querySelector('[data-transition-panel]');
+    if (!panel) return;
+    panel.style.display = 'none';
+    requestAnimationFrame(() => requestAnimationFrame(() => panel.style.removeProperty('display')));
+};
+
 export const setupReel = (reel, baunfire) => {
     const trigger = reel.querySelector('.reel-trigger');
     const poster = trigger?.querySelector('img');
@@ -158,6 +165,7 @@ export const setupReel = (reel, baunfire) => {
         reel.removeAttribute('data-reel-looped');
         state.busy = false;
         playLoop();
+        retint();
     };
 
     const landing = () => {

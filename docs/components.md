@@ -284,6 +284,7 @@ Behavior (`assets/js/helpers/reel.js`, `assets/css/theme/reel.css`):
 - Native `dialog`: focus moves to the close button, Tab stays inside, focus returns to the thumbnail on close.
 - Hover (mouse only): thumbnail edges inset 0.375em (0.7s respond); close button turns 180 degrees.
 - Full reel downloads only when opened.
+- iOS Safari bars (Jeff, Dec 12 2026): the open reel is a full-screen black layer, so Safari tints its top and bottom bars black. Safari only re-checks the bar color while the page scrolls, and the page can't scroll while the reel is open, so the black sometimes stuck after closing. `finish()` now calls `retint()`, which hides the transition panel (`[data-transition-panel]`) for two frames and shows it again; a layer reappearing makes Safari re-check, so the bars go back to the page color. Untested on device at the time of writing.
 - `global.css` has a generic `dialog` slide-up animation from the starter; the reel turns it off (`dialog.reel-dialog { animation: none }`) because it moved the whole lightbox 2.5rem during the open and made the reel jump. The lightbox fits the screen height (frame width capped by `100svh`), so opening it never scrolls the page. The video is centered on the screen: `.reel-dialog-inner` has 4.5rem bottom padding to balance the close button row above the video (2.5rem button + 2rem gap), the dialog has 1rem top and bottom padding, and the width cap is `min(80rem, (100svh - 11rem) * 16 / 9)`, so the close button always stays at least 1rem from the top.
 
 ## Title
