@@ -139,3 +139,20 @@ button, [type="button"], [type="reset"] {
     @apply !outline-none;
 }
 
+.g-bar-tint {
+	display: none;
+}
+
+@supports (-webkit-touch-callout: none) {
+	.g-bar-tint {
+		display: block;
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: -5.75rem;
+		height: 6.25rem;
+		z-index: 201;
+		pointer-events: none;
+		background-color: var(--_palette---neutral--white);
+	}
+}

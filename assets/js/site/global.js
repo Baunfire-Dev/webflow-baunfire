@@ -28,9 +28,18 @@ const dropAutoSize = (img) => {
 
 export const Global = {
     init() {
+        this.addBarTint();
         this.observePageHeight();
         this.observeFooterHeight();
         this.observeImageSizes();
+    },
+
+    addBarTint() {
+        if (document.querySelector('.g-bar-tint')) return;
+        const tint = document.createElement('div');
+        tint.className = 'g-bar-tint';
+        tint.setAttribute('aria-hidden', 'true');
+        document.body.append(tint);
     },
 
     mount(els, baunfire, container) {

@@ -17,21 +17,6 @@ const box = (el) => {
     return { position: 'fixed', top, left, width, height, maxWidth: 'none', zIndex: 1 };
 };
 
-const BARS_AT = 150;
-const hide = (selector) => document.querySelector(selector)?.style.setProperty('display', 'none');
-const show = (selector) => document.querySelector(selector)?.style.removeProperty('display');
-const bars = {
-    timer: null,
-    open() {
-        clearTimeout(this.timer);
-        hide('[data-transition-panel]');
-    },
-    closed() {
-        clearTimeout(this.timer);
-        this.timer = setTimeout(() => show('[data-transition-panel]'), BARS_AT);
-    },
-};
-
 export const setupReel = (reel, baunfire) => {
     const trigger = reel.querySelector('.reel-trigger');
     const poster = trigger?.querySelector('img');
@@ -115,7 +100,6 @@ export const setupReel = (reel, baunfire) => {
         const scrollY = window.scrollY;
         pauseLoop();
         lock(true);
-        bars.open();
         dialog.showModal();
         if (window.scrollY !== scrollY) window.scrollTo(0, scrollY);
 
@@ -175,7 +159,6 @@ export const setupReel = (reel, baunfire) => {
         dialog.style.removeProperty('--reel-dim');
         state.busy = false;
         playLoop();
-        bars.closed();
     };
 
     const landing = () => {
@@ -266,7 +249,6 @@ export const setupReel = (reel, baunfire) => {
         if (dialog.open) dialog.close();
         restore();
         if (state.locked) lock(false);
-        bars.closed();
         releaseVideo(loop);
         releaseVideo(video);
     };
