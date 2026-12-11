@@ -44,3 +44,9 @@ body {
 		@apply opacity-0;
 	}
 }
+
+@supports (-webkit-touch-callout: none) {
+	.g-gradients {
+		height: calc(100lvh - 0.5rem);
+	}
+}

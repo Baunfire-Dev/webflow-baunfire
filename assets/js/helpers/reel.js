@@ -26,14 +26,7 @@ const bars = {
         clearTimeout(this.timer);
         hide('[data-transition-panel]');
     },
-    covered() {
-        hide('.g-gradients');
-    },
-    closing() {
-        show('.g-gradients');
-    },
     closed() {
-        show('.g-gradients');
         clearTimeout(this.timer);
         this.timer = setTimeout(() => show('[data-transition-panel]'), BARS_AT);
     },
@@ -131,10 +124,7 @@ export const setupReel = (reel, baunfire) => {
         video.currentTime = 0;
         video.play().catch(() => {});
 
-        if (reduced()) {
-            bars.covered();
-            return;
-        }
+        if (reduced()) return;
 
         state.busy = true;
         const to = box(frame);
@@ -143,7 +133,6 @@ export const setupReel = (reel, baunfire) => {
             onComplete: () => {
                 gsap.set([video, frame], { clearProps: `${FLIGHT},backgroundColor` });
                 state.busy = false;
-                bars.covered();
             },
         })
             .set(frame, { backgroundColor: 'transparent' }, 0)
@@ -215,7 +204,6 @@ export const setupReel = (reel, baunfire) => {
         if (!dialog.open || state.busy) return;
 
         video.pause();
-        bars.closing();
 
         if (reduced()) {
             finish();
