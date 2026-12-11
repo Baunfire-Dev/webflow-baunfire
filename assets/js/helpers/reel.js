@@ -17,13 +17,6 @@ const box = (el) => {
     return { position: 'fixed', top, left, width, height, maxWidth: 'none', zIndex: 1 };
 };
 
-const retint = () => {
-    const panel = document.querySelector('[data-transition-panel]');
-    if (!panel) return;
-    panel.style.display = 'none';
-    requestAnimationFrame(() => requestAnimationFrame(() => panel.style.removeProperty('display')));
-};
-
 export const setupReel = (reel, baunfire) => {
     const trigger = reel.querySelector('.reel-trigger');
     const poster = trigger?.querySelector('img');
@@ -127,7 +120,7 @@ export const setupReel = (reel, baunfire) => {
             },
         })
             .set(frame, { backgroundColor: 'transparent' }, 0)
-            .fromTo(dialog, { backgroundColor: 'rgba(0, 0, 0, 0)' }, { backgroundColor: 'rgba(0, 0, 0, 1)', ...MOTION, clearProps: 'backgroundColor' }, 0)
+            .fromTo(dialog, { '--reel-dim': 0 }, { '--reel-dim': 1, ...MOTION, clearProps: '--reel-dim' }, 0)
             .fromTo(video, { ...from, borderRadius: radius }, { ...to, ...MOTION }, 0)
             .fromTo(close, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...CLOSE, clearProps: 'opacity,transform' }, CLOSE_AT);
     };
@@ -163,9 +156,9 @@ export const setupReel = (reel, baunfire) => {
         gsap.set([video, frame, dialog, close, trigger, reel], { clearProps: `${FLIGHT},backgroundColor,opacity,visibility,transform` });
         setStatus(loop?.currentTime > 0 ? 'playing' : '');
         reel.removeAttribute('data-reel-looped');
+        dialog.style.removeProperty('--reel-dim');
         state.busy = false;
         playLoop();
-        retint();
     };
 
     const landing = () => {
@@ -217,7 +210,7 @@ export const setupReel = (reel, baunfire) => {
         state.tl = gsap.timeline({ onComplete: finish })
             .set(frame, { backgroundColor: 'transparent' }, 0)
             .to(flight, { progress: 1, ...MOTION, onUpdate: () => follow(from, flight.progress) }, 0)
-            .to(dialog, { backgroundColor: 'rgba(0, 0, 0, 0)', ...MOTION }, 0)
+            .to(dialog, { '--reel-dim': 0, ...MOTION }, 0)
             .to(close, { opacity: 0, scale: 0.5, ...CLOSE }, 0);
     };
 
