@@ -18,12 +18,25 @@ const box = (el) => {
 };
 
 const BARS_AT = 150;
-const bars = (on) => {
-    const panel = document.querySelector('[data-transition-panel]');
-    if (!panel) return;
-    clearTimeout(bars.timer);
-    if (!on) panel.style.display = 'none';
-    else bars.timer = setTimeout(() => panel.style.removeProperty('display'), BARS_AT);
+const hide = (selector) => document.querySelector(selector)?.style.setProperty('display', 'none');
+const show = (selector) => document.querySelector(selector)?.style.removeProperty('display');
+const bars = {
+    timer: null,
+    open() {
+        clearTimeout(this.timer);
+        hide('[data-transition-panel]');
+    },
+    covered() {
+        hide('.g-gradients');
+    },
+    closing() {
+        show('.g-gradients');
+    },
+    closed() {
+        show('.g-gradients');
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => show('[data-transition-panel]'), BARS_AT);
+    },
 };
 
 export const setupReel = (reel, baunfire) => {
@@ -109,7 +122,7 @@ export const setupReel = (reel, baunfire) => {
         const scrollY = window.scrollY;
         pauseLoop();
         lock(true);
-        bars(false);
+        bars.open();
         dialog.showModal();
         if (window.scrollY !== scrollY) window.scrollTo(0, scrollY);
 
@@ -118,7 +131,10 @@ export const setupReel = (reel, baunfire) => {
         video.currentTime = 0;
         video.play().catch(() => {});
 
-        if (reduced()) return;
+        if (reduced()) {
+            bars.covered();
+            return;
+        }
 
         state.busy = true;
         const to = box(frame);
@@ -127,6 +143,7 @@ export const setupReel = (reel, baunfire) => {
             onComplete: () => {
                 gsap.set([video, frame], { clearProps: `${FLIGHT},backgroundColor` });
                 state.busy = false;
+                bars.covered();
             },
         })
             .set(frame, { backgroundColor: 'transparent' }, 0)
@@ -169,7 +186,7 @@ export const setupReel = (reel, baunfire) => {
         dialog.style.removeProperty('--reel-dim');
         state.busy = false;
         playLoop();
-        bars(true);
+        bars.closed();
     };
 
     const landing = () => {
@@ -198,6 +215,7 @@ export const setupReel = (reel, baunfire) => {
         if (!dialog.open || state.busy) return;
 
         video.pause();
+        bars.closing();
 
         if (reduced()) {
             finish();
@@ -260,7 +278,7 @@ export const setupReel = (reel, baunfire) => {
         if (dialog.open) dialog.close();
         restore();
         if (state.locked) lock(false);
-        bars(true);
+        bars.closed();
         releaseVideo(loop);
         releaseVideo(video);
     };
