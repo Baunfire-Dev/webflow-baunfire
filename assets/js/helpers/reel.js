@@ -203,7 +203,7 @@ export const setupReel = (reel, baunfire) => {
         gsap.set(reel, { height: reel.offsetHeight });
         gsap.set(video, { autoAlpha: 0 });
         trigger.style.scale = '1';
-        gsap.set(trigger, { ...from, zIndex: 151 });
+        gsap.set(trigger, { ...from, zIndex: 151, backgroundColor: 'transparent' });
         setStatus('playing');
         playLoop();
 
