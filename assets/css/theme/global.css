@@ -154,5 +154,10 @@ button, [type="button"], [type="reset"] {
 		z-index: 201;
 		pointer-events: none;
 		background-color: var(--_palette---neutral--white);
+
+		&.is-top {
+			top: -5.75rem;
+			bottom: auto;
+		}
 	}
 }
