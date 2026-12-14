@@ -156,7 +156,7 @@ button, [type="button"], [type="reset"] {
 		background-color: var(--_palette---neutral--white);
 
 		&.is-top {
-			top: -6rem;
+			top: -5.875rem;
 			bottom: auto;
 		}
 	}
