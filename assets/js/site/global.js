@@ -26,6 +26,12 @@ const dropAutoSize = (img) => {
     autoSized.delete(img);
 };
 
+const isIosSafari = () => {
+    const ua = navigator.userAgent;
+    const ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    return ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|YaBrowser|FBAN|FBAV|Instagram|Line\//.test(ua);
+};
+
 export const Global = {
     init() {
         this.addBarTint();
@@ -35,7 +41,7 @@ export const Global = {
     },
 
     addBarTint() {
-        if (document.querySelector('.g-bar-tint')) return;
+        if (!isIosSafari() || document.querySelector('.g-bar-tint')) return;
         ['g-bar-tint', 'g-bar-tint is-top'].forEach((className) => {
             const tint = document.createElement('div');
             tint.className = className;
