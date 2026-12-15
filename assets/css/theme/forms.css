@@ -292,6 +292,22 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		letter-spacing: -0.01rem;
 	}
 
+	.hsfc-Row:has(> .hsfc-RichText) {
+		margin-bottom: 1rem;
+	}
+
+	.hsfc-RichText {
+		color: var(--_theme---text--primary);
+		font-size: 1rem;
+		font-weight: 400;
+		line-height: 1.6;
+		letter-spacing: -0.01rem;
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
 	.hsfc-RadioFieldGroup__Options {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(max-content, 1fr));
