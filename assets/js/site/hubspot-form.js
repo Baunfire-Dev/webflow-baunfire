@@ -3,6 +3,7 @@ import { showFormSuccess } from '../helpers/form-success.js';
 
 const HUBSPOT = { src: (region, portalId) => `https://js-${region}.hsforms.net/forms/embed/developer/${portalId}.js` };
 const SUCCESS_EVENT = 'hs-form-event:on-submission:success';
+const DEFAULT_CHOICES = { company_type: 'Growth-Stage Startup' };
 const ARROW = `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M15.776 7.43957L10.8104 2.25029C10.527 1.97969 9.93107 1.88273 9.6078 2.19276C9.28558 2.49213 9.28558 3.0717 9.6078 3.38171L13.2545 7.17866H0.830843C0.371777 7.17866 0 7.54622 0 8.00008C0 8.45394 0.371777 8.82149 0.830843 8.82149H13.2545L9.60894 12.6196C9.28674 12.9189 9.26735 13.5283 9.60894 13.8085C9.93116 14.0695 10.5185 14.0791 10.8115 13.7414L15.776 8.56169C15.9915 8.34861 16.1478 7.79782 15.776 7.44092V7.43957Z"/></svg>`;
 
 export const HubspotForm = {
@@ -64,7 +65,10 @@ export const HubspotForm = {
                 const form = embed.querySelector('form.hsfc-Form');
                 const next = form?.querySelector('.hsfc-Button[type="submit"]') || null;
 
-                if (form) floatLabels(form);
+                if (form) {
+                    floatLabels(form);
+                    setDefaults(form);
+                }
 
                 self.toggleAttribute('data-hubspot-ready', Boolean(next));
                 if (submitted && !form && embed.childElementCount) succeed();
@@ -117,6 +121,17 @@ export const HubspotForm = {
 
                 if (label.dataset.gLabel !== text) label.dataset.gLabel = text;
                 if ((area || own) && control.getAttribute('placeholder') !== (hint || ' ')) control.setAttribute('placeholder', hint || ' ');
+            });
+        };
+
+        const setDefaults = (form) => {
+            Object.entries(DEFAULT_CHOICES).forEach(([name, value]) => {
+                const radios = [...form.querySelectorAll('input[type="radio"]')].filter(input => input.name.split('/').pop() === name);
+                if (!radios.length || radios.some(input => input.checked) || form.dataset.gDefaulted?.includes(name)) return;
+                const choice = radios.find(input => input.value === value);
+                if (!choice) return;
+                form.dataset.gDefaulted = `${form.dataset.gDefaulted || ''} ${name}`.trim();
+                choice.click();
             });
         };
 

@@ -72,7 +72,7 @@
 		resize: vertical;
 	}
 
-	.hsfc-Row:has(+ .hsfc-NavigationRow) {
+	.hsfc-Row:not(:has(~ .hsfc-Row:not([style*="none"]))) {
 		margin-bottom: 0;
 	}
 

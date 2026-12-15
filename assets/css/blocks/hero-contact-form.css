@@ -1,4 +1,8 @@
 section.hero-contact-form {
+	overflow-x: clip;
+	overflow-y: visible;
+	contain: none;
+
 	.hcf-para > :last-child {
 		margin-bottom: 0;
 	}
@@ -10,10 +14,6 @@ section.hero-contact-form {
 	.g-hs-embed {
 		--hsf-row__horizontal-spacing: clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem);
 		--hsf-row__vertical-spacing: clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem);
-
-		.hsfc-Row:has(.hsfc-TextareaField) {
-			margin-bottom: 0;
-		}
 
 		.hsfc-TextareaInput {
 			min-height: clamp(12.8125rem, 15.2194rem - 2.6743vw, 14.5625rem);
