@@ -294,23 +294,25 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 
 	.hsfc-RadioFieldGroup__Options {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(max-content, 1fr));
 		gap: calc(var(--hsf-row__horizontal-spacing) / 2);
 
-		> * {
+		> *:nth-child(n) {
+			display: flex;
 			margin: 0;
 		}
 
 		.hsfc-FieldLabel {
 			position: relative;
 			display: flex;
+			flex: 1 1 auto;
 			align-items: center;
 			justify-content: center;
 			min-height: 2.5rem;
 			margin: 0;
 			padding: 0.5rem 0.75rem;
 			border: 1px solid var(--_palette---neutral--black);
-			border-radius: var(--_spacing---radius--base);
+			border-radius: calc(var(--_spacing---radius--base) / 2);
 			background-color: transparent;
 			color: var(--_theme---text--primary);
 			font-size: 0.75rem;
