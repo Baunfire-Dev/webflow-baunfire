@@ -153,7 +153,7 @@ button, [type="button"], [type="reset"] {
 		height: 6.25rem;
 		z-index: 201;
 		pointer-events: none;
-		background-color: var(--_palette---neutral--white);
+		background-color: var(--_palette---neutral--black);
 
 		&.is-top {
 			top: -5.875rem;
