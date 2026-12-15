@@ -3,7 +3,6 @@ import { showFormSuccess } from '../helpers/form-success.js';
 
 const HUBSPOT = { src: (region, portalId) => `https://js-${region}.hsforms.net/forms/embed/developer/${portalId}.js` };
 const SUCCESS_EVENT = 'hs-form-event:on-submission:success';
-const ADDED_HEADINGS = [{ before: '0-1/project_budget', text: 'Tell us more about your project*' }];
 const ARROW = `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M15.776 7.43957L10.8104 2.25029C10.527 1.97969 9.93107 1.88273 9.6078 2.19276C9.28558 2.49213 9.28558 3.0717 9.6078 3.38171L13.2545 7.17866H0.830843C0.371777 7.17866 0 7.54622 0 8.00008C0 8.45394 0.371777 8.82149 0.830843 8.82149H13.2545L9.60894 12.6196C9.28674 12.9189 9.26735 13.5283 9.60894 13.8085C9.93116 14.0695 10.5185 14.0791 10.8115 13.7414L15.776 8.56169C15.9915 8.34861 16.1478 7.79782 15.776 7.44092V7.43957Z"/></svg>`;
 
 export const HubspotForm = {
@@ -65,10 +64,7 @@ export const HubspotForm = {
                 const form = embed.querySelector('form.hsfc-Form');
                 const next = form?.querySelector('.hsfc-Button[type="submit"]') || null;
 
-                if (form) {
-                    floatLabels(form);
-                    addHeadings(form);
-                }
+                if (form) floatLabels(form);
 
                 self.toggleAttribute('data-hubspot-ready', Boolean(next));
                 if (submitted && !form && embed.childElementCount) succeed();
@@ -121,22 +117,6 @@ export const HubspotForm = {
 
                 if (label.dataset.gLabel !== text) label.dataset.gLabel = text;
                 if ((area || own) && control.getAttribute('placeholder') !== (hint || ' ')) control.setAttribute('placeholder', hint || ' ');
-            });
-        };
-
-        const addHeadings = (form) => {
-            ADDED_HEADINGS.forEach(({ before, text }) => {
-                const row = form.querySelector(`[name="${before}"]`)?.closest('.hsfc-Row');
-                if (!row || row.previousElementSibling?.dataset.gHeading === text) return;
-                form.querySelector(`[data-g-heading="${CSS.escape(text)}"]`)?.remove();
-                const added = document.createElement('div');
-                added.className = 'hsfc-Row';
-                added.dataset.gHeading = text;
-                const heading = document.createElement('h3');
-                heading.className = 'hsfc-Heading';
-                heading.textContent = text;
-                added.append(heading);
-                row.before(added);
             });
         };
 
