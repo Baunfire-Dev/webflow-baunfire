@@ -312,7 +312,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 			margin: 0;
 			padding: 0.5rem 0.75rem;
 			border: 1px solid var(--_palette---neutral--black);
-			border-radius: calc(var(--_spacing---radius--base) / 2);
+			border-radius: calc(var(--_spacing---radius--base) * 0.75);
 			background-color: transparent;
 			color: var(--_theme---text--primary);
 			font-size: 0.75rem;
