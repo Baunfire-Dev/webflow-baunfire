@@ -348,6 +348,12 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 				color 0.4s var(--ease-neutral),
 				border-color 0.4s var(--ease-neutral);
 
+			@media (hover: hover) {
+				&:hover {
+					border-color: var(--_theme---text--primary);
+				}
+			}
+
 			&:has(.hsfc-RadioInput:focus-visible) {
 				border-color: var(--_palette---brand--lavender);
 			}
