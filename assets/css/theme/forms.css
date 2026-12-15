@@ -290,6 +290,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		display: block;
 		margin: 0 0 1rem;
 		color: var(--_theme---text--primary);
+		font-family: var(--_typography---font--heading);
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.6;
@@ -302,6 +303,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 
 	.hsfc-RichText {
 		color: var(--_theme---text--primary);
+		font-family: var(--_typography---font--heading);
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.6;
