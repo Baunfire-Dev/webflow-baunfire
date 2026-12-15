@@ -295,7 +295,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 	.hsfc-RadioFieldGroup__Options {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--hsf-row__horizontal-spacing);
+		gap: calc(var(--hsf-row__horizontal-spacing) / 2);
 
 		> * {
 			margin: 0;
