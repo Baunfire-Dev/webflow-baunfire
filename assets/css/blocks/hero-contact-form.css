@@ -15,6 +15,10 @@ section.hero-contact-form {
 		--hsf-row__horizontal-spacing: clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem);
 		--hsf-row__vertical-spacing: clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem);
 
+		.hsfc-Row:has(> .hsfc-Heading) {
+			margin-top: clamp(3.5rem, 3.3123rem + 0.7641vw, 4rem);
+		}
+
 		.hsfc-TextareaInput {
 			min-height: clamp(12.8125rem, 15.2194rem - 2.6743vw, 14.5625rem);
 		}
