@@ -353,6 +353,12 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 
 		@media (max-width: 479px) {
 			grid-template-columns: minmax(0, 1fr);
+
+			.hsfc-FieldLabel {
+				min-height: 3.8125rem;
+				padding: var(--hsf-field-input__padding);
+				font-size: var(--hsf-field-input__font-size);
+			}
 		}
 	}
 
