@@ -217,7 +217,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		}
 	}
 
-	[data-hsfc-id$="Field"]:has(:is(input, textarea):is(:focus, :not(:placeholder-shown))) > .hsfc-FieldLabel[data-g-label] {
+	[data-hsfc-id$="Field"]:has(:is(input:not([type="hidden"]), textarea):is(:focus, :not(:placeholder-shown))) > .hsfc-FieldLabel[data-g-label] {
 		color: var(--_theme---text--secondary);
 		transform: translateY(-0.45rem) scale(0.7) rotate(0.001deg);
 	}
@@ -274,6 +274,102 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 
 	.hsfc-NavigationRow__Buttons {
 		display: none;
+	}
+
+	.hsfc-DropdownInput__Caret {
+		top: 50%;
+		bottom: auto;
+		margin: 0;
+	}
+
+	.hsfc-RadioFieldGroup > .hsfc-FieldLabel {
+		display: block;
+		margin: 0 0 1rem;
+		color: var(--_theme---text--primary);
+		font-size: 1rem;
+		font-weight: 400;
+		line-height: 1.6;
+		letter-spacing: -0.01rem;
+	}
+
+	.hsfc-RadioFieldGroup__Options {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--hsf-row__horizontal-spacing);
+
+		> * {
+			margin: 0;
+		}
+
+		.hsfc-FieldLabel {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 3.8125rem;
+			margin: 0;
+			padding: 0.5rem 1rem;
+			border: 1px solid var(--_palette---neutral--line-art);
+			border-radius: var(--_spacing---radius--base);
+			background-color: var(--_palette---neutral--white);
+			color: var(--_theme---text--primary);
+			font-size: 1rem;
+			font-weight: 400;
+			line-height: 1.3;
+			letter-spacing: -0.01rem;
+			text-align: center;
+			cursor: pointer;
+			transition:
+				background-color 0.4s var(--ease-neutral),
+				color 0.4s var(--ease-neutral),
+				border-color 0.4s var(--ease-neutral);
+
+			&:hover {
+				border-color: var(--_theme---text--primary);
+			}
+
+			&:has(.hsfc-RadioInput:focus-visible) {
+				border-color: var(--_palette---brand--lavender);
+			}
+
+			&:has(.hsfc-RadioInput[aria-invalid="true"]) {
+				border-color: var(--g-form-error);
+			}
+
+			&:has(.hsfc-RadioInput:checked) {
+				border-color: var(--_palette---neutral--black);
+				background-color: var(--_palette---neutral--black);
+				color: var(--_palette---neutral--white);
+			}
+		}
+
+		.hsfc-RadioInput {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			opacity: 0;
+			cursor: pointer;
+		}
+
+		@media (max-width: 479px) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	.hsfc-Row:has(> .hsfc-Heading) {
+		margin-top: clamp(3rem, 2.6246rem + 1.5282vw, 4rem);
+	}
+
+	.hsfc-Heading {
+		margin: 0;
+		color: var(--_theme---text--secondary);
+		font-family: var(--_typography---font--heading);
+		font-size: clamp(1.25rem, 1.0623rem + 0.7641vw, 1.75rem);
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
 	}
 }
 

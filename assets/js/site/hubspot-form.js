@@ -104,16 +104,19 @@ export const HubspotForm = {
         const floatLabels = (form) => {
             form.querySelectorAll('.hsfc-FieldLabel').forEach(label => {
                 const control = label.htmlFor ? form.querySelector(`#${CSS.escape(label.htmlFor)}`) : null;
-                if (!control || label.textContent.trim()) return;
+                if (!control?.matches('textarea, input:not([type="radio"], [type="checkbox"], [type="hidden"])')) return;
 
+                const own = label.textContent.replace(/\s+/g, ' ').trim().replace(/\s+\*$/, '*');
                 const source = control.dataset.gPlaceholder ??= control.getAttribute('placeholder')?.trim() || '';
-                if (!source) return;
+                if (!own && !source) return;
 
                 const area = control.matches('textarea');
-                const { text, hint } = area ? splitHint(source) : { text: source, hint: '' };
+                const { text, hint } = own
+                    ? { text: own, hint: area ? source : '' }
+                    : area ? splitHint(source) : { text: source, hint: '' };
 
                 if (label.dataset.gLabel !== text) label.dataset.gLabel = text;
-                if (area && control.getAttribute('placeholder') !== (hint || ' ')) control.setAttribute('placeholder', hint || ' ');
+                if ((area || own) && control.getAttribute('placeholder') !== (hint || ' ')) control.setAttribute('placeholder', hint || ' ');
             });
         };
 
