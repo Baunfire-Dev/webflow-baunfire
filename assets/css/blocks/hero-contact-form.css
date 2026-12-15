@@ -15,7 +15,7 @@ section.hero-contact-form {
 		--hsf-row__horizontal-spacing: clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem);
 		--hsf-row__vertical-spacing: clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem);
 
-		.hsfc-Row:has(> .hsfc-Heading) {
+		.hsfc-Row:is(:has(> .hsfc-Heading), :has(> .hsfc-RichText)) {
 			margin-top: clamp(3.5rem, 3.3123rem + 0.7641vw, 4rem);
 		}
 

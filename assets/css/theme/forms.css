@@ -288,17 +288,17 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 
 	.hsfc-RadioFieldGroup > .hsfc-FieldLabel {
 		display: block;
-		margin: 0 0 1rem;
+		margin: 0 0 var(--hsf-row__vertical-spacing);
 		color: var(--_theme---text--secondary);
 		font-family: var(--_typography---font--heading);
 		font-size: clamp(1.25rem, 1.0623rem + 0.7641vw, 1.75rem);
 		font-weight: 600;
 		line-height: 1.2;
 		letter-spacing: -0.01em;
-	}
 
-	.hsfc-Row:has(> .hsfc-RichText) {
-		margin-bottom: 1rem;
+		.hsfc-FieldLabel__RequiredIndicator {
+			color: inherit;
+		}
 	}
 
 	.hsfc-RichText {
@@ -385,7 +385,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		}
 	}
 
-	.hsfc-Row:has(> .hsfc-Heading) {
+	.hsfc-Row:is(:has(> .hsfc-Heading), :has(> .hsfc-RichText)) {
 		margin-top: clamp(3rem, 2.6246rem + 1.5282vw, 4rem);
 	}
 
