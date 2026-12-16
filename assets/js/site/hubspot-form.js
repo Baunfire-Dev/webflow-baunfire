@@ -3,6 +3,9 @@ import { showFormSuccess } from '../helpers/form-success.js';
 
 const HUBSPOT = { src: (region, portalId) => `https://js-${region}.hsforms.net/forms/embed/developer/${portalId}.js` };
 const SUCCESS_EVENT = 'hs-form-event:on-submission:success';
+const INVALID = { offset: -120, frames: 20, ease: 'signature', min: 1, max: 1.6, speed: 5000 };
+const LIST = { gap: 24, duration: 0.8, ease: 'signature' };
+const INVALID_FIELD = '.hsfc-RadioFieldGroup:has(> .hsfc-ErrorAlert), [aria-invalid="true"]:not([role="group"])';
 const ARROW = `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M15.776 7.43957L10.8104 2.25029C10.527 1.97969 9.93107 1.88273 9.6078 2.19276C9.28558 2.49213 9.28558 3.0717 9.6078 3.38171L13.2545 7.17866H0.830843C0.371777 7.17866 0 7.54622 0 8.00008C0 8.45394 0.371777 8.82149 0.830843 8.82149H13.2545L9.60894 12.6196C9.28674 12.9189 9.26735 13.5283 9.60894 13.8085C9.93116 14.0695 10.5185 14.0791 10.8115 13.7414L15.776 8.56169C15.9915 8.34861 16.1478 7.79782 15.776 7.44092V7.43957Z"/></svg>`;
 
 export const HubspotForm = {
@@ -82,9 +85,29 @@ export const HubspotForm = {
             const observer = new MutationObserver(sync);
             observer.observe(embed, { childList: true, subtree: true });
 
+            const listObserver = new MutationObserver((records) => {
+                records.forEach(({ target }) => {
+                    if (target.getAttribute('aria-expanded') === 'true') requestAnimationFrame(() => scrollToList(target));
+                });
+            });
+            listObserver.observe(embed, { subtree: true, attributes: true, attributeFilter: ['aria-expanded'] });
+
+            const revealInvalid = () => {
+                let frames = 0;
+
+                const check = () => {
+                    const field = embed.querySelector(INVALID_FIELD);
+                    if (field) return scrollToField(field);
+                    if (++frames < INVALID.frames) requestAnimationFrame(check);
+                };
+
+                requestAnimationFrame(check);
+            };
+
             button.addEventListener('click', () => {
                 submitted = true;
                 source?.click();
+                revealInvalid();
             });
             embed.addEventListener('submit', onSubmit, true);
             window.addEventListener(SUCCESS_EVENT, onSuccess);
@@ -94,10 +117,61 @@ export const HubspotForm = {
 
             cleanups.push(() => {
                 observer.disconnect();
+                listObserver.disconnect();
                 sourceObserver.disconnect();
                 embed.removeEventListener('submit', onSubmit, true);
                 window.removeEventListener(SUCCESS_EVENT, onSuccess);
                 button.remove();
+            });
+        };
+
+        const scrollToField = (field) => {
+            const row = field.closest('.hsfc-Row') || field;
+            const control = field.matches('.hsfc-RadioFieldGroup') ? field.querySelector('.hsfc-RadioInput') : field;
+            const { top, bottom } = row.getBoundingClientRect();
+
+            control?.focus({ preventScroll: true });
+            if (top >= -INVALID.offset && bottom <= window.innerHeight) return;
+
+            const lenis = baunfire.lenis;
+            const reduced = window.__reduceMotion?.matches;
+
+            if (!lenis) {
+                row.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+                return;
+            }
+
+            const { offset, ease, min, max, speed } = INVALID;
+
+            lenis.scrollTo(row, {
+                offset,
+                immediate: reduced,
+                duration: gsap.utils.clamp(min, max, min + Math.abs(top + offset) / speed),
+                easing: gsap.parseEase(ease),
+                force: true,
+            });
+        };
+
+        const scrollToList = (input) => {
+            const list = input.closest('.hsfc-DropdownInput')?.querySelector('.hsfc-DropdownOptions');
+            if (!list) return;
+
+            const overflow = list.getBoundingClientRect().bottom + LIST.gap - window.innerHeight;
+            if (overflow <= 0) return;
+
+            const reduced = window.__reduceMotion?.matches;
+            const lenis = baunfire.lenis;
+
+            if (!lenis) {
+                window.scrollBy({ top: overflow, behavior: reduced ? 'auto' : 'smooth' });
+                return;
+            }
+
+            lenis.scrollTo(window.scrollY + overflow, {
+                immediate: reduced,
+                duration: LIST.duration,
+                easing: gsap.parseEase(LIST.ease),
+                force: true,
             });
         };
 

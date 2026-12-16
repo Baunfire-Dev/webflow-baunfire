@@ -367,8 +367,12 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 	   Scoped under .g-hs-form: HubSpot's own rules ([data-hsfc-id=Renderer] ...) load after ours with the same weight, and they
 	   darken hovered, focused and selected options with filter: brightness(90%). HubSpot focuses the first option when the list opens,
 	   so keyboard focus uses :focus-visible (a mouse open doesn't show it). HubSpot writes min and max height inline from the space it measures (364px
-	   at 1440, which cut off the 7th How did you hear option), so both are cleared and the list is always full height. */
+	   at 1440, which cut off the 7th How did you hear option), so both are cleared and the list is always full height.
+	   It always opens below the field: near the bottom of the screen HubSpot flips it above with a top sized for its own height,
+	   which put our taller list over the form; site/hubspot-form.js scrolls the page to show it instead. */
 	.hsfc-DropdownOptions {
+		top: 100% !important;
+		bottom: auto !important;
 		min-height: 0 !important;
 		max-height: none !important;
 		margin-top: 0.5rem;
