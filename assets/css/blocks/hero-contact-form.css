@@ -3,10 +3,6 @@ section.hero-contact-form {
 	overflow-y: visible;
 	contain: none;
 
-	.hcf-para > :last-child {
-		margin-bottom: 0;
-	}
-
 	.g-hs-form {
 		max-width: none;
 	}
@@ -14,10 +10,6 @@ section.hero-contact-form {
 	.g-hs-embed {
 		--hsf-row__horizontal-spacing: clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem);
 		--hsf-row__vertical-spacing: clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem);
-
-		.hsfc-Row:is(:has(> .hsfc-Heading), :has(> .hsfc-RichText)) {
-			margin-top: clamp(4rem, 3.2493rem + 3.0563vw, 6rem);
-		}
 	}
 
 	.g-hs-note {

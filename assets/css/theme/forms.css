@@ -96,9 +96,12 @@
 	.hsfc-DropdownInput {
 		position: relative;
 
+		/* Read-only, but browsers still show the text caret while it's focused (it stays focused after the list closes). */
 		.hsfc-TextInput {
 			padding-right: 3rem;
+			caret-color: transparent;
 			cursor: pointer;
+			user-select: none;
 		}
 	}
 
@@ -121,27 +124,6 @@
 
 	.hsfc-DropdownInput:has([aria-expanded="true"]) .hsfc-DropdownInput__Caret {
 		transform: translateY(-50%) rotate(180deg);
-	}
-
-	.hsfc-DropdownOptions {
-		margin-top: 0.5rem;
-		border: 1px solid var(--_palette---neutral--line-art);
-		border-radius: var(--_spacing---radius--base);
-		background-color: var(--_palette---neutral--white);
-		box-shadow: none;
-		overflow: hidden;
-	}
-
-	.hsfc-DropdownOptions__List__ListItem {
-		padding: 0.75rem 1rem;
-		line-height: 1.6;
-		cursor: pointer;
-		transition: background-color 0.4s var(--ease-neutral);
-	}
-
-	.hsfc-DropdownOptions__List__ListItem--focused,
-	.hsfc-DropdownOptions__List__ListItem--selected {
-		background-color: var(--_palette---brand--lavender);
 	}
 }
 
@@ -178,7 +160,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 }
 
 .g-hs-form .g-hs-embed {
-	--g-form-error: #ff4c24;
+	--g-form-error: #ff0000;
 
 	[data-hsfc-id$="Field"]:has(> .hsfc-FieldLabel[data-g-label]) {
 		position: relative;
@@ -217,7 +199,9 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		}
 	}
 
-	[data-hsfc-id$="Field"]:has(:is(input:not([type="hidden"]), textarea):is(:focus, :not(:placeholder-shown))) > .hsfc-FieldLabel[data-g-label] {
+	/* Dropdowns (role=combobox) keep focus after they close, so their label floats only while open or once picked (Harvey Dec 16 2026). */
+	[data-hsfc-id$="Field"]:has(:is(input:not([type="hidden"]):not([role="combobox"]), textarea):is(:focus, :not(:placeholder-shown))) > .hsfc-FieldLabel[data-g-label],
+	[data-hsfc-id$="Field"]:has(input[role="combobox"]:is([aria-expanded="true"], :not(:placeholder-shown))) > .hsfc-FieldLabel[data-g-label] {
 		color: var(--_theme---text--secondary);
 		transform: translateY(-0.45rem) scale(0.7) rotate(0.001deg);
 	}
@@ -378,8 +362,85 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		margin-top: clamp(3rem, 2.6246rem + 1.5282vw, 4rem);
 	}
 
+	/* Dropdown list (Figma 4139:19233, Harvey Dec 16 2026): white panel, 16px padding, options 8px apart.
+	   Option: white with a line-art border (default), hairline gray on hover or keyboard focus, lavender when selected.
+	   Scoped under .g-hs-form: HubSpot's own rules ([data-hsfc-id=Renderer] ...) load after ours with the same weight, and they
+	   darken hovered, focused and selected options with filter: brightness(90%). HubSpot focuses the first option when the list opens,
+	   so keyboard focus uses :focus-visible (a mouse open doesn't show it). HubSpot writes min and max height inline from the space it measures (364px
+	   at 1440, which cut off the 7th How did you hear option), so both are cleared and the list is always full height. */
+	.hsfc-DropdownOptions {
+		min-height: 0 !important;
+		max-height: none !important;
+		margin-top: 0.5rem;
+		padding: 1rem;
+		border: 1px solid var(--_palette---neutral--line-art);
+		border-radius: var(--_spacing---radius--base);
+		background-color: var(--_palette---neutral--white);
+		box-shadow: none;
+		overflow: hidden;
+	}
+
+	/* HubSpot makes the list the scroller (flex: 1, overflow-y: auto); options keep their height and the list scrolls. */
+	.hsfc-DropdownOptions__List {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.hsfc-DropdownOptions__List__ListItem {
+		flex-shrink: 0;
+		min-height: 0;
+		padding: 0.6875rem 1rem;
+		border: 1px solid var(--_palette---neutral--line-art);
+		border-radius: calc(var(--_spacing---radius--base) / 2);
+		background-color: var(--_palette---neutral--white);
+		color: var(--_theme---text--primary);
+		font-size: 0.875rem;
+		line-height: 1.8;
+		letter-spacing: -0.01em;
+		outline: none;
+		filter: none;
+		cursor: pointer;
+		transition:
+			background-color 0.4s var(--ease-neutral),
+			border-color 0.4s var(--ease-neutral);
+
+		&:is(:hover, :focus, :focus-visible) {
+			filter: none;
+		}
+
+		&:focus-visible {
+			border-color: var(--_palette---neutral--hairline);
+			background-color: var(--_palette---neutral--hairline);
+		}
+
+		@media (hover: hover) {
+			&:hover {
+				border-color: var(--_palette---neutral--hairline);
+				background-color: var(--_palette---neutral--hairline);
+			}
+		}
+	}
+
+	.hsfc-DropdownOptions__List__ListItem.hsfc-DropdownOptions__List__ListItem--selected {
+		border-color: var(--_palette---brand--lavender);
+		background-color: var(--_palette---brand--lavender);
+	}
+
+	.hsfc-DropdownOptions__List__ListItem.hsfc-DropdownOptions__List__ListItem--selected:focus-visible {
+		border-color: var(--_theme---text--primary);
+	}
+
 	.hsfc-Heading {
 		margin: 0;
+	}
+
+	/* HubSpot marks an unanswered radio group only by adding its error alert (no aria-invalid), Figma 4139:23676. */
+	.hsfc-RadioFieldGroup:has(> .hsfc-ErrorAlert) .hsfc-RadioFieldGroup__Options .hsfc-FieldLabel {
+		border-color: var(--g-form-error);
 	}
 }
 
@@ -422,7 +483,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 }
 
 .g-form {
-	--g-form-error: #ff4c24;
+	--g-form-error: #ff0000;
 
 	.g-field-input {
 		outline: none;

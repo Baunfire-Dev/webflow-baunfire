@@ -102,7 +102,7 @@ body[data-theme-nav="dark"] .g-btn:not([class*="w-variant-"]) {
 	}
 }
 
-:is(.g-header-contact-link, .g-footer-link, .cli-client-link[href], .hcf-para a) {
+:is(.g-header-contact-link, .g-footer-link, .cli-client-link[href], .hcf-info-link) {
 	&::before,
 	&::after {
 		@apply absolute left-0 w-full;
@@ -146,16 +146,16 @@ body[data-theme-nav="dark"] .g-btn:not([class*="w-variant-"]) {
 	}
 }
 
-section.hero-contact-form .hcf-para a {
+/* Hero Contact Form info block links (Contact Info Link): Figma's solid underline, drawn with the shared link lines. */
+.hcf-info-link {
 	position: relative;
-	color: var(--_palette---neutral--black);
+	color: var(--_theme---text--primary);
 	text-decoration-line: none;
 	white-space: nowrap;
 
 	&::before,
 	&::after {
-		bottom: -0.1em;
-		background-color: var(--_palette---brand--lavender);
+		bottom: -0.15em;
 		opacity: 1;
 	}
 }
