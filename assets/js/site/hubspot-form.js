@@ -14,6 +14,9 @@ export const HubspotForm = {
     mount(els) {
         const cleanups = [];
         const sources = new Set();
+        const listSizes = new ResizeObserver((entries) => entries.forEach(({ target }) => markMore(target)));
+
+        cleanups.push(() => listSizes.disconnect());
 
         const script = () => {
             els.forEach(self => handleForm(self));
@@ -67,7 +70,10 @@ export const HubspotForm = {
                 const form = embed.querySelector('form.hsfc-Form');
                 const next = form?.querySelector('.hsfc-Button[type="submit"]') || null;
 
-                if (form) floatLabels(form);
+                if (form) {
+                    floatLabels(form);
+                    form.querySelectorAll('.hsfc-DropdownOptions__List').forEach(watchList);
+                }
 
                 self.toggleAttribute('data-hubspot-ready', Boolean(next));
                 if (submitted && !form && embed.childElementCount) succeed();
@@ -87,7 +93,13 @@ export const HubspotForm = {
 
             const listObserver = new MutationObserver((records) => {
                 records.forEach(({ target }) => {
-                    if (target.getAttribute('aria-expanded') === 'true') requestAnimationFrame(() => scrollToList(target));
+                    if (target.getAttribute('aria-expanded') !== 'true') return;
+
+                    requestAnimationFrame(() => {
+                        const list = target.closest('.hsfc-DropdownInput')?.querySelector('.hsfc-DropdownOptions__List');
+                        if (list) markMore(list);
+                        scrollToList(target);
+                    });
                 });
             });
             listObserver.observe(embed, { subtree: true, attributes: true, attributeFilter: ['aria-expanded'] });
@@ -150,6 +162,19 @@ export const HubspotForm = {
                 easing: gsap.parseEase(ease),
                 force: true,
             });
+        };
+
+        const watchList = (list) => {
+            if (list.hasAttribute('data-lenis-prevent')) return;
+
+            list.setAttribute('data-lenis-prevent', '');
+            list.addEventListener('scroll', () => markMore(list), { passive: true });
+            listSizes.observe(list);
+        };
+
+        const markMore = (list) => {
+            const more = list.scrollTop + list.clientHeight < list.scrollHeight - 1;
+            list.closest('.hsfc-DropdownOptions')?.toggleAttribute('data-g-more', more);
         };
 
         const scrollToList = (input) => {

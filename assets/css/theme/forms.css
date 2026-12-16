@@ -382,16 +382,40 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		background-color: var(--_palette---neutral--white);
 		box-shadow: none;
 		overflow: hidden;
+
+		/* More options below (Harvey Dec 16 2026): a white fade over the bottom of the list while it can still scroll down;
+		   site/hubspot-form.js sets data-g-more on the panel and clears it at the end of the list. */
+		&::after {
+			content: "";
+			position: absolute;
+			right: 1rem;
+			bottom: 1rem;
+			left: 1rem;
+			height: 3rem;
+			background-image: linear-gradient(to bottom, rgb(255 255 255 / 0), var(--_palette---neutral--white));
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.3s var(--ease-neutral);
+		}
+
+		&[data-g-more]::after {
+			opacity: 1;
+		}
 	}
 
-	/* HubSpot makes the list the scroller (flex: 1, overflow-y: auto); options keep their height and the list scrolls. */
+	/* HubSpot makes the list the scroller (flex: 1, overflow-y: auto); options keep their height and the list scrolls.
+	   At most 5 options show, plus half of the 6th as a cue there's more (Harvey Dec 16 2026): 5.5 options of 2.95rem + 2px
+	   (11px padding twice, 14px at 1.8, the border) plus 5 gaps; longer lists scroll inside (site/hubspot-form.js adds data-lenis-prevent so the wheel scrolls the list). */
 	.hsfc-DropdownOptions__List {
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
+		max-height: calc(5.5 * (2.95rem + 2px) + 5 * 0.5rem);
 		margin: 0;
 		padding: 0;
 		list-style: none;
+		overflow-y: auto;
+		overscroll-behavior: contain;
 	}
 
 	.hsfc-DropdownOptions__List__ListItem {
