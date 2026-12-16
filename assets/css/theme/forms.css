@@ -23,7 +23,7 @@
 	--hsf-field-footer__font-family: var(--_typography---font--body);
 	--hsf-field-footer__color: var(--_theme---text--secondary);
 	--hsf-field-input__font-family: var(--_typography---font--body);
-	--hsf-field-input__font-size: 1rem;
+	--hsf-field-input__font-size: 0.875rem;
 	--hsf-field-input__color: var(--_theme---text--primary);
 	--hsf-field-input__background-color: var(--_palette---neutral--white);
 	--hsf-field-input__placeholder-color: var(--_theme---text--primary);
@@ -33,7 +33,7 @@
 	--hsf-field-input__border-radius: var(--_spacing---radius--base);
 	--hsf-field-input__padding: 0.9375rem 1rem;
 	--hsf-field-textarea__font-family: var(--_typography---font--body);
-	--hsf-field-textarea__font-size: 1rem;
+	--hsf-field-textarea__font-size: 0.875rem;
 	--hsf-field-textarea__color: var(--_theme---text--primary);
 	--hsf-field-textarea__background-color: var(--_palette---neutral--white);
 	--hsf-field-textarea__placeholder-color: var(--_theme---text--primary);
@@ -41,7 +41,7 @@
 	--hsf-field-textarea__border-width: 1px;
 	--hsf-field-textarea__border-style: solid;
 	--hsf-field-textarea__border-radius: var(--_spacing---radius--base);
-	--hsf-field-textarea__padding: 1.4375rem 1.5rem;
+	--hsf-field-textarea__padding: 1rem;
 	--hsf-erroralert__font-family: var(--_typography---font--body);
 	--hsf-erroralert__font-size: 0.875rem;
 	--hsf-erroralert__color: var(--_theme---text--secondary);
@@ -68,7 +68,7 @@
 
 	.hsfc-TextareaInput {
 		display: block;
-		min-height: 14.5625rem;
+		min-height: 9.5625rem;
 		resize: vertical;
 	}
 
@@ -195,7 +195,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		overflow: hidden;
 		color: var(--_theme---text--primary);
 		font-family: var(--_typography---font--body);
-		font-size: 1rem;
+		font-size: 0.875rem;
 		font-weight: 400;
 		line-height: 1.8;
 		letter-spacing: -0.01rem;
@@ -222,23 +222,13 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		transform: translateY(-0.45rem) scale(0.7) rotate(0.001deg);
 	}
 
-	[data-hsfc-id="TextareaField"] > .hsfc-FieldLabel[data-g-label] {
-		top: 1.5rem;
-		left: 1.5625rem;
-		right: 1.5625rem;
-	}
-
-	[data-hsfc-id="TextareaField"]:has(textarea:is(:focus, :not(:placeholder-shown))) > .hsfc-FieldLabel[data-g-label] {
-		transform: translateY(-0.875rem) scale(0.7) rotate(0.001deg);
-	}
-
 	:has(> .hsfc-FieldLabel[data-g-label]) {
 		:is(.hsfc-TextInput, .hsfc-TextareaInput)::placeholder {
 			color: transparent;
 		}
 
 		.hsfc-TextInput {
-			padding: 1.55rem 1rem 0.325rem;
+			padding: 1.375rem 1rem 0.4875rem;
 		}
 
 		.hsfc-DropdownInput .hsfc-TextInput {
@@ -246,7 +236,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		}
 
 		.hsfc-TextareaInput {
-			padding-top: 3.3rem;
+			padding-top: 2.5625rem;
 
 			&::placeholder {
 				color: var(--_theme---text--secondary);
@@ -286,28 +276,28 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		container-type: inline-size;
 	}
 
+	.hsfc-RadioFieldGroup > .hsfc-FieldLabel,
+	.hsfc-RichText,
+	.hsfc-Heading {
+		color: var(--_theme---text--primary);
+		font-family: var(--_typography---font--body);
+		font-size: 1rem;
+		font-weight: 500;
+		line-height: 1.3;
+		letter-spacing: -0.03em;
+	}
+
 	.hsfc-RadioFieldGroup > .hsfc-FieldLabel {
 		display: block;
 		margin: 0 0 var(--hsf-row__vertical-spacing);
-		color: var(--_theme---text--secondary);
-		font-family: var(--_typography---font--heading);
-		font-size: clamp(1.25rem, 1.0623rem + 0.7641vw, 1.75rem);
-		font-weight: 600;
-		line-height: 1.2;
-		letter-spacing: -0.01em;
 
 		.hsfc-FieldLabel__RequiredIndicator {
+			margin-left: 0.25em;
 			color: inherit;
 		}
 	}
 
 	.hsfc-RichText {
-		color: var(--_theme---text--secondary);
-		font-family: var(--_typography---font--heading);
-		font-size: clamp(1.25rem, 1.0623rem + 0.7641vw, 1.75rem);
-		font-weight: 600;
-		line-height: 1.2;
-		letter-spacing: -0.01em;
 
 		> :last-child {
 			margin-bottom: 0;
@@ -317,7 +307,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 	.hsfc-RadioFieldGroup__Options {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(max-content, 1fr));
-		gap: calc(var(--hsf-row__horizontal-spacing) / 2);
+		gap: var(--hsf-row__horizontal-spacing);
 
 		> *:nth-child(n) {
 			display: flex;
@@ -330,16 +320,16 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 			flex: 1 1 auto;
 			align-items: center;
 			justify-content: center;
-			min-height: 3.8125rem;
+			min-height: 3.5625rem;
 			margin: 0;
-			padding: 0.5rem 0.75rem;
-			border: var(--hsf-field-input__border-width) var(--hsf-field-input__border-style) var(--hsf-field-input__border-color);
-			border-radius: calc(var(--_spacing---radius--base) * 0.75);
-			background-color: transparent;
+			padding: 0.5rem 1rem;
+			border: 1px solid var(--_palette---neutral--hairline);
+			border-radius: var(--_spacing---radius--base);
+			background-color: var(--_palette---neutral--hairline);
 			color: var(--_theme---text--primary);
 			font-size: var(--hsf-field-input__font-size);
 			font-weight: 400;
-			line-height: 1.3;
+			line-height: 1.8;
 			letter-spacing: -0.01rem;
 			text-align: center;
 			cursor: pointer;
@@ -350,12 +340,12 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 
 			@media (hover: hover) {
 				&:hover {
-					border-color: var(--_theme---text--primary);
+					border-color: var(--_palette---neutral--line-art);
 				}
 			}
 
 			&:has(.hsfc-RadioInput:focus-visible) {
-				border-color: var(--_palette---brand--lavender);
+				border-color: var(--_theme---text--primary);
 			}
 
 			&:has(.hsfc-RadioInput[aria-invalid="true"]) {
@@ -363,9 +353,12 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 			}
 
 			&:has(.hsfc-RadioInput:checked) {
-				border-color: var(--_palette---neutral--black);
-				background-color: var(--_palette---neutral--black);
-				color: var(--_palette---neutral--white);
+				border-color: var(--_palette---brand--lavender);
+				background-color: var(--_palette---brand--lavender);
+			}
+
+			&:has(.hsfc-RadioInput:checked:focus-visible) {
+				border-color: var(--_theme---text--primary);
 			}
 		}
 
@@ -390,12 +383,6 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 
 	.hsfc-Heading {
 		margin: 0;
-		color: var(--_theme---text--secondary);
-		font-family: var(--_typography---font--heading);
-		font-size: clamp(1.25rem, 1.0623rem + 0.7641vw, 1.75rem);
-		font-weight: 600;
-		line-height: 1.2;
-		letter-spacing: -0.01em;
 	}
 }
 

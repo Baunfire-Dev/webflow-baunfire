@@ -16,19 +16,19 @@ section.hero-contact-form {
 		--hsf-row__vertical-spacing: clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem);
 
 		.hsfc-Row:is(:has(> .hsfc-Heading), :has(> .hsfc-RichText)) {
-			margin-top: clamp(3.5rem, 3.3123rem + 0.7641vw, 4rem);
-		}
-
-		.hsfc-TextareaInput {
-			min-height: clamp(12.8125rem, 15.2194rem - 2.6743vw, 14.5625rem);
+			margin-top: clamp(4rem, 3.2493rem + 3.0563vw, 6rem);
 		}
 	}
 
 	.g-hs-note {
-		margin-top: clamp(0.5rem, 1.1877rem - 0.7641vw, 1rem);
+		margin-top: 0;
 		color: var(--_theme---text--secondary);
 		font-size: 0.75rem;
 		line-height: 1.3;
+	}
+
+	.g-hs-actions {
+		margin-top: clamp(3rem, 2.6246rem + 1.5282vw, 4rem);
 	}
 
 	@media (min-width: 992px) {
