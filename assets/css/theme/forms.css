@@ -272,10 +272,6 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 		margin: 0;
 	}
 
-	.hsfc-RadioFieldGroup {
-		container-type: inline-size;
-	}
-
 	.hsfc-RadioFieldGroup > .hsfc-FieldLabel,
 	.hsfc-RichText,
 	.hsfc-Heading {
@@ -307,7 +303,11 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 	.hsfc-RadioFieldGroup__Options {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(max-content, 1fr));
-		gap: var(--hsf-row__horizontal-spacing);
+		gap: clamp(0.75rem, -0.9107rem + 2.6786vw, 1.5rem);
+
+		@media (max-width: 767px) {
+			grid-template-columns: minmax(0, 1fr);
+		}
 
 		> *:nth-child(n) {
 			display: flex;
@@ -322,7 +322,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 			justify-content: center;
 			min-height: 3.5625rem;
 			margin: 0;
-			padding: 0.5rem 1rem;
+			padding: 0.5rem clamp(0.5rem, -0.6071rem + 1.7857vw, 1rem);
 			border: 1px solid var(--_palette---neutral--hairline);
 			border-radius: var(--_spacing---radius--base);
 			background-color: var(--_palette---neutral--hairline);
@@ -332,6 +332,7 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 			line-height: 1.8;
 			letter-spacing: -0.01rem;
 			text-align: center;
+			white-space: nowrap;
 			cursor: pointer;
 			transition:
 				background-color 0.4s var(--ease-neutral),
@@ -370,10 +371,6 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 			margin: 0;
 			opacity: 0;
 			cursor: pointer;
-		}
-
-		@container (max-width: 30rem) {
-			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
