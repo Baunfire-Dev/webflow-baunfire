@@ -383,6 +383,44 @@ html:not(.wf-design-mode) .g-hs-form:not([data-hubspot-ready]) :is(.g-hs-note, .
 	}
 }
 
+/* iOS Safari zooms the page in when a field under 16px is focused (even the read-only dropdowns) and stays zoomed after it closes,
+   so the page scrolls sideways. Touch screens get fields of at least 16px (the root size is fluid, so 1rem is about 15.3px on phones,
+   which still zoomed); the company type choices stay 14px. Harvey, Dec 16 2026. */
+@media (hover: none) and (pointer: coarse) {
+	.g-hs-embed {
+		--hsf-field-input__font-size: max(1rem, 16px);
+		--hsf-field-textarea__font-size: max(1rem, 16px);
+	}
+
+	.g-hs-form .g-hs-embed {
+		.hsfc-FieldLabel[data-g-label] {
+			font-size: max(1rem, 16px);
+		}
+
+		:has(> .hsfc-FieldLabel[data-g-label]) {
+			.hsfc-TextInput {
+				padding: 1.55rem 1rem 0.325rem;
+			}
+
+			.hsfc-DropdownInput .hsfc-TextInput {
+				padding-right: 3rem;
+			}
+
+			.hsfc-TextareaInput {
+				padding-top: 2.8125rem;
+			}
+		}
+
+		.hsfc-RadioFieldGroup__Options .hsfc-FieldLabel {
+			font-size: 0.875rem;
+		}
+	}
+
+	.g-form .g-field-input {
+		font-size: max(1rem, 16px);
+	}
+}
+
 .g-form {
 	--g-form-error: #ff4c24;
 
